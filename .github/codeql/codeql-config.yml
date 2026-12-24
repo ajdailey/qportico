@@ -1,0 +1,8 @@
+name: QPortico CodeQL
+
+queries:
+  - uses: security-extended
+
+# Test code is not shipped.
+paths-ignore:
+  - "qportico-*/test/**"

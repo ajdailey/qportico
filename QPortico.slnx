@@ -1,0 +1,10 @@
+<Solution>
+  <Project Path="qportico-core/src/QPortico.Core.csproj" />
+  <Project Path="qportico-core/test/QPortico.Core.Tests.csproj" />
+  <Project Path="qportico-app/src/QPortico.App.csproj" />
+  <Project Path="qportico-app/test/QPortico.App.Tests.csproj" />
+  <Project Path="qportico-ui-avalonia/src/QPortico.Ui.Avalonia.csproj" />
+  <Project Path="qportico-ui-avalonia/test/QPortico.Ui.Avalonia.Tests.csproj" />
+  <Project Path="qportico-launcher/src/QPortico.Launcher.csproj" />
+  <Project Path="qportico-launcher/test/QPortico.Launcher.Tests.csproj" />
+</Solution>

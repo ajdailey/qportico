@@ -1,0 +1,11 @@
+<Application
+  xmlns="https://github.com/avaloniaui"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  x:Class="QPortico.Ui.QPorticoApplication"
+  Name="QPortico"
+  RequestedThemeVariant="Default"
+>
+  <Application.Styles>
+    <FluentTheme />
+  </Application.Styles>
+</Application>

@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# The gate CI and the container run: locked restore, CSharpier formatting, no
+# user-facing text in the views, a build with analyzer and style warnings as
+# errors, and every test, the architecture rules included. COVERAGE=1 also
+# writes dist/coverage/.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+umask 022
+export DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1
+
+fail() {
+    echo "check: $1" >&2
+    exit 1
+}
+
+# shellcheck source=tools.env
+. scripts/tools.env
+command -v dotnet >/dev/null || fail "dotnet not found; install .NET SDK $DOTNET_SDK_VERSION"
+found=$(dotnet --version) || fail "the SDK global.json names is not installed"
+[ "$found" = "$DOTNET_SDK_VERSION" ] || fail "dotnet is $found, not $DOTNET_SDK_VERSION"
+
+dotnet restore QPortico.slnx --locked-mode
+dotnet tool restore
+dotnet csharpier check . || fail "not formatted; run dotnet csharpier format ."
+scripts/check-text.sh
+dotnet build QPortico.slnx --no-restore -c Release
+if [ "${COVERAGE:-0}" != 1 ]; then
+    dotnet test QPortico.slnx --no-build -c Release
+    exit 0
+fi
+# Coverage adds its own code to the assemblies, so the architecture rules read
+# the build first, as it ships.
+dotnet test qportico-launcher/test/QPortico.Launcher.Tests.csproj --no-build -c Release \
+    --filter "FullyQualifiedName~ArchitectureTests"
+rm -rf dist/coverage
+dotnet test QPortico.slnx --no-build -c Release \
+    --filter "FullyQualifiedName!~ArchitectureTests" \
+    --collect "XPlat Code Coverage" --results-directory dist/coverage/raw
+dotnet reportgenerator "-reports:dist/coverage/raw/*/coverage.cobertura.xml" \
+    -targetdir:dist/coverage "-reporttypes:Html;Cobertura" \
+    "-assemblyfilters:+QPortico.*;+qportico;-*.Tests"

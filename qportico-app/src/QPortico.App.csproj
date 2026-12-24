@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>QPortico.App</RootNamespace>
+    <NeutralLanguage>en</NeutralLanguage>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="../../LICENSE" LogicalName="LICENSE" />
+    <EmbeddedResource Include="../../NOTICE" LogicalName="NOTICE" />
+    <ProjectReference Include="../../qportico-core/src/QPortico.Core.csproj" />
+  </ItemGroup>
+</Project>

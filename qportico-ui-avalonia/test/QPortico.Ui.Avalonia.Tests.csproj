@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>QPortico.Ui.Tests</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Headless.XUnit" />
+    <ProjectReference Include="../src/QPortico.Ui.Avalonia.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>QPortico.Launcher</RootNamespace>
+    <AssemblyName>qportico</AssemblyName>
+    <OutputType>WinExe</OutputType>
+    <ApplicationIcon>../../qportico-dist/src/icons/qportico.ico</ApplicationIcon>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="QPortico.Launcher.Tests" />
+    <PackageReference Include="Avalonia.Desktop" />
+    <ProjectReference Include="../../qportico-ui-avalonia/src/QPortico.Ui.Avalonia.csproj" />
+  </ItemGroup>
+</Project>
