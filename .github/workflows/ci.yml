@@ -1,17 +1,11 @@
 name: CI
 
-# A push or pull request runs linux-x86_64. A manual run covers all six
-# targets unless its input is cleared.
+# The gate and a bundle check on all six targets.
 on:
   push:
     branches: [main]
   pull_request:
   workflow_dispatch:
-    inputs:
-      all-targets:
-        description: Run all six targets
-        type: boolean
-        default: true
 
 permissions:
   contents: read
@@ -25,36 +19,22 @@ env:
   DOTNET_NOLOGO: "1"
 
 jobs:
-  targets:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    outputs:
-      matrix: ${{ steps.pick.outputs.matrix }}
-    steps:
-      - id: pick
-        env:
-          ALL: ${{ inputs.all-targets }}
-        run: |
-          linux='{"target":"linux-x86_64","runner":"ubuntu-24.04"}'
-          others='{"target":"linux-aarch64","runner":"ubuntu-24.04-arm"},
-            {"target":"windows-x86_64","runner":"windows-2025"},
-            {"target":"windows-aarch64","runner":"windows-11-arm"},
-            {"target":"macos-x86_64","runner":"macos-15-intel"},
-            {"target":"macos-aarch64","runner":"macos-15"}'
-          list=$linux
-          if [ "$ALL" = true ]; then list="$linux,$others"; fi
-          echo "matrix=$(jq -cn "{include: [$list]}")" >> "$GITHUB_OUTPUT"
-
   # The gate on each target's native runner, then the target's bundle, started
   # on that runner.
   test:
     name: test ${{ matrix.target }}
-    needs: targets
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 45
     strategy:
       fail-fast: false
-      matrix: ${{ fromJSON(needs.targets.outputs.matrix) }}
+      matrix:
+        include:
+          - { target: linux-x86_64, runner: ubuntu-24.04 }
+          - { target: linux-aarch64, runner: ubuntu-24.04-arm }
+          - { target: windows-x86_64, runner: windows-2025 }
+          - { target: windows-aarch64, runner: windows-11-arm }
+          - { target: macos-x86_64, runner: macos-15-intel }
+          - { target: macos-aarch64, runner: macos-15 }
     defaults:
       run:
         shell: bash

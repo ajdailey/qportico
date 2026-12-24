@@ -79,5 +79,6 @@ Each bundle carries the .NET runtime, so it needs no installed .NET.
 | `<module>/README.md` | The module's contents and contracts |
 | [`qportico-launcher/docs/architecture-rules.md`](qportico-launcher/docs/architecture-rules.md) | The architecture rules and their reasons |
 | [`docs/building.md`](docs/building.md) | Build commands, formatting, coverage, bundles, container build |
-| [`docs/ci.md`](docs/ci.md) | CI jobs, starting a six-target run, coverage badge |
+| [`docs/ci.md`](docs/ci.md) | CI jobs and targets, coverage badge |
+| [`SECURITY.md`](SECURITY.md) | Reporting a security problem privately |
 | [`LICENSE`](LICENSE), [`NOTICE`](NOTICE) | The Apache License 2.0; licenses of shipped components |

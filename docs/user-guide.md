@@ -59,6 +59,9 @@ QPortico with `--log`. When the file reaches 10 MiB, QPortico renames it to
 
 ### Report an issue
 
+For a security problem, follow [SECURITY.md](../SECURITY.md) instead: an issue is
+public.
+
 Select **Help > Report an Issue**. QPortico copies the version and system
 details to the clipboard and opens the issue page in your browser. Paste the
 details into the report. They include the path of your settings folder, which can

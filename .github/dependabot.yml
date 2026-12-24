@@ -4,13 +4,24 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # One weekly pull request for every NuGet update.
     groups:
-      avalonia:
-        patterns: ["Avalonia*"]
+      nuget:
+        patterns: ["*"]
+    ignore:
+      # Microsoft.Extensions follows the .NET version, which stays on 10 LTS.
+      - dependency-name: "Microsoft.Extensions.*"
+        update-types: ["version-update:semver-major"]
+      # Avalonia.Headless.XUnit accepts xunit.v3 below 4.0.
+      - dependency-name: "xunit*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
   - package-ecosystem: docker
     directory: /docker
     schedule:

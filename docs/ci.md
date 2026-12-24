@@ -11,7 +11,7 @@ A push to any other branch starts no run.
 
 ## Targets per run
 
-A push or pull request runs `linux-x86_64` only. Start all six targets by hand:
+Every run covers all six targets. Start one by hand:
 
 ```sh
 gh workflow run ci.yml --ref main
