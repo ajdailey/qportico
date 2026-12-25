@@ -39,3 +39,10 @@ dotnet test QPortico.slnx --no-build -c Release \
 dotnet reportgenerator "-reports:dist/coverage/raw/*/coverage.cobertura.xml" \
     -targetdir:dist/coverage "-reporttypes:Html;Cobertura" \
     "-assemblyfilters:+QPortico.*;+qportico;-*.Tests"
+# A module the collector missed would change the figure without a word.
+for project in qportico-*/src/*.csproj; do
+    module=$(sed -n 's:.*<AssemblyName>\(.*\)</AssemblyName>.*:\1:p' "$project")
+    module=${module:-$(basename "$project" .csproj)}
+    grep -q "<package name=\"$module\"" dist/coverage/Cobertura.xml ||
+        fail "the coverage report has no $module"
+done
