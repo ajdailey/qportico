@@ -32,6 +32,7 @@ assemblies. Do not delete or loosen a rule to pass a build.
 | No `XmlUrlResolver`, `XDocument.Load`, `XmlDocument.Load` or `XslCompiledTransform.Load`, and `NamedPipeClientStream` only in `WindowsAgent` | They can reach another computer without a socket of ours |
 | Only `Desktop` uses the launcher of the toolkit, and no `HyperlinkButton` has a `NavigateUri`, in code or a view file | One place decides which pages and folders open |
 | `async void` only in event handlers | Its failure reaches no caller |
+| The `Main` of each program calls `UnhandledErrors.Register` | Otherwise the system reports an error that nothing catches, with its message and the memory |
 | `Window.ShowDialog` is called only in `Modal.Open`, which takes away the Minimize button | A minimized dialog leaves its owner blocked with nothing that says why |
 | Files are moved, replaced and deleted only through `OsTraits.MoveFile` and `DeleteFile` | On Windows a file another program holds open fails all three, so the seam tries again |
 | No `FileStream.Name` | On Windows it is `[Unknown]` for some streams. Keep the path that was opened |

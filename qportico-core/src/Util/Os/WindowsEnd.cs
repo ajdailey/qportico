@@ -15,13 +15,16 @@ internal static class WindowsEnd
     private const int _standardError = -12;
     private const uint _noWait = 1;
     private const uint _wait = 0;
+    private const uint _pipe = 3;
 
     /// <summary>A pipe takes a part only as far as it has room.</summary>
     private const int _part = 512;
 
     /// <summary>
-    /// Writes a text to standard error and ends the process. No other thread, handler or finalizer runs, and nothing
-    /// waits for the reader of a pipe: a text that does not fit is cut.
+    /// Writes a text to standard error and ends the process. No other thread, handler or finalizer runs. A text that
+    /// a pipe has no room for is cut, or left out while the pipe holds unread text, so the end does not wait for its
+    /// reader. It does where another thread already waits in a write to the same pipe: Windows runs the calls on one
+    /// handle in turn.
     /// </summary>
     /// <param name="text">The text.</param>
     internal static void Now(string text)
@@ -45,10 +48,14 @@ internal static class WindowsEnd
         {
             return;
         }
-        // Refused for a file and a console, which do not wait for a reader.
         var mode = _noWait;
         var isPipe = SetNamedPipeHandleState(handle, ref mode, 0, 0);
-        SendParts(Encoding.UTF8.GetBytes(text), part =>
+        if (!isPipe && GetFileType(handle) == _pipe)
+        {
+            // Windows refuses the change while the pipe holds text that nobody has read, and a write could wait.
+            return;
+        }
+        SendParts(Encoding.UTF8.GetBytes(text + Environment.NewLine), part =>
             WriteFile(handle, part, part.Length, out var written, 0) ? written : 0
         );
         if (isPipe)
@@ -97,6 +104,10 @@ internal static class WindowsEnd
         out int written,
         nint overlapped
     );
+
+    [DllImport("kernel32.dll")]
+    [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+    private static extern uint GetFileType(nint file);
 
     [DllImport("kernel32.dll")]
     [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]

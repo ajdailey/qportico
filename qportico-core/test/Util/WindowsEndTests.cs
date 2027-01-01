@@ -34,13 +34,23 @@ public sealed class WindowsEndTests
         Assert.Equal(3, parts);
     }
 
-    /// <summary>A text longer than a pipe holds would otherwise keep the program from ending.</summary>
-    [Fact]
-    public async Task It_ends_also_when_nobody_reads_its_errors()
+    /// <summary>
+    /// A text longer than the room in the pipe would otherwise keep the program from ending. The change to a pipe that
+    /// does not wait is refused while it holds unread text.
+    /// </summary>
+    [Theory]
+    [InlineData("1000000", 0)]
+    [InlineData("1000000", 4000)]
+    [InlineData("200", 4000)]
+    public async Task It_ends_also_when_nobody_reads_its_errors(string length, int unread)
     {
         Assert.SkipUnless(OperatingSystem.IsWindows(), "Ends a program of Windows.");
         using var folder = new TemporaryFolder();
-        var start = new ProcessStartInfo(TestProgram.Path, TestProgram.Arguments("end", "1000000"))
+        var earlier = new string('e', unread);
+        var start = new ProcessStartInfo(
+            TestProgram.Path,
+            TestProgram.Arguments("end", length, earlier)
+        )
         {
             WorkingDirectory = folder.Path,
             RedirectStandardError = true,
@@ -55,7 +65,7 @@ public sealed class WindowsEndTests
 
             Assert.Equal(WindowsEnd.Code, process.ExitCode);
             Assert.StartsWith(
-                "mmm",
+                unread == 0 ? "mmm" : earlier,
                 await process.StandardError.ReadToEndAsync(TestContext.Current.CancellationToken),
                 StringComparison.Ordinal
             );

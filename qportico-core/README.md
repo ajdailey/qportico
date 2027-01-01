@@ -162,7 +162,7 @@ memory on the drive.
 | Call | What it does | What stays |
 |---|---|---|
 | `OsTraits.KeepOutOfDumps` | Linux: a limit of 1 byte for core files. At 0 the kernel still hands the memory to a crash service. macOS: a limit of 0. Windows: reports of this process leave out the heap | On Windows, after an error in native code: stacks in a report, and full dumps that the computer is set to keep |
-| `OsTraits.EndAfterError` | Windows: ends the process before the system reports it, with the exit code `0x80131623` and no entry in the event log. Linux and macOS: `Environment.FailFast` | An error in native code does not come here |
+| `OsTraits.EndAfterError` | Windows: ends the process before the system reports it, with the exit code `0x80131623` and no entry in the event log. Linux and macOS: `Environment.FailFast` | An error in native code does not come here, nor does the end of a program that does not respond |
 | `OsTraits.RefuseRemoteBuses` | Linux: changes the variables with an address of D-Bus that is no socket of this computer, which the toolkit would connect to | |
 
 `KeepOutOfDumps` and `RefuseRemoteBuses` change what a program started from here inherits:

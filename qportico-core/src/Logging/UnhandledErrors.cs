@@ -31,7 +31,13 @@ public sealed class UnhandledErrors(string heading, OsTraits os)
         {
             Write(folder, text);
         }
-        (End ?? os.EndAfterError)(text);
+        // Not as a delegate: without memory a new one fails, and the system reports the error.
+        if (End is { } end)
+        {
+            end(text);
+            return;
+        }
+        os.EndAfterError(text);
     }
 
     /// <summary>An error that leaves the handler would be reported by the system, with the memory.</summary>

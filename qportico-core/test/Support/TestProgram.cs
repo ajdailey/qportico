@@ -116,6 +116,7 @@ internal static class TestProgram
                 Crash(arguments[1], arguments[2]);
                 return 0;
             case "end":
+                Console.Error.Write(arguments[2]);
                 OsTraits.Current.EndAfterError(
                     new string('m', int.Parse(arguments[1], CultureInfo.InvariantCulture))
                 );

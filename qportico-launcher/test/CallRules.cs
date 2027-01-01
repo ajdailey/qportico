@@ -214,6 +214,17 @@ public sealed class CallRules
             Find(Shipped.All, _dialogs).Select(call => call.Site)
         );
 
+    /// <summary>A program without it would leave its errors to the system, with their messages and its memory.</summary>
+    [Fact]
+    public void Each_program_handles_what_nothing_catches() =>
+        Assert.Equal(
+            Shipped
+                .All.Where(each => each.EntryPoint is not null)
+                .Select(each => $"{each.EntryPoint!.DeclaringType!.FullName}#Main"),
+            Find(Shipped.All, @"^QPortico\.Core\.Logging\.UnhandledErrors::Register$")
+                .Select(call => $"QPortico.{call.Site}")
+        );
+
     [Theory]
     [InlineData(_dialogs, "Blocking")]
     [InlineData(_background, "Starts")]

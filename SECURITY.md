@@ -31,6 +31,6 @@ QPortico does not protect you in these cases. They need no report.
 | Text in the terminal can imitate a question for a password | Look for the panel over the terminal: QPortico asks only there |
 | On Linux, a desktop can keep showing the last picture of a minimized window, with the text in the terminal and a password that showed | Hide the password and clear the terminal before you minimize the window |
 | Every account on your computer can use an open tunnel | Close the session when you do not need the tunnel |
-| If an error in a system or graphics library ends QPortico on Windows, a report or memory dump of the system can contain parts of passwords and keys | Do not give these files to others |
+| If an error in a system or graphics library ends QPortico on Windows, or you close it while it does not respond, a report or memory dump of the system can contain parts of passwords and keys | Do not give these files to others |
 
 For other limits, see [Protect your sessions](docs/user-guide.md#protect-your-sessions) in the user guide.
