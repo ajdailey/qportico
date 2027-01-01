@@ -197,10 +197,13 @@ public sealed class TunnelPlaceTests
         {
             await client.GetStream().ReadExactlyAsync(new byte[12], CancellationToken.None);
         }
-        // More than one write to the host.
-        await client.GetStream().WriteAsync(new byte[100_000], CancellationToken.None);
-        // The tunnel has read some and waits for the host. Windows drops at a reset what nobody has read.
+        // The host takes the first byte. The second fills the channel, so the next write waits.
+        await client.GetStream().WriteAsync(new byte[2], CancellationToken.None);
         await scene.ReadDataAsync(number);
+        await Wait.Until(() => !IsStuck());
+        await client.GetStream().WriteAsync(new byte[100_000], CancellationToken.None);
+        // Before the client ends: Windows drops at a reset what nobody has read, and the tunnel would see the end.
+        await Wait.Until(IsStuck);
         client.Client.LingerState = new LingerOption(resets, 0);
         client.Client.Close();
 
@@ -219,6 +222,8 @@ public sealed class TunnelPlaceTests
         // The one that is open and quiet has stayed.
         await idle.GetStream().WriteAsync(new byte[] { 1 }, CancellationToken.None);
         Assert.Equal([1], await scene.ReadDataAsync(idleNumber));
+
+        bool IsStuck() => ((Tunnel)tunnel).Places.Any(each => each.SilentSince is not null);
     }
 
     /// <summary>A program that ends its data and reads a long answer is no program that has gone.</summary>

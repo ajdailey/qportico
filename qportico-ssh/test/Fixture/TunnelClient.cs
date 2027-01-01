@@ -200,8 +200,8 @@ internal static class TunnelClient
     }
 
     /// <summary>
-    /// Connects to a full tunnel until it takes a client. The tunnel notices what makes a connection give way a
-    /// moment after it happened, so the clock moves on after each refusal.
+    /// Connects to a full tunnel until it takes a client. The clock moves on after a refusal, once the tunnel has
+    /// noticed what makes a connection give way. Before that it could run until new keys are due.
     /// </summary>
     /// <param name="tunnel">The tunnel.</param>
     /// <param name="time">Its clock.</param>
@@ -214,6 +214,10 @@ internal static class TunnelClient
             using var next = await TryAskAsync(tunnel, "local", _any);
             await Task.WhenAny(taken, next is null ? Task.CompletedTask : EndedAsync(next))
                 .Bounded();
+            await Wait.Until(() =>
+                taken.IsCompleted
+                || ((Tunnel)tunnel).Places.Any(each => each.SilentSince is not null)
+            );
             if (!taken.IsCompleted)
             {
                 time.Advance(Tunnel.LeastSilence);
