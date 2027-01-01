@@ -27,7 +27,11 @@ public sealed class ModifiedKeysTests : IDisposable
 
     private Interactive Focused => (Interactive)_window.FocusManager.GetFocusedElement()!;
 
-    public void Dispose() => _window.Close();
+    public void Dispose()
+    {
+        HeldKey.Clock = TimeProvider.System;
+        _window.Close();
+    }
 
     public static TheoryData<string, PhysicalKey, RawInputModifiers> Presses =>
         new MatrixTheoryData<string, PhysicalKey, RawInputModifiers>(
@@ -98,10 +102,14 @@ public sealed class ModifiedKeysTests : IDisposable
     /// <summary>The user lets go of Alt first, and Space repeats.</summary>
     [AvaloniaTheory]
     [InlineData("button")]
-    [InlineData("check box")]
+    [InlineData("toggle")]
     [InlineData("switch")]
+    [InlineData("check box")]
+    [InlineData("radio button")]
+    [InlineData("link")]
     [InlineData("list")]
     [InlineData("list box")]
+    [InlineData("tab head")]
     public void On_Windows_a_held_Space_presses_nothing_after_Alt_is_up(string kind)
     {
         var count = Show(kind);
@@ -116,6 +124,37 @@ public sealed class ModifiedKeysTests : IDisposable
 
         Press(PhysicalKey.Space);
         Assert.Equal(1, count());
+    }
+
+    /// <summary>Some systems tell the text of a key that was handled.</summary>
+    [AvaloniaTheory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void On_Windows_a_held_Space_types_nothing_in_a_field_that_gets_the_focus(bool isSecret)
+    {
+        Show("button");
+        Control field = isSecret ? new SecretField() : new TextBox();
+        _panel.Children.Add(field);
+        _window.UpdateLayout();
+        WindowsKey.Press(Focused, PhysicalKey.Space, KeyModifiers.Alt);
+        _window.KeyReleaseQwerty(PhysicalKey.AltLeft, RawInputModifiers.None);
+        Assert.True(field.Focus());
+
+        for (var i = 0; i < 2; i++)
+        {
+            WindowsKey.Press(field, PhysicalKey.Space, KeyModifiers.None);
+            _window.KeyTextInput(" ");
+            Assert.True(IsEmpty());
+        }
+        _window.KeyReleaseQwerty(PhysicalKey.Space, RawInputModifiers.None);
+        WindowsKey.Press(field, PhysicalKey.Space, KeyModifiers.None);
+        _window.KeyTextInput(" ");
+        Assert.False(IsEmpty());
+
+        bool IsEmpty() =>
+            field is SecretField secret
+                ? secret.IsEmpty
+                : string.IsNullOrEmpty(((TextBox)field).Text);
     }
 
     /// <summary>The menu took the release of Space, and another key closed the menu or a pause followed.</summary>
@@ -150,7 +189,7 @@ public sealed class ModifiedKeysTests : IDisposable
         var button = new Button { IsDefault = true, Focusable = false };
         button.Click += (_, _) => count++;
         _panel.Children.Add(button);
-        _window.Show();
+        Show(_window);
         object? source = null;
         _window.AddHandler(
             InputElement.KeyDownEvent,
@@ -204,6 +243,8 @@ public sealed class ModifiedKeysTests : IDisposable
         // Released in between.
         _window.KeyReleaseQwerty(key, RawInputModifiers.None);
         WindowsKey.Press(item, key, KeyModifiers.None);
+        // It passes the window and the list, and counts once.
+        Assert.False(HeldKey.IsRepeat);
         Assert.Equal((1, false), (list.SelectedIndex, list.IsDropDownOpen));
     }
 
@@ -233,6 +274,31 @@ public sealed class ModifiedKeysTests : IDisposable
 
         root.KeyPressQwerty(key, RawInputModifiers.None);
         root.KeyReleaseQwerty(key, RawInputModifiers.None);
+        Assert.Equal(1, count);
+        flyout.Hide();
+    }
+
+    [AvaloniaFact]
+    public void On_Windows_a_held_Space_presses_nothing_in_a_flyout_after_Alt_is_up()
+    {
+        Show("button");
+        var count = 0;
+        var inside = new Button { Content = "mock" };
+        inside.Click += (_, _) => count++;
+        var flyout = new Flyout { Content = inside };
+        HeadlessApplication.WithPopupWindows(() => flyout.ShowAt((Control)_panel.Children[0]));
+        _window.UpdateLayout();
+        Assert.True(inside.Focus());
+        var root = Assert.IsType<PopupRoot>(TopLevel.GetTopLevel(inside));
+
+        Assert.False(WindowsKey.Press(inside, PhysicalKey.Space, KeyModifiers.Alt).Handled);
+        WindowsKey.Press(inside, PhysicalKey.Space, KeyModifiers.None);
+        WindowsKey.Press(inside, PhysicalKey.Space, KeyModifiers.None);
+        root.KeyReleaseQwerty(PhysicalKey.Space, RawInputModifiers.None);
+        Assert.Equal(0, count);
+
+        root.KeyPressQwerty(PhysicalKey.Space, RawInputModifiers.None);
+        root.KeyReleaseQwerty(PhysicalKey.Space, RawInputModifiers.None);
         Assert.Equal(1, count);
         flyout.Hide();
     }
@@ -279,7 +345,7 @@ public sealed class ModifiedKeysTests : IDisposable
     [InlineData(KeyModifiers.Alt)]
     public void A_field_gets_the_space(KeyModifiers held)
     {
-        _window.Show();
+        Show(_window);
         foreach (var field in (Control[])[new TextBox(), new SecretField()])
         {
             _panel.Children.Add(field);
@@ -344,7 +410,7 @@ public sealed class ModifiedKeysTests : IDisposable
     public void A_message_stays_open(PhysicalKey key)
     {
         var window = new MessageWindow("title", "mock reason");
-        window.Show();
+        Show(window);
 
         window.KeyPressQwerty(key, RawInputModifiers.Alt);
         window.KeyReleaseQwerty(key, RawInputModifiers.Alt);
@@ -366,10 +432,16 @@ public sealed class ModifiedKeysTests : IDisposable
 
     private Func<int> Show(string kind)
     {
-        _window.Show();
-        // The window becomes active, which ends the hold of a key.
-        Dispatcher.UIThread.RunJobs();
+        Show(_window);
         return Add(kind);
+    }
+
+    /// <summary>Shows a window and lets it become active, which ends the hold of a key.</summary>
+    private static void Show(Window window)
+    {
+        window.Show();
+        Dispatcher.UIThread.RunJobs();
+        Assert.True(window.IsActive);
     }
 
     /// <summary>Adds a control with the focus and returns what counts its presses.</summary>

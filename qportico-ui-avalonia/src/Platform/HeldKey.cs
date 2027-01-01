@@ -1,8 +1,10 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.LogicalTree;
+using Avalonia.VisualTree;
 
 namespace QPortico.Ui.Platform;
 
@@ -37,7 +39,7 @@ internal static class HeldKey
     /// <summary>Whether the repeats of the key are dropped.</summary>
     private static bool _isSpent;
 
-    /// <summary>Whether the last event of a key was such a repeat. Some systems tell its text all the same.</summary>
+    /// <summary>Whether the last key that went down was dropped. Some systems tell its text all the same.</summary>
     private static bool _isDropped;
 
     /// <summary>Whether the key that is going down now was down already. Ask only while that event is handled.</summary>
@@ -55,10 +57,12 @@ internal static class HeldKey
         }
         _isRegistered = true;
         Listen<Window>(window => window);
-        // The keys of a context menu or a flyout do not pass the window.
-        Listen<ContextMenu>(menu => menu.FindLogicalAncestorOfType<Window>());
-        Listen<MenuFlyoutPresenter>(menu => menu.FindLogicalAncestorOfType<Window>());
-        Listen<FlyoutPresenter>(flyout => flyout.FindLogicalAncestorOfType<Window>());
+        // The keys of a context menu or a flyout do not pass the window: their popup is in no window, unlike that of a list.
+        // At the root, as ModifiedKeys asks right below it.
+        Listen<PopupRoot>(
+            popup => popup.FindLogicalAncestorOfType<Window>(),
+            popup => (popup.Parent as Popup)?.GetVisualParent() is null
+        );
         InputElement.TextInputEvent.AddClassHandler<Window>(
             (_, e) => e.Handled |= _isDropped,
             RoutingStrategies.Tunnel
@@ -82,11 +86,25 @@ internal static class HeldKey
     /// </summary>
     internal static void Spend() => _isSpent = _down != PhysicalKey.None;
 
-    private static void Listen<T>(Func<T, Window?> window)
+    /// <summary>Keeps the key that is going down now from every control, with its text and its repeats.</summary>
+    internal static void Drop(KeyEventArgs e)
+    {
+        e.Handled = true;
+        _isDropped = true;
+        Spend();
+    }
+
+    private static void Listen<T>(Func<T, Window?> window, Func<T, bool>? isFirst = null)
         where T : InputElement
     {
         InputElement.KeyDownEvent.AddClassHandler<T>(
-            (target, e) => Down(window(target), e),
+            (target, e) =>
+            {
+                if (isFirst?.Invoke(target) != false)
+                {
+                    Down(window(target), e);
+                }
+            },
             RoutingStrategies.Tunnel,
             handledEventsToo: true
         );

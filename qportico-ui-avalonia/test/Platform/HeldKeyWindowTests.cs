@@ -1,7 +1,9 @@
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Headless;
 using Avalonia.Headless.XUnit;
 using Avalonia.Input;
+using Avalonia.Threading;
 using QPortico.Ui.Platform;
 
 namespace QPortico.Ui.Tests.Platform;
@@ -21,10 +23,16 @@ public sealed class HeldKeyWindowTests : IDisposable
         _inside.Click += (_, _) => _count++;
         _window.Content = _opener;
         _window.Show();
+        // The window becomes active, which ends the hold of a key.
+        Dispatcher.UIThread.RunJobs();
         Assert.True(_opener.Focus());
     }
 
-    public void Dispose() => _window.Close();
+    public void Dispose()
+    {
+        HeldKey.Clock = TimeProvider.System;
+        _window.Close();
+    }
 
     [AvaloniaFact]
     public void A_held_Enter_that_opened_a_window_does_nothing_in_it()
@@ -33,6 +41,7 @@ public sealed class HeldKeyWindowTests : IDisposable
         _opener.Click += (_, _) => _ = dialog.ShowDialog(_window);
 
         _window.KeyPressQwerty(PhysicalKey.Enter, RawInputModifiers.None);
+        Dispatcher.UIThread.RunJobs();
         Assert.True(_inside.Focus());
         PressOnce(dialog);
         dialog.Close();
@@ -51,9 +60,7 @@ public sealed class HeldKeyWindowTests : IDisposable
 
         _window.KeyPressQwerty(PhysicalKey.Enter, RawInputModifiers.None);
         Assert.True(_inside.Focus());
-        PressOnce(
-            Assert.IsType<Avalonia.Controls.Primitives.PopupRoot>(TopLevel.GetTopLevel(_inside))
-        );
+        PressOnce(Assert.IsType<PopupRoot>(TopLevel.GetTopLevel(_inside)));
         flyout.Hide();
     }
 

@@ -69,8 +69,7 @@ internal static class ModifiedKeys
         }
         else if (_openedMenu && e.Key == Key.Space)
         {
-            e.Handled = true;
-            HeldKey.Spend();
+            HeldKey.Drop(e);
         }
     }
 
@@ -84,13 +83,14 @@ internal static class ModifiedKeys
         }
         _way = null;
         _openedMenu = OpensMenu(e);
-        e.Handled = !_openedMenu;
-        if (e.Handled)
+        if (_openedMenu)
         {
-            // The modifier can go up first. The repeats would then press the control.
-            HeldKey.Spend();
+            // Not dropped: the menu takes the release, so the next Alt+Space would count as a repeat.
+            e.Handled = false;
+            return;
         }
-        // Else not spent: the menu takes the release, so the next Alt+Space would count as a repeat.
+        // The modifier can go up first. The repeats would then press the control.
+        HeldKey.Drop(e);
     }
 
     /// <summary>A text field gets the space, which AltGr types on some layouts.</summary>
