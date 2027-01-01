@@ -4,20 +4,21 @@ using System.Net.Sockets;
 namespace QPortico.Ssh.Tests.Fixture;
 
 /// <summary>
-/// A port of this computer that refuses every connection: a socket has it and does not listen. A port given back is free
-/// for the next socket without a port of its own, such as the host of the same test.
+/// A port of this computer that refuses every connection, as no socket has it. It is one of <see cref="UnusedPort"/>:
+/// a port that the system gave and got back goes to the next socket, such as the host of the same test. Do not hold it
+/// with a socket that does not listen, which macOS can leave without an answer.
 /// </summary>
-internal sealed class RefusingPort : IDisposable
+internal static class RefusingPort
 {
-    private readonly Socket _socket = new(
-        AddressFamily.InterNetwork,
-        SocketType.Stream,
-        ProtocolType.Tcp
-    );
-
-    internal RefusingPort() => _socket.Bind(new IPEndPoint(IPAddress.Loopback, 0));
-
-    internal int Number => ((IPEndPoint)_socket.LocalEndPoint!).Port;
-
-    public void Dispose() => _socket.Dispose();
+    internal static Task<int> FindAsync() =>
+        UnusedPort.OpenAsync(port =>
+        {
+            using var socket = new Socket(
+                AddressFamily.InterNetwork,
+                SocketType.Stream,
+                ProtocolType.Tcp
+            );
+            socket.Bind(new IPEndPoint(IPAddress.Loopback, port));
+            return Task.FromResult(port);
+        });
 }

@@ -112,8 +112,7 @@ public abstract class TunnelContract(Subject subject) : SshContract(subject)
     public async Task A_target_that_refuses_leaves_the_tunnel_open(string kind)
     {
         await using var echo = new EchoServer();
-        using var closed = new RefusingPort();
-        var address = new DnsEndPoint("127.0.0.1", closed.Number);
+        var address = new DnsEndPoint("127.0.0.1", await RefusingPort.FindAsync());
         await using var host = CreateHost();
         await using var connection = await ConnectAsync(host);
         await using var tunnel = await OpenAsync(connection, kind, address);

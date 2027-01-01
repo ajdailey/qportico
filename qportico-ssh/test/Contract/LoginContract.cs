@@ -159,10 +159,10 @@ public abstract class LoginContract(Subject subject) : SshContract(subject)
     [Fact]
     public async Task A_host_that_does_not_listen_is_unreachable()
     {
-        using var closed = new RefusingPort();
+        var port = await RefusingPort.FindAsync();
 
         var e = await FailAsync(
-            new SshTarget("127.0.0.1", "someone", closed.Number) { KnownHosts = [KnownHosts] },
+            new SshTarget("127.0.0.1", "someone", port) { KnownHosts = [KnownHosts] },
             new Questions(),
             SshFailure.Unreachable
         );
