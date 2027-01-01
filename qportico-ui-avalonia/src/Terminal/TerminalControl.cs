@@ -9,6 +9,7 @@ using QPortico.App.Log;
 using QPortico.App.View;
 using QPortico.Core.Terminal;
 using QPortico.Core.Util.Os;
+using QPortico.Ui.Platform;
 
 namespace QPortico.Ui.Terminal;
 
@@ -46,6 +47,7 @@ internal sealed class TerminalControl : Control
     {
         FocusableProperty.OverrideDefaultValue<TerminalControl>(true);
         ClipToBoundsProperty.OverrideDefaultValue<TerminalControl>(true);
+        ModifiedKeys.TakesAllProperty.OverrideDefaultValue<TerminalControl>(true);
 #pragma warning disable CA2000 // Every terminal shows this cursor until the program ends.
         CursorProperty.OverrideDefaultValue<TerminalControl>(new Cursor(StandardCursorType.Ibeam));
 #pragma warning restore CA2000

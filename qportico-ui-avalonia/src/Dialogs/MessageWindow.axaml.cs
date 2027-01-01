@@ -1,11 +1,15 @@
 using Avalonia.Controls;
 using QPortico.App.I18n;
+using QPortico.Ui.Platform;
 
 namespace QPortico.Ui.Dialogs;
 
 /// <summary>A message without a main window, such as that the program cannot start.</summary>
 public sealed partial class MessageWindow : Window
 {
+    /// <summary>It can be the only window, before there is a main window.</summary>
+    static MessageWindow() => ModifiedKeys.Register();
+
     /// <summary>Creates the window without a message, for the designer.</summary>
     public MessageWindow()
         : this("", "") { }

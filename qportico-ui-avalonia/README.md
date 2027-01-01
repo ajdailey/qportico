@@ -53,11 +53,19 @@ the tabs and what a tab shows, `Dialogs` the Connect, Preferences and close dial
   `KeyMapper.IsCommaKey` knows it by that character and the place of the key.
 - The window looks up each key in `Keymap` before the focused control gets it.
   `KeyMapper` translates the rest for the program in the terminal.
+- With Ctrl, `KeyMapper.OnLayout` tells what the key types on the user's layout. A key in the place of a US letter
+  never gets the control code of that letter unless it types it, or a letter of another script: the comma key of a French
+  keyboard is in the place of the M, whose code is Enter. Do not use `KeySymbol` or `Key` alone: Windows gives no symbol
+  with Ctrl, and X11 names an accented letter by its place. `KeyLayoutTests` checks every key of five layouts.
 - `KeyInput` holds the keys that are down, because the toolkit marks no repeat and drops a release when the focus goes.
   A key whose press was not sent must send no release: a shortcut, a dead key, a key of an input method. Typed text
   goes with a key only when that key alone types it.
 - `KeyMapper.LeftOptionAsAlt` makes the left Option key of macOS Alt. The press must be handled then: an unhandled one
   types a character or starts an accent.
+- `ModifiedKeys` keeps Space and Enter with Alt, Ctrl or Cmd from the controls of all windows: the toolkit would
+  press the focused button. A control that needs them overrides the default of `TakesAllProperty`, as the terminal
+  does. A new window that can open without the main one must call `ModifiedKeys.Register`. Do not mark Alt+Space as
+  handled on Windows, which then does not open the window's menu.
 - `HeldKey` tells a repeat from a press for `MenuKeys` and `QuestionPanel`. Register it first: it has to see every key.
   It drops the repeats of a key that answered a question or closed a dialog until the key goes up, so that they do not
   reach the terminal.

@@ -41,6 +41,11 @@ internal static class KeyState
             && (Has(state, _macLeftOption) || !Has(state, _macRightOption));
     }
 
+    /// <summary>Reports whether Windows sent the key.</summary>
+    /// <param name="e">The event.</param>
+    internal static bool IsWindows(KeyEventArgs e) =>
+        e.PlatformKeyInfo?.Format == KnownPlatformKeyInfoFormats.Win32;
+
     private static TerminalModifiers Locks(KeyEventArgs e)
     {
         var state = e.PlatformKeyInfo?.Modifiers;

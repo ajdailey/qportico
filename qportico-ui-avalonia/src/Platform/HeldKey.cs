@@ -20,6 +20,8 @@ internal static class HeldKey
     /// <summary>Longer than the systems wait before the first repeat.</summary>
     internal static readonly TimeSpan Pause = TimeSpan.FromSeconds(3);
 
+    private static bool _isRegistered;
+
     private static PhysicalKey _down;
 
     /// <summary>When it last went down or repeated.</summary>
@@ -43,9 +45,14 @@ internal static class HeldKey
     /// <summary>Measures the pause. A test sets its own.</summary>
     internal static TimeProvider Clock { get; set; } = TimeProvider.System;
 
-    /// <summary>Starts it for all windows. Call it once, before all other class handlers for keys.</summary>
+    /// <summary>Starts it for all windows. Call it before all other class handlers for keys.</summary>
     internal static void Register()
     {
+        if (_isRegistered)
+        {
+            return;
+        }
+        _isRegistered = true;
         Listen<Window>(window => window);
         // The keys of a context menu do not pass the window.
         Listen<ContextMenu>(menu => menu.FindLogicalAncestorOfType<Window>());

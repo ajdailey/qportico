@@ -39,6 +39,7 @@ internal sealed class KeyMapper(bool mac)
         {
             return null;
         }
+        var typed = OnLayout(e);
         return e.Key switch
         {
             Key.Add => new KeyStroke(StrokeKey.KeypadPlus, shift),
@@ -46,13 +47,15 @@ internal sealed class KeyMapper(bool mac)
             Key.PageDown => new KeyStroke(StrokeKey.PageDown, shift),
             Key.PageUp => new KeyStroke(StrokeKey.PageUp, shift),
             _ when shift && IsCommaKey(e) => new KeyStroke(StrokeKey.Comma, Shift: true),
-            _ => e.KeySymbol switch
+            _ => typed switch
             {
                 "," when !shift => new KeyStroke(StrokeKey.Comma),
                 "=" => new KeyStroke(StrokeKey.Equal),
                 "+" => new KeyStroke(StrokeKey.Plus),
                 "-" when !shift => new KeyStroke(StrokeKey.Minus),
                 "0" => new KeyStroke(StrokeKey.Zero),
+                // Another sign, whatever the US key in its place has.
+                [> ' ' and < '\u007f'] when !char.IsAsciiLetter(typed[0]) => null,
                 _ => Unnamed(e, shift),
             },
         };
@@ -126,7 +129,7 @@ internal sealed class KeyMapper(bool mac)
             ? e.KeyModifiers.HasFlag(KeyModifiers.Meta)
             : e.KeyModifiers == KeyModifiers.Alt && e.Key is (Key.F4 or Key.Space);
 
-    /// <summary>Names a key by its place where the system names no character with Ctrl held.</summary>
+    /// <summary>Names a letter key, and by its place a key whose character is unknown or not ASCII.</summary>
     private static KeyStroke? Unnamed(KeyEventArgs e, bool shift) =>
         Letter(e) switch
         {
@@ -155,17 +158,40 @@ internal sealed class KeyMapper(bool mac)
         || (e.KeySymbol == "?" && e.PhysicalKey is PhysicalKey.M or PhysicalKey.Comma)
         // Another script, or a sign of its own. On a French keyboard the key in the place of the US comma types a dot.
         || (
-            e.PhysicalKey == PhysicalKey.Comma
+            !KeyState.IsWindows(e)
+            && e.PhysicalKey == PhysicalKey.Comma
             && e.Key is not (>= Key.A and <= Key.Z or Key.OemPeriod)
         );
 
     /// <summary>
-    /// Returns the letter key; on a layout of another script, the one in its place on a US keyboard.
+    /// Returns the letter key; on a layout of another script, the one in its place on a US keyboard. A Latin letter with
+    /// an accent is none.
     /// </summary>
-    private static Key Letter(KeyEventArgs e) =>
-        e.Key is (>= Key.A and <= Key.Z) || e.KeySymbol is [> ' ' and < '\u007f']
-            ? e.Key
-            : e.PhysicalKey.ToQwertyKey();
+    private static Key Letter(KeyEventArgs e)
+    {
+        var typed = OnLayout(e);
+        if (IsLetter(e, typed) || typed is [> ' ' and < '\u007f'])
+        {
+            return e.Key;
+        }
+        var place = e.PhysicalKey.ToQwertyKey();
+        return place is >= Key.A and <= Key.Z && typed is not null && !KeyScript.IsOther(typed)
+            ? Key.None
+            : place;
+    }
+
+    /// <summary>
+    /// Reports whether the name of a key is the letter that it types. X11 and macOS name a key by its place on a US
+    /// keyboard when it types a letter with an accent, or a sign they have no name for.
+    /// </summary>
+    private static bool IsLetter(KeyEventArgs e, string? typed) =>
+        e.Key is >= Key.A and <= Key.Z
+        && (
+            typed is null
+            || char.IsAsciiLetter(typed[0])
+            || KeyScript.IsOther(typed)
+            || (KeyState.IsWindows(e) && !char.IsAscii(typed[0]))
+        );
 
     /// <summary>
     /// Reports whether Ctrl+Alt is the AltGr of Windows: the key then types another character than
@@ -197,7 +223,8 @@ internal sealed class KeyMapper(bool mac)
             : null;
     }
 
-    private static string? UsKey(KeyEventArgs e) => Printable(e.PhysicalKey.ToQwertyKeySymbol());
+    private static string? UsKey(KeyEventArgs e, bool shift = false) =>
+        Printable(e.PhysicalKey.ToQwertyKeySymbol(shift));
 
     private static string? Printable(string? text) =>
         string.IsNullOrEmpty(text) || char.IsControl(text[0]) ? null : text;
@@ -207,25 +234,53 @@ internal sealed class KeyMapper(bool mac)
     /// Option, the name of the key too.
     /// </summary>
     private static string? WithoutOption(KeyEventArgs e, bool control) =>
-        Printable(e.AlternateKeyText) is { } typed && (!control || char.IsAscii(typed[0]))
-            ? typed
-            : e.PhysicalKey.ToQwertyKeySymbol(e.KeyModifiers.HasFlag(KeyModifiers.Shift));
+        control
+            ? WithControl(e, Printable(e.AlternateKeyText))
+            : Printable(e.AlternateKeyText) ?? UsKey(e, e.KeyModifiers.HasFlag(KeyModifiers.Shift));
 
-    /// <summary>Returns what a key types without Ctrl and Alt.</summary>
+    /// <summary>Returns what a key gives a program together with Ctrl or Alt.</summary>
     private static string? Character(KeyEventArgs e, bool control)
     {
-        var shift = e.KeyModifiers.HasFlag(KeyModifiers.Shift);
-        if (!control && e.KeySymbol is { Length: > 0 } typed && !char.IsControl(typed[0]))
+        var typed = OnLayout(e);
+        if (!control && typed is not null)
         {
             return typed;
         }
-        if (e.Key is >= Key.A and <= Key.Z)
+        var first = e.KeyModifiers.HasFlag(KeyModifiers.Shift) ? 'A' : 'a';
+        return IsLetter(e, typed) ? $"{(char)(first + (e.Key - Key.A))}" : WithControl(e, typed);
+    }
+
+    /// <summary>
+    /// Returns the character whose control code a key sends. The codes are those of the ASCII characters, so a key that
+    /// types another one takes the US key in its place. The code of a letter can end a line or a program, so only a key
+    /// of another script gets it that way.
+    /// </summary>
+    /// <param name="e">The event.</param>
+    /// <param name="typed">What the key types without Ctrl; null when the system does not tell.</param>
+    private static string? WithControl(KeyEventArgs e, string? typed)
+    {
+        if (typed is [>= ' ' and < '\u007f'])
         {
-            return ((char)((shift ? 'A' : 'a') + (e.Key - Key.A))).ToString();
+            return typed;
         }
-        // The control codes are those of the ASCII characters, so another script takes the US key.
-        return e.KeySymbol is [>= ' ' and < '\u007f'] symbol
-            ? symbol
-            : e.PhysicalKey.ToQwertyKeySymbol(shift);
+        var place = e.PhysicalKey.ToQwertyKeySymbol(e.KeyModifiers.HasFlag(KeyModifiers.Shift));
+        return place is [var sign] && char.IsAsciiLetter(sign) && !KeyScript.IsOther(typed)
+            ? typed
+            : place;
+    }
+
+    /// <summary>
+    /// Returns what a key types on the user's layout without Ctrl and Alt, or null when the system does not tell.
+    /// <list type="bullet">
+    /// <item>Windows gives no symbol with Ctrl. With Alt it gives the sign without Shift, and a letter as a capital. The
+    /// other text is right in both cases.</item>
+    /// <item>macOS leaves Option out of the other text, so there the symbol comes first.</item>
+    /// <item>X11 gives no symbol for some signs, such as the parentheses.</item>
+    /// </list>
+    /// </summary>
+    private static string? OnLayout(KeyEventArgs e)
+    {
+        var (symbol, other) = (Printable(e.KeySymbol), Printable(e.AlternateKeyText));
+        return KeyState.IsWindows(e) ? other ?? symbol : symbol ?? other;
     }
 }

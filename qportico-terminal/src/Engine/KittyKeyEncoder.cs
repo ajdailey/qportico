@@ -80,10 +80,11 @@ internal static class KittyKeyEncoder
             !alternates
             && press.Modifiers.HasFlag(TerminalModifiers.Control)
             && plain is [> '\u007f', ..]
-            && press.Base is not null
+            && press.Base is { } usKey
+            && (KeyScript.IsOther(plain) || !char.IsAsciiLetter(usKey[0]))
         )
         {
-            plain = press.Base;
+            plain = usKey;
         }
         if (Scalar(plain) is not { } code)
         {

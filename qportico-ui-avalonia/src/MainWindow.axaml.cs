@@ -52,6 +52,7 @@ public sealed partial class MainWindow : Window, IMainView
             (window, e) => window._altTap?.Up(e),
             RoutingStrategies.Tunnel
         );
+        ModifiedKeys.Register();
     }
 
     /// <summary>Creates the window for the running platform, for the designer.</summary>

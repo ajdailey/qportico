@@ -122,6 +122,12 @@ public sealed partial class KittyKeysTests
     [InlineData(5, "c", "\u0441", "c", 4, "\e[1089::99;5u")]
     [InlineData(1, "c", "\u0441", "c", 4, "\e[99;5u")]
     [InlineData(1, "\u0441", "\u0441", "c", 2, "\e[1089;3u")]
+    // A Latin letter with an accent in the place of the W is no W; in the place of a digit it takes that.
+    [InlineData(1, "\u00e9", "\u00e9", "w", 4, "\e[233;5u")]
+    [InlineData(1, "2", "\u00e9", "2", 4, "\e[50;5u")]
+    // The comma key of a French layout, in the place of the M.
+    [InlineData(1, ",", ",", "m", 4, "\e[44;5u")]
+    [InlineData(5, ",", ",", "m", 4, "\e[44::109;5u")]
     [InlineData(5, "\u0441", "\u0441", "c", 2, "\e[1089::99;3u")]
     [InlineData(12, "\u0441", "\u0441", null, 0, "\e[1089u")]
     public void The_flag_for_alternates_names_the_other_characters_of_a_key(
