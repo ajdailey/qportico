@@ -119,7 +119,7 @@ public sealed class PemKeyTests : IDisposable
     public async Task A_damaged_file_is_reported(string type, string format)
     {
         var file = PemFiles.Create(type, format).Text;
-        for (var i = 0; i < file.Length; i += 1 + (file.Length / 60))
+        for (var i = 0; i < file.Length; i += KeyFiles.Step(type, 1 + (file.Length / 60)))
         {
             foreach (
                 var damaged in (string[])

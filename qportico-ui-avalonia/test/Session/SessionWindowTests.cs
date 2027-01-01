@@ -61,7 +61,8 @@ public sealed class SessionWindowTests : IDisposable
 
         await Wait.Until(() => Window.OwnedWindows.Count == 0);
         await Wait.Until(() => _fixture.Terminal.IsFocused);
-        Assert.Equal("me@river", _fixture.Session.Tab.Title);
+        // The user name comes after the configuration file has been read.
+        await Wait.Until(() => _fixture.Session.Tab.Title == "me@river");
         Assert.Equal("Terminal, me@river", AutomationProperties.GetName(_fixture.Terminal));
         Assert.False(Window.FindControl<TextBlock>("EmptyText")!.IsVisible);
     }
@@ -394,14 +395,14 @@ public sealed class SessionWindowTests : IDisposable
                 new SshInteractiveRequest("", "", [new SshInteractiveQuestion("_File a_b", true)]),
                 cancel
             );
-        _fixture.Controller.Open(new("ti_tan", null));
+        _fixture.Controller.Open(new("ri_ver", null));
         await Wait.Until(() => _fixture.Session.Question is not null);
         Window.UpdateLayout();
 
         var label = _fixture.Session.Question!.GetVisualDescendants().OfType<Label>().Single();
         Assert.Equal("_File a_b", Assert.IsType<TextBlock>(label.Content).Text);
         Assert.Empty(label.GetVisualDescendants().OfType<AccessText>());
-        Assert.Equal("me@ti_tan", _fixture.Session.Tab.Title);
+        Assert.Equal("me@ri_ver", _fixture.Session.Tab.Title);
         Assert.Empty(_fixture.Session.Tab.GetVisualDescendants().OfType<AccessText>());
     }
 

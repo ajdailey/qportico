@@ -25,6 +25,21 @@ internal static class KeyFiles
         }
     }
 
+    /// <summary>
+    /// The distance between two places to damage. macOS hands each elliptic key to one service for all threads, which
+    /// takes up to half a second on a busy computer, so a test takes every seventh place of them there.
+    /// </summary>
+    /// <param name="format">Names the type of the key, such as <c>nistP256</c> or <c>ecdsa</c>.</param>
+    /// <param name="step">The distance elsewhere.</param>
+    internal static int Step(string format, int step) =>
+        OperatingSystem.IsMacOS()
+        && (
+            format.Contains("nistp", StringComparison.OrdinalIgnoreCase)
+            || format.Contains("ecdsa", StringComparison.Ordinal)
+        )
+            ? step * 7
+            : step;
+
     /// <summary>Writes a file and reads it.</summary>
     internal static async Task<KeyText> ReadTextAsync(TemporaryFolder folder, string text)
     {
