@@ -76,10 +76,12 @@ the tabs and what a tab shows, `Dialogs` the Connect, Preferences and close dial
 - `ModifiedKeys` keeps Space and Enter with Alt, Ctrl or Cmd from the controls of all windows: the toolkit would
   press the focused button. A control that needs them overrides the default of `TakesAllProperty`, as the terminal
   does. A new window that can open without the main one must call `ModifiedKeys.Register`. Do not mark Alt+Space as
-  handled on Windows, which then does not open the window's menu.
+  handled on Windows, which then does not open the window's menu. Mark the others below the window, not at it, or the
+  release of Alt opens the menu bar. Test a menu or a flyout with `HeadlessApplication.WithPopupWindows`: on a real
+  system it is a window of its own, whose keys do not pass the one below.
 - `HeldKey` tells a repeat from a press for `MenuKeys` and `QuestionPanel`. Register it first: it has to see every key.
-  It drops the repeats of a key that answered a question or closed a dialog until the key goes up, so that they do not
-  reach the terminal.
+  It drops the repeats of a key that answered a question, closed a dialog or opened a window until the key goes up, so
+  that they reach neither the terminal nor a button of that window.
 - `MenuKeys` gives all keys to an open menu. Register it right after `HeldKey` and before every other class handler for
   keys, or shortcuts run behind the menu.
 - `AltTap` gives Alt to that program, except for a tap of the left Alt key alone,

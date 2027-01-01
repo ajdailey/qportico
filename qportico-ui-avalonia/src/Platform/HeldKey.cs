@@ -8,7 +8,8 @@ namespace QPortico.Ui.Platform;
 
 /// <summary>
 /// Tells the repeats of a held key from its press, which the toolkit does not. Only the key that went down last
-/// repeats. Drops the repeats of a key that has done its work: <see cref="Spend"/> was called, or it closed a dialog.
+/// repeats. Drops the repeats of a key that has done its work: <see cref="Spend"/> was called, or it closed a dialog or
+/// opened a window.
 /// </summary>
 /// <remarks>
 /// A release can go to another program, and macOS tells none while Cmd is down. A press that is taken for a repeat
@@ -54,8 +55,10 @@ internal static class HeldKey
         }
         _isRegistered = true;
         Listen<Window>(window => window);
-        // The keys of a context menu do not pass the window.
+        // The keys of a context menu or a flyout do not pass the window.
         Listen<ContextMenu>(menu => menu.FindLogicalAncestorOfType<Window>());
+        Listen<MenuFlyoutPresenter>(menu => menu.FindLogicalAncestorOfType<Window>());
+        Listen<FlyoutPresenter>(flyout => flyout.FindLogicalAncestorOfType<Window>());
         InputElement.TextInputEvent.AddClassHandler<Window>(
             (_, e) => e.Handled |= _isDropped,
             RoutingStrategies.Tunnel
@@ -107,8 +110,15 @@ internal static class HeldKey
             e.PhysicalKey != PhysicalKey.None
             && e.PhysicalKey == _down
             && Clock.GetElapsedTime(_at) < Pause
-            && (window == _window || (window is not null && window == _owner));
-        // In the owner the press was for the dialog.
+            && (
+                window == _window
+                // The dialog has closed with the press, or a window has opened with it.
+                || (
+                    window is not null
+                    && (window == _owner || (_window is not null && window.Owner == _window))
+                )
+            );
+        // In another window the press was for the first one.
         _isDropped = IsRepeat && (_isSpent || window != _window);
         if (_isDropped)
         {

@@ -82,6 +82,31 @@ public sealed class AnsweringKeyTests : IDisposable
         Assert.Equal("<Enter><Enter><Tab>", shell.Input);
     }
 
+    /// <summary>Alt alone opens the menu bar when it goes up. With another key in between it does not.</summary>
+    [AvaloniaTheory]
+    [InlineData(PhysicalKey.Space)]
+    [InlineData(PhysicalKey.Enter)]
+    public async Task The_release_of_Alt_does_not_open_the_menu_bar(PhysicalKey key)
+    {
+        await _fixture.Open();
+        var menu = Assert.IsType<Menu>(Window.FindControl<Decorator>("MenuHost")!.Child);
+        var button = new Button();
+        ((Panel)Window.FindControl<TextBlock>("EmptyText")!.Parent!).Children.Add(button);
+        Window.UpdateLayout();
+        Assert.True(button.Focus());
+
+        Window.KeyPressQwerty(PhysicalKey.AltLeft, RawInputModifiers.None);
+        Window.KeyPressQwerty(key, RawInputModifiers.Alt);
+        Window.KeyReleaseQwerty(key, RawInputModifiers.Alt);
+        Window.KeyReleaseQwerty(PhysicalKey.AltLeft, RawInputModifiers.None);
+        Assert.False(menu.IsOpen);
+
+        Window.KeyPressQwerty(PhysicalKey.AltLeft, RawInputModifiers.None);
+        Window.KeyReleaseQwerty(PhysicalKey.AltLeft, RawInputModifiers.None);
+        Assert.True(menu.IsOpen);
+        menu.Close();
+    }
+
     /// <summary>As with the access key of a button. Some systems tell the text of a key apart from it.</summary>
     [AvaloniaFact]
     public async Task A_letter_that_answered_does_not_type()
