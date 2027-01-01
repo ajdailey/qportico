@@ -55,7 +55,9 @@ public sealed class PictureSettingTests : IDisposable
             _view.Choose(CommandId.Pictures);
             await Wait.Until(() => !_services.App.Settings.Current.Pictures);
         }
-        Assert.True(_services.App.Settings.Update(old => old with { Pictures = !shown }));
+        Assert.True(
+            await _services.App.Settings.UpdateAsync(old => old with { Pictures = !shown })
+        );
 
         var (_, emulator) = await Open();
 

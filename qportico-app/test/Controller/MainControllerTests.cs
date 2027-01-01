@@ -207,6 +207,26 @@ public sealed class MainControllerTests : IDisposable
         Assert.All(session, command => Assert.False(_view.Enabled[command]));
     }
 
+    /// <summary>Without the message, the user would find the settings gone and not know why.</summary>
+    [Theory]
+    [InlineData("2", true)]
+    [InlineData("1", false)]
+    public void A_settings_file_of_a_newer_version_gives_a_notice(string version, bool told)
+    {
+        using var services = new Services();
+        Directory.CreateDirectory(services.Settings);
+        File.WriteAllText(
+            Path.Combine(services.Settings, SettingsStore.FileName),
+            $"version={version}\n"
+        );
+        services.App.Settings.Load();
+        var view = new FakeMainView();
+
+        _ = new MainController(view, services.App);
+
+        Assert.Equal(told ? Messages.Get(UiText.NoticeNewerSettings) : null, view.Notice);
+    }
+
     private void ChooseAndFinish(CommandId command)
     {
         _view.Choose(command);

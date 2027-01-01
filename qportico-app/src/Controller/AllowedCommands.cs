@@ -8,8 +8,11 @@ namespace QPortico.App.Controller;
 /// another one, and so is one whose program is found in another place. UI thread only.
 /// </summary>
 /// <param name="saved">The hashes in the settings.</param>
-/// <param name="save">Saves them.</param>
-internal sealed class AllowedCommands(CommandHashes saved, Action<CommandHashes> save)
+/// <param name="save">Saves a change of them. It gets the saved ones, which another program can have changed.</param>
+internal sealed class AllowedCommands(
+    CommandHashes saved,
+    Action<Func<CommandHashes, CommandHashes>> save
+)
 {
     private CommandHashes _allowed = saved;
 
@@ -18,6 +21,6 @@ internal sealed class AllowedCommands(CommandHashes saved, Action<CommandHashes>
     internal void Add(SshProgram program)
     {
         _allowed = _allowed.With(program.Line, program.Path);
-        save(_allowed);
+        save(now => now.With(program.Line, program.Path));
     }
 }

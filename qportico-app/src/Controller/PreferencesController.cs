@@ -73,7 +73,12 @@ internal sealed class PreferencesController(
         }
         if (chosen.Tunnel != shown.Tunnel)
         {
-            saver.Save(settings => settings with { Tunnel = chosen.Tunnel });
+            saver.Save(settings =>
+                settings with
+                {
+                    Tunnel = settings.Tunnel.Changed(shown.Tunnel, chosen.Tunnel),
+                }
+            );
         }
         if (chosen.DebugLogFile != shown.DebugLogFile)
         {

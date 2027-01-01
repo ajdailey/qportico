@@ -9,7 +9,7 @@ Types with no user interface and no Avalonia reference.
 | `Config` | `SettingsLocation`: which folder holds the settings |
 | `Concurrency` | `Workers`: starts, cancels and awaits every background task, and logs a failure without its message |
 | `Logging` | `LogHub` (the logger factory), `RecentLog`, `LogFile`, `SecretNames`, `UnhandledErrors` and its `CrashLog`. `FailureText`: an exception without its message, for code that handles texts of a host or of the user |
-| `IO` | `AtomicFile`: replaces a file as a whole; `Write` for the program's files, `WriteWithFolderAccess` for what the user saves. `PngWriter`: writes a picture as a PNG file, row by row, without metadata. `SafePath`, `ConfiguredPath`: see [Paths](#paths). `SteadyFile`: see [Files that others write](#files-that-others-write) |
+| `IO` | `AtomicFile`: replaces a file as a whole; `Write` for the program's files, `WriteWithFolderAccess` for what the user saves. `PngWriter`: writes a picture as a PNG file, row by row, without metadata. `SafePath`, `ConfiguredPath`: see [Paths](#paths). `SteadyFile`: see [Files that others write](#files-that-others-write). `SharedFile`: see [Files that several copies change](#files-that-several-copies-change) |
 | `Ssh` | `ISshConnector` and what it returns, `ISshQuestions`, `SshException`; implemented by `qportico-ssh`. `HostPattern`, `HostName`: patterns of host names, and which texts are names |
 | `Ssh.Config` | `HostConfig`: what `~/.ssh/config` says about a host; see [OpenSSH configuration files](#openssh-configuration-files) |
 | `Terminal` | `ITerminalEmulator`, `TerminalFrame` and the channel of a shell; implemented by `qportico-terminal` |
@@ -102,6 +102,16 @@ known-hosts or key file. After about a second it throws `FileBusyException`.
   the key itself.
 - Not noticed: a program that pauses in the middle of its write for as long as the whole
   read takes.
+
+## Files that several copies change
+
+`SharedFile.HoldAsync` takes a lock file, and the change reads the file again before it writes. Write only what follows from
+that reading, never what the program kept in memory. It waits for the lock 2 s at most, then throws an `IOException`.
+
+- The lock is an open with `FileShare.None`: mandatory on Windows, `flock` on Linux and macOS. It ends with the process.
+- It keeps out only programs that take it. An editor does not, and some network drives ignore it.
+- `Read` takes no lock, because a writer replaces the file as a whole.
+- `SetAside` renames a damaged file and keeps the earlier copies.
 
 ## OpenSSH configuration files
 

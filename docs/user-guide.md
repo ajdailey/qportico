@@ -249,8 +249,8 @@ A `ProxyCommand` names a program on your computer that makes the connection to t
    | **Allow Always** | The program starts now and later without a question, for every host that uses this line. When the line or the path of its program changes, QPortico asks again |
    | **Refuse** | Nothing starts. Enter and Escape do the same |
 
-QPortico ends the program with the session. To withdraw every **Allow Always**, close QPortico and delete the
-`commands.allowed` line in `qportico.conf` in the settings folder.
+QPortico ends the program with the session. To withdraw every **Allow Always**, delete the `commands.allowed` line in
+`qportico.conf` in the settings folder, then close every QPortico window.
 
 QPortico starts the program without a shell. Follow these rules for the line:
 
@@ -302,8 +302,8 @@ To connect without the question:
 - In place of `CanonicalizeHostname`, write the full name of the host in `Hostname`, and add `CanonicalizeHostname no` to
   its `Host` block.
 
-To withdraw every **Connect Anyway**, close QPortico and delete the `config.allowed` line in `qportico.conf` in the
-settings folder.
+To withdraw every **Connect Anyway**, delete the `config.allowed` line in `qportico.conf` in the settings folder, then
+close every QPortico window.
 
 ### Supported settings
 
@@ -554,7 +554,8 @@ The folder holds:
 | File or folder | Contents |
 |---|---|
 | `qportico.conf` | Settings, written the first time you change one |
-| `qportico.conf.invalid` | A copy of a settings file QPortico could not read |
+| `qportico.conf.<time>.invalid` | A settings file that QPortico could not read, or that a newer version wrote. You can delete it |
+| `settings.lock` | Empty. QPortico locks it while it saves, so that several QPortico windows keep each other's changes |
 | `logs` | Debug log files and crash files |
 
 Only your account can read these files; on Windows the system and administrators can too.

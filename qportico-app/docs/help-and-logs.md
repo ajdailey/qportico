@@ -72,7 +72,7 @@ whole delay once it runs.
 ## Settings file
 
 `SettingsStore` reads and writes `qportico.conf`: `key=value` lines with
-`version=1`.
+`version=1`, which `SettingsLines` parses.
 
 | Key | Values | Default |
 |---|---|---|
@@ -95,15 +95,16 @@ whole delay once it runs.
 `font.zoom`, which it clears for a new size. It applies only what the user changed in the dialog. An edit of the file
 counts at the next start.
 
-`Load` and `Update` handle a bad file as follows:
+`Load` and `UpdateAsync` handle a bad file as follows:
 
 | Case | Result |
 |---|---|
 | Missing file | Defaults; the first change creates it |
 | Unknown value, or a number out of its bounds | That key's default, with a warning |
 | Unknown key | Kept at the next save |
-| Unreadable file, a line without `=`, another version, or over 1 MiB | Defaults, with a warning; the next save first renames it to `qportico.conf.invalid` |
-| Failed save | A warning and a notice; the change applies until exit |
+| Unreadable file, a line without `=`, another version, or over 1 MiB | Defaults, with a warning; the next save first renames it to `qportico.conf.<time>.invalid`. A higher version also gives a notice |
+| Damaged while QPortico runs | The next save renames it too, and keeps the settings of the run without the approvals and `config.seen` |
+| Failed save, also when the lock is not free within 2 s | A warning and a notice; the change applies until exit, and the next save repeats it |
 
 A `font.family` that is proportional or not installed gives a notice and a warning at
 the start. The terminal then uses the platform's font, and the setting stays. Where a
@@ -119,5 +120,6 @@ and logs one warning.
 the changes that wait. An unexpected exception is logged and shown like a failed
 save, and later changes are still saved.
 
-`Update` applies changes one after another under a lock, so two concurrent
-changes keep both.
+Several programs can have the same settings folder. `UpdateAsync` takes `settings.lock`, reads the file again and runs the
+change on what it read, never on `Current`: a line that another program or the user removed would come back otherwise, an
+approval among them. A change must set only what the user changed.

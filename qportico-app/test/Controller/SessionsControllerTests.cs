@@ -33,10 +33,15 @@ public sealed class SessionsControllerTests : IDisposable
 
     /// <summary>The font can be installed later, so the setting stays.</summary>
     [Fact]
-    public void A_font_that_is_not_fixed_width_is_refused_with_a_notice()
+    public async Task A_font_that_is_not_fixed_width_is_refused_with_a_notice()
     {
         using var services = new Services();
-        services.App.Settings.Update(settings => settings with { Font = new("Mock Serif", 20) });
+        await services.App.Settings.UpdateAsync(settings =>
+            settings with
+            {
+                Font = new("Mock Serif", 20),
+            }
+        );
         var view = new FakeMainView { BadFont = "Mock Serif" };
         var controller = new MainController(view, services.App);
 
@@ -76,7 +81,7 @@ public sealed class SessionsControllerTests : IDisposable
     [Fact]
     public async Task A_connection_gets_the_tunnel_limits_of_the_settings()
     {
-        _services.App.Settings.Update(settings =>
+        await _services.App.Settings.UpdateAsync(settings =>
             settings with
             {
                 Tunnel = new TunnelSettings(12, 34),
@@ -529,7 +534,12 @@ public sealed class SessionsControllerTests : IDisposable
     [Fact]
     public async Task Zoom_stops_at_the_limits_and_reset_returns_to_the_set_size()
     {
-        _services.App.Settings.Update(settings => settings with { Font = new(null, Size: 20) });
+        await _services.App.Settings.UpdateAsync(settings =>
+            settings with
+            {
+                Font = new(null, Size: 20),
+            }
+        );
         var view = new FakeMainView();
         var controller = new MainController(view, _services.App);
         controller.Open(Destination.Parse("river")!);

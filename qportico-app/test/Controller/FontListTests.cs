@@ -45,11 +45,12 @@ public sealed class FontListTests : IDisposable
             "$Default",
             ".Mock UI",
             new string('m', 129),
+            "Mock \u202e Mono",
         ];
-        _reader.Installed = () => [.. strange, "Mock \u202e Mono", "_Mock"];
+        _reader.Installed = () => [.. strange, "_Mock"];
 
-        Assert.Equal(2, Find().Count);
-        Assert.Equal(2, _reader.Measured.Count);
+        Assert.Equal(["_Mock"], Find());
+        Assert.Single(_reader.Measured);
     }
 
     [Fact]

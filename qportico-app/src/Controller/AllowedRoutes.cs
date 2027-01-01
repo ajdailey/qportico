@@ -8,8 +8,8 @@ namespace QPortico.App.Controller;
 /// a file changes. UI thread only.
 /// </summary>
 /// <param name="saved">The hashes in the settings.</param>
-/// <param name="save">Saves them.</param>
-internal sealed class AllowedRoutes(RouteHashes saved, Action<RouteHashes> save)
+/// <param name="save">Saves a change of them. It gets the saved ones, which another program can have changed.</param>
+internal sealed class AllowedRoutes(RouteHashes saved, Action<Func<RouteHashes, RouteHashes>> save)
 {
     private RouteHashes _allowed = saved;
 
@@ -18,6 +18,6 @@ internal sealed class AllowedRoutes(RouteHashes saved, Action<RouteHashes> save)
     internal void Add(RouteDoubt doubt)
     {
         _allowed = _allowed.With(doubt.Key);
-        save(_allowed);
+        save(now => now.With(doubt.Key));
     }
 }

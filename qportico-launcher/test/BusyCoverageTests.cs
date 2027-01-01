@@ -10,6 +10,8 @@ public sealed class BusyCoverageTests
 
     private const string _busyWork = "QPortico.App.Controller.BusyWork::Start";
 
+    private const string _busyTask = "QPortico.App.Controller.BusyWork::StartTask";
+
     /// <summary>What the user sees while a task runs.</summary>
     private enum Shows
     {
@@ -39,12 +41,23 @@ public sealed class BusyCoverageTests
 
     private static readonly Dictionary<string, Site> _sites = new()
     {
+        ["App.Controller.BusyWork#StartTask"] = new(
+            Shows.Busy,
+            "App.Controller.BusyWork#StartTask",
+            "QPortico.App.View.BusyCounter::Raise"
+        ),
+        // It waits for the task's result.
         ["App.Controller.BusyWork#Start"] = new(
             Shows.Busy,
             "App.Controller.BusyWork#Start",
-            "QPortico.App.View.BusyCounter::Raise"
+            _busyTask
         ),
-        // The log switch, the folders and the licenses of the Help menu.
+        ["App.Controller.HelpController#SwitchDebugLog"] = new(
+            Shows.Busy,
+            "App.Controller.HelpController#SwitchDebugLog",
+            _busyTask
+        ),
+        // The folders and the licenses of the Help menu.
         ["App.Controller.HelpController#Show"] = new(
             Shows.Busy,
             "App.Controller.HelpController#Show",
@@ -100,7 +113,7 @@ public sealed class BusyCoverageTests
         Assert.Equal(
             _sites.Keys.Order(StringComparer.Ordinal),
             _calls
-                .Where(call => call.Target is _workers or _busyWork)
+                .Where(call => call.Target is _workers or _busyWork or _busyTask)
                 .Select(call => call.Site)
                 .Distinct()
                 .Order(StringComparer.Ordinal)
@@ -120,7 +133,9 @@ public sealed class BusyCoverageTests
     [Fact]
     public void A_missing_call_is_noticed()
     {
-        Assert.True(Makes("App.Controller.BusyWork#Start", "QPortico.App.View.BusyCounter::Raise"));
+        Assert.True(
+            Makes("App.Controller.BusyWork#StartTask", "QPortico.App.View.BusyCounter::Raise")
+        );
         Assert.False(
             Makes("App.Controller.SettingsSaver#Save", "QPortico.App.View.BusyCounter::Raise")
         );

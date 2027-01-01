@@ -62,6 +62,18 @@ internal static class SecurityRuleSamples
     internal static void FolderAccessWritten(Core.Util.Os.OsTraits os, string path) =>
         Core.IO.AtomicFile.WriteWithFolderAccess(path, _ => { }, os, default);
 
+    internal static void ReplacesText(Core.Util.Os.OsTraits os, string path) =>
+        Core.IO.AtomicFile.Write(path, "", os);
+
+    internal static void ReplacesBytes(Core.Util.Os.OsTraits os, string path) =>
+        Core.IO.AtomicFile.Write(path, _ => { }, os, default);
+
+    internal static async Task ReplacesInAsync(Core.Util.Os.OsTraits os, string path)
+    {
+        await Task.Yield();
+        Core.IO.AtomicFile.Write(path, "", os);
+    }
+
     internal static Process? StartsProgram(ProcessStartInfo start) => Process.Start(start);
 
     internal static ProcessStartInfo StartsLater(string path) => new(path, ["argument"]);

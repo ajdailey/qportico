@@ -27,6 +27,9 @@ public sealed class SecurityRules
     private const string _folderAccess =
         @"^QPortico\.Core\.(Util\.Os\.\w+Traits::CreateWithFolderAccess|IO\.AtomicFile::WriteWithFolderAccess)\(";
 
+    /// <summary>Calls that replace a file with what the program has in memory.</summary>
+    private const string _replaces = @"^QPortico\.Core\.IO\.AtomicFile::Write\(";
+
     private const string _processes = @"^System\.Diagnostics\.Process(::Start|StartInfo::\.ctor)";
 
     private const string _shells =
@@ -102,6 +105,17 @@ public sealed class SecurityRules
             Find(Shipped.All, _folderAccess).Select(call => call.Type).Distinct().Order()
         );
 
+    /// <summary>
+    /// The settings folder can belong to several running programs. A write past the lock would undo the change of another
+    /// one.
+    /// </summary>
+    [Fact]
+    public void The_files_of_the_program_are_replaced_only_under_the_lock() =>
+        Assert.Equal(
+            ["QPortico.Core.IO.AtomicFile", "QPortico.Core.IO.SharedFile"],
+            Find(Shipped.All, _replaces).Select(call => call.Type).Distinct().Order()
+        );
+
     [Fact]
     public void Processes_start_only_in_platform_namespaces() =>
         Assert.DoesNotContain(Find(Shipped.All, _processes), call => !IsPlatform(call));
@@ -160,6 +174,7 @@ public sealed class SecurityRules
     [InlineData(_files, "Files", "Creates")]
     [InlineData(_openCreations, "Creates")]
     [InlineData(_folderAccess, "FolderAccess")]
+    [InlineData(_replaces, "Replaces")]
     [InlineData(_processes, "Starts", "Shell")]
     [InlineData(_shells, "Shell")]
     [InlineData(_certificates, "Certificate")]

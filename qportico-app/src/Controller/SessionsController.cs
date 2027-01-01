@@ -56,14 +56,19 @@ internal sealed class SessionsController
         _font = services.Settings.Current.Font;
         _pictures = services.Settings.Current.Pictures;
         _leftOptionAsAlt = services.Settings.Current.LeftOptionAsAlt;
-        Seen = new SeenNotes(services.Settings.Current.Seen, seen =>
-            saver.Save(settings => settings with { Seen = seen })
+        Seen = new SeenNotes(services.Settings.Current.Seen, change =>
+            saver.Save(settings => settings with { Seen = change(settings.Seen) })
         );
-        Routes = new AllowedRoutes(services.Settings.Current.AllowedRoutes, allowed =>
-            saver.Save(settings => settings with { AllowedRoutes = allowed })
+        Routes = new AllowedRoutes(services.Settings.Current.AllowedRoutes, change =>
+            saver.Save(settings => settings with { AllowedRoutes = change(settings.AllowedRoutes) })
         );
-        Commands = new AllowedCommands(services.Settings.Current.AllowedCommands, allowed =>
-            saver.Save(settings => settings with { AllowedCommands = allowed })
+        Commands = new AllowedCommands(services.Settings.Current.AllowedCommands, change =>
+            saver.Save(settings =>
+                settings with
+                {
+                    AllowedCommands = change(settings.AllowedCommands),
+                }
+            )
         );
         _family = Usable(_font.Family);
         view.SessionSelected += () =>
@@ -409,7 +414,7 @@ internal sealed class SessionsController
             var points = font.Effective(_services.Os.TerminalFontPoints);
             _view.ShowNotice(Messages.Format(UiText.NoticeFontSize, points));
         }
-        _saver.Save(settings => settings with { Font = font });
+        _saver.Save(settings => settings with { Font = settings.Font.Changed(before, font) });
     }
 
     private void ApplyLook()

@@ -184,6 +184,9 @@ For the options, run: qportico --help</value>
   <data name="NoticeNotSaved" xml:space="preserve">
     <value>Cannot save the settings. The change applies until QPortico closes. For the reason, see Help &gt; Show Log.</value>
   </data>
+  <data name="NoticeNewerSettings" xml:space="preserve">
+    <value>A newer version of QPortico wrote the settings file, so its settings do not apply. Your next change renames it and starts a new one.</value>
+  </data>
   <data name="NoticeNotCopied" xml:space="preserve">
     <value>Cannot copy to the clipboard. For the reason, see Help &gt; Show Log.</value>
   </data>

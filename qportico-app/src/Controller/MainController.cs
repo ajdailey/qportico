@@ -65,6 +65,10 @@ public sealed class MainController
             ),
             ChangeTheme
         );
+        if (services.Settings.IsNewer)
+        {
+            view.ShowNotice(Messages.Get(UiText.NoticeNewerSettings));
+        }
         new DriveCheck(services, text => IfOpen(() => view.ShowNotice(text))).Start();
         view.CommandChosen += command =>
             services.Activity.Run(command.ToString(), () => Execute(command));

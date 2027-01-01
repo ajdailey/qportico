@@ -101,20 +101,26 @@ internal sealed class HelpController
     {
         // The item shows the file's real state, so it stays as it was when the switch fails.
         _view.SetMark(CommandId.DebugLogFile, !on);
-        Show(
+        _work.StartTask(
             "switch-debug-log",
-            _ =>
+            async _ =>
             {
                 var notice = on ? OpenLog() : CloseLog();
                 var open = _services.LogFile.IsOpen;
-                _services.Settings.Update(settings => settings with { DebugLogFile = open });
+                await _services.Settings.UpdateAsync(settings =>
+                    settings with
+                    {
+                        DebugLogFile = open,
+                    }
+                );
                 return notice;
             },
             notice =>
-            {
-                _view.SetMark(CommandId.DebugLogFile, _services.LogFile.IsOpen);
-                _view.ShowNotice(notice);
-            }
+                _ifOpen(() =>
+                {
+                    _view.SetMark(CommandId.DebugLogFile, _services.LogFile.IsOpen);
+                    _view.ShowNotice(notice);
+                })
         );
     }
 

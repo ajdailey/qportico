@@ -159,6 +159,9 @@ public enum UiText
     /// <summary>The settings file could not be written.</summary>
     NoticeNotSaved,
 
+    /// <summary>The settings file is of a later version.</summary>
+    NoticeNewerSettings,
+
     /// <summary>The clipboard did not take a text.</summary>
     NoticeNotCopied,
 

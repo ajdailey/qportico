@@ -7,8 +7,8 @@ namespace QPortico.App.Controller;
 /// gives new ones. UI thread only.
 /// </summary>
 /// <param name="saved">The hashes in the settings.</param>
-/// <param name="save">Saves them.</param>
-internal sealed class SeenNotes(SeenHashes saved, Action<SeenHashes> save)
+/// <param name="save">Saves a change of them. It gets the saved ones, which another program can have changed.</param>
+internal sealed class SeenNotes(SeenHashes saved, Action<Func<SeenHashes, SeenHashes>> save)
 {
     private SeenHashes _seen = saved;
 
@@ -20,12 +20,14 @@ internal sealed class SeenNotes(SeenHashes saved, Action<SeenHashes> save)
     internal void Add(IEnumerable<string> once)
     {
         // One that is there already would move to the end, and be saved for nothing.
-        var now = once.Where(each => !Contains(each))
-            .Aggregate(_seen, (seen, each) => seen.With(each));
-        if (now != _seen)
+        string[] added = [.. once.Where(each => !Contains(each))];
+        if (added.Length > 0)
         {
-            _seen = now;
-            save(now);
+            _seen = With(_seen, added);
+            save(now => With(now, added));
         }
     }
+
+    private static SeenHashes With(SeenHashes seen, string[] added) =>
+        added.Aggregate(seen, (all, each) => all.With(each));
 }

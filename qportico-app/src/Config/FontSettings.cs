@@ -1,3 +1,5 @@
+using QPortico.Core.Util;
+
 namespace QPortico.App.Config;
 
 /// <summary>The terminal's font, with sizes in points.</summary>
@@ -21,8 +23,8 @@ public readonly record struct FontSettings(string? Family = null, int Size = 0, 
         family.Length is > 0 and <= FamilyLength
         // The toolkit reads a font from the address before a #.
         && !family.Contains('#')
-        // A line end would add a setting to the file.
-        && !family.Any(char.IsControl);
+        // A line end would add a setting to the file, and a direction mark would turn the text around the name.
+        && HostText.Clean(family, new HostTextOptions(FamilyLength)) == family;
 
     /// <summary>
     /// Tells whether an installed font can be offered: its name is saved and read back as it is. The toolkit reads a comma
@@ -30,10 +32,19 @@ public readonly record struct FontSettings(string? Family = null, int Size = 0, 
     /// </summary>
     /// <param name="family">The name.</param>
     public static bool IsListed(string family) =>
-        IsFamily(family)
-        && !family.Contains(',')
-        && family[0] is not ('.' or '$')
-        && family.Trim() == family;
+        IsFamily(family) && !family.Contains(',') && family[0] is not ('.' or '$');
+
+    /// <summary>
+    /// Returns these settings with what the user changed. The size and the zoom belong together: a zoom hides the size.
+    /// </summary>
+    /// <param name="before">What the user saw.</param>
+    /// <param name="after">What the user chose.</param>
+    public FontSettings Changed(FontSettings before, FontSettings after) =>
+        new(
+            after.Family == before.Family ? Family : after.Family,
+            (after.Size, after.Zoom) == (before.Size, before.Zoom) ? Size : after.Size,
+            (after.Size, after.Zoom) == (before.Size, before.Zoom) ? Zoom : after.Zoom
+        );
 
     /// <summary>Returns the size to draw with: the zoomed, else the set, else the platform's.</summary>
     /// <param name="platform">The platform's size.</param>

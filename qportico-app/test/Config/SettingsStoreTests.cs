@@ -21,13 +21,15 @@ public sealed class SettingsStoreTests : IDisposable
     }
 
     [Fact]
-    public void Changes_survive_a_restart_and_unknown_keys_stay()
+    public async Task Changes_survive_a_restart_and_unknown_keys_stay()
     {
         Write("version=1\n# note\nfuture.key=a=b\n");
         var store = Create();
         store.Load();
 
-        Assert.True(store.Update(_ => new Settings(ThemeMode.Light, DebugLogFile: true)));
+        Assert.True(
+            await store.UpdateAsync(_ => new Settings(ThemeMode.Light, DebugLogFile: true))
+        );
 
         Assert.Equal(new Settings(ThemeMode.Light, DebugLogFile: true), Create().Load());
         Assert.Contains("future.key=a=b\n", Read(), StringComparison.Ordinal);
@@ -42,21 +44,25 @@ public sealed class SettingsStoreTests : IDisposable
     }
 
     [Fact]
-    public void Allowed_commands_survive_a_restart_as_hashes()
+    public async Task Allowed_commands_survive_a_restart_as_hashes()
     {
         var allowed = default(CommandHashes).With("mock flagword", "a");
 
-        Assert.True(Create().Update(settings => settings with { AllowedCommands = allowed }));
+        Assert.True(
+            await Create().UpdateAsync(settings => settings with { AllowedCommands = allowed })
+        );
 
         Assert.True(Create().Load().AllowedCommands.Contains("mock flagword", "a"));
         Assert.DoesNotContain("flagword", Read(), StringComparison.Ordinal);
     }
 
     [Fact]
-    public void The_left_Option_key_types_until_the_file_says_Alt()
+    public async Task The_left_Option_key_types_until_the_file_says_Alt()
     {
         Assert.False(Create().Load().LeftOptionAsAlt);
-        Assert.True(Create().Update(settings => settings with { LeftOptionAsAlt = true }));
+        Assert.True(
+            await Create().UpdateAsync(settings => settings with { LeftOptionAsAlt = true })
+        );
 
         Assert.Contains("keys.option.alt=true\n", Read(), StringComparison.Ordinal);
         Assert.True(Create().Load().LeftOptionAsAlt);
@@ -78,12 +84,12 @@ public sealed class SettingsStoreTests : IDisposable
     [InlineData(OtherWriters.Some)]
     [InlineData(OtherWriters.ForeignOwner)]
     [InlineData(null)]
-    public void Approvals_in_a_file_that_others_can_write_count_as_none(OtherWriters? writers)
+    public async Task Approvals_in_a_file_that_others_can_write_count_as_none(OtherWriters? writers)
     {
         var allowed = default(CommandHashes).With("mock", "a");
         var routes = default(RouteHashes).With(new string('A', 64));
-        Create()
-            .Update(settings =>
+        await Create()
+            .UpdateAsync(settings =>
                 settings with
                 {
                     AllowedCommands = allowed,
@@ -100,7 +106,7 @@ public sealed class SettingsStoreTests : IDisposable
         Assert.Equal(new Settings(DebugLogFile: true), store.Load());
 
         // The next save makes the file the user's own, so what it held must not come back.
-        Assert.True(store.Update(settings => settings));
+        Assert.True(await store.UpdateAsync(settings => settings));
         Assert.Equal(default, Create().Load().AllowedCommands);
         Assert.Equal(default, Create().Load().AllowedRoutes);
     }
@@ -116,14 +122,14 @@ public sealed class SettingsStoreTests : IDisposable
     [InlineData(4)]
     [InlineData(72)]
     [InlineData(0)]
-    public void Font_and_colors_survive_a_restart(int points)
+    public async Task Font_and_colors_survive_a_restart(int points)
     {
         var settings = new Settings(
             Colors: "paper",
             Font: new FontSettings("Some Mono", points, points)
         );
 
-        Assert.True(Create().Update(_ => settings));
+        Assert.True(await Create().UpdateAsync(_ => settings));
 
         Assert.Equal(settings, Create().Load());
     }
@@ -144,11 +150,11 @@ public sealed class SettingsStoreTests : IDisposable
     [Theory]
     [InlineData(8, 5)]
     [InlineData(1024, 300)]
-    public void Tunnel_limits_survive_a_restart(int connections, int seconds)
+    public async Task Tunnel_limits_survive_a_restart(int connections, int seconds)
     {
         var settings = new Settings { Tunnel = new TunnelSettings(connections, seconds) };
 
-        Assert.True(Create().Update(_ => settings));
+        Assert.True(await Create().UpdateAsync(_ => settings));
 
         Assert.Equal(settings, Create().Load());
     }
@@ -158,12 +164,12 @@ public sealed class SettingsStoreTests : IDisposable
     [InlineData("view.pictures=true\n", true)]
     [InlineData("view.pictures=false\n", false)]
     [InlineData("view.pictures=maybe\n", true)]
-    public void Pictures_show_unless_the_file_turns_them_off(string line, bool shown)
+    public async Task Pictures_show_unless_the_file_turns_them_off(string line, bool shown)
     {
         Write($"version=1\n{line}");
         Assert.Equal(shown, Create().Load().Pictures);
 
-        Assert.True(Create().Update(old => old with { Pictures = !shown }));
+        Assert.True(await Create().UpdateAsync(old => old with { Pictures = !shown }));
         Assert.Equal(!shown, Create().Load().Pictures);
     }
 
@@ -190,27 +196,69 @@ public sealed class SettingsStoreTests : IDisposable
     [InlineData("version=2\nui.theme=dark\n")]
     [InlineData("ui.theme=dark\n")]
     [InlineData("version=1\nnot a setting\n")]
-    public void An_invalid_file_gives_the_defaults_and_the_next_save_keeps_a_copy(string text)
+    public async Task An_invalid_file_gives_the_defaults_and_the_next_save_keeps_a_copy(string text)
     {
         Write(text);
         var store = Create();
 
         Assert.Equal(new Settings(), store.Load());
-        Assert.True(store.Update(settings => settings with { Theme = ThemeMode.Light }));
+        Assert.True(await store.UpdateAsync(settings => settings with { Theme = ThemeMode.Light }));
 
-        Assert.Equal(text, File.ReadAllText(_folder.File(SettingsStore.FileName + ".invalid")));
+        Assert.Equal(text, File.ReadAllText(Assert.Single(Aside())));
         Assert.Equal(ThemeMode.Light, Create().Load().Theme);
     }
 
+    /// <summary>The earlier copy has what the user had before, so it stays.</summary>
     [Fact]
-    public void An_invalid_file_the_user_deletes_does_not_block_later_saves()
+    public async Task Each_invalid_file_is_kept_under_its_own_name()
+    {
+        string[] texts = ["not a setting", "version=1\nneither\n"];
+        foreach (var text in texts)
+        {
+            Write(text);
+            Assert.True(await Create().UpdateAsync(settings => settings));
+        }
+
+        Assert.Equal(texts.Order(), Aside().Select(File.ReadAllText).Order());
+    }
+
+    [Theory]
+    [InlineData("2", true)]
+    [InlineData("10", true)]
+    [InlineData("0", false)]
+    [InlineData("1.5", false)]
+    [InlineData("", false)]
+    public void Only_a_later_version_counts_as_newer(string version, bool newer)
+    {
+        Write($"version={version}\n");
+        var store = Create();
+
+        store.Load();
+
+        Assert.Equal(newer, store.IsNewer);
+    }
+
+    /// <summary>A direction mark would turn the text that names the font.</summary>
+    [Theory]
+    [InlineData("Mock\u202EMono")]
+    [InlineData("Mock\u200BMono")]
+    [InlineData("Mock\u2028Mono")]
+    public void A_font_family_with_hidden_characters_is_ignored(string family)
+    {
+        Write($"version=1\nfont.family={family}\n");
+
+        Assert.Null(Create().Load().Font.Family);
+    }
+
+    [Fact]
+    public async Task An_invalid_file_the_user_deletes_does_not_block_later_saves()
     {
         Write("not a setting");
         var store = Create();
         store.Load();
         File.Delete(_folder.File(SettingsStore.FileName));
 
-        Assert.True(store.Update(settings => settings with { Theme = ThemeMode.Light }));
+        Assert.True(await store.UpdateAsync(settings => settings with { Theme = ThemeMode.Light }));
 
         Assert.Equal(ThemeMode.Light, Create().Load().Theme);
     }
@@ -233,7 +281,7 @@ public sealed class SettingsStoreTests : IDisposable
     }
 
     [Fact]
-    public void An_invalid_file_deleted_with_its_folder_does_not_block_later_saves()
+    public async Task An_invalid_file_deleted_with_its_folder_does_not_block_later_saves()
     {
         var folder = Directory.CreateDirectory(_folder.File("own")).FullName;
         File.WriteAllText(Path.Combine(folder, SettingsStore.FileName), "not a setting");
@@ -241,7 +289,7 @@ public sealed class SettingsStoreTests : IDisposable
         store.Load();
         Directory.Delete(folder, recursive: true);
 
-        Assert.True(store.Update(settings => settings with { Theme = ThemeMode.Light }));
+        Assert.True(await store.UpdateAsync(settings => settings with { Theme = ThemeMode.Light }));
     }
 
     /// <summary>The file has one setting in a line.</summary>
@@ -267,12 +315,12 @@ public sealed class SettingsStoreTests : IDisposable
     }
 
     [Fact]
-    public void The_icon_in_the_previews_is_off_until_it_is_set()
+    public async Task The_icon_in_the_previews_is_off_until_it_is_set()
     {
         var store = Create();
         Assert.False(store.Load().PreviewIcon);
 
-        Assert.True(store.Update(settings => settings with { PreviewIcon = true }));
+        Assert.True(await store.UpdateAsync(settings => settings with { PreviewIcon = true }));
 
         Assert.Contains(
             "taskbar.icon-only=true",
@@ -308,17 +356,20 @@ public sealed class SettingsStoreTests : IDisposable
     }
 
     [Fact]
-    public void A_failed_save_reports_false_and_the_change_applies()
+    public async Task A_failed_save_reports_false_and_the_change_applies()
     {
         var file = _folder.File("occupied");
         File.WriteAllText(file, "");
         var store = new SettingsStore(file, OsTraits.Current, NullLogger.Instance);
 
-        Assert.False(store.Update(settings => settings with { Theme = ThemeMode.Dark }));
+        Assert.False(await store.UpdateAsync(settings => settings with { Theme = ThemeMode.Dark }));
         Assert.Equal(ThemeMode.Dark, store.Current.Theme);
     }
 
     private SettingsStore Create() => new(_folder.Path, OsTraits.Current, NullLogger.Instance);
+
+    private string[] Aside() =>
+        Directory.GetFiles(_folder.Path, SettingsStore.FileName + ".*.invalid");
 
     private string Read() => File.ReadAllText(_folder.File(SettingsStore.FileName));
 

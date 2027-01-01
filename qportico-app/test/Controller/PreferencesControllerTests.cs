@@ -98,9 +98,11 @@ public sealed class PreferencesControllerTests : IDisposable
 
     /// <summary>A font of the settings file that is missing today does not stop another change.</summary>
     [Fact]
-    public void A_missing_font_that_was_there_before_stays()
+    public async Task A_missing_font_that_was_there_before_stays()
     {
-        Assert.True(_services.App.Settings.Update(old => old with { Font = new("Mock Serif") }));
+        Assert.True(
+            await _services.App.Settings.UpdateAsync(old => old with { Font = new("Mock Serif") })
+        );
         _ = new MainController(_view, _services.App);
         var (shown, submit) = Open();
         Assert.Equal("Mock Serif", shown.FontFamily);
@@ -124,9 +126,11 @@ public sealed class PreferencesControllerTests : IDisposable
     }
 
     [Fact]
-    public void The_icon_in_the_previews_counts_from_the_start()
+    public async Task The_icon_in_the_previews_counts_from_the_start()
     {
-        Assert.True(_services.App.Settings.Update(old => old with { PreviewIcon = true }));
+        Assert.True(
+            await _services.App.Settings.UpdateAsync(old => old with { PreviewIcon = true })
+        );
 
         _ = new MainController(_view, _services.App);
 

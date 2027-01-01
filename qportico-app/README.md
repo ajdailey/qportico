@@ -9,7 +9,7 @@ reference.
 | `Cli` | `CommandLine.Parse` and the actions it returns |
 | `Command` | `CommandId`, `MenuTable`: the menus, and `Keymap`: the shortcuts, both for every platform |
 | `Connection` | `Destination`: `[user@]host[:port]`; `TargetBuilder`: how a host is reached; `SessionServices`; `HostTextLength` |
-| `Config` | `Settings` and `SettingsStore`: `qportico.conf` |
+| `Config` | `Settings` and `SettingsStore`: `qportico.conf`. `SettingsLines` reads and writes its lines. A change runs on the settings just read, under the lock of `SharedFile` |
 | `Controller` | `MainController` and `HelpController`: the main window's commands; `SessionsController` and `SessionController`: the tabs; `PreferencesController`; `FontList`; `DriveCheck`; `BusyWork` |
 | `Log` | `EventLoopWatchdog`, and `UiActivity`, the trail of UI operations it logs; `MaskedLog`, which hides the user names of hosts in paths |
 | `Session` | `TerminalSession`: a terminal and its connection |

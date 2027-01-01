@@ -41,7 +41,8 @@ internal sealed class SettingsSaver(
     } = settings.Current;
 
     /// <summary>Saves a change. Callable from any thread.</summary>
-    /// <param name="change">Returns the new settings from the current ones. It runs twice.</param>
+    /// <param name="change">Returns the new settings from those it gets, and changes only what the user changed: it runs more than once, and on
+    /// settings that another program saved.</param>
     internal void Save(Func<Settings, Settings> change)
     {
         lock (_lock)
@@ -58,12 +59,12 @@ internal sealed class SettingsSaver(
             _pending = earlier is null ? change : current => change(earlier(current));
             if (!_running)
             {
-                _running = workers.TryStart("save-settings", _ => SaveAll());
+                _running = workers.TryStart("save-settings", _ => SaveAllAsync());
             }
         }
     }
 
-    private Task SaveAll()
+    private async Task SaveAllAsync()
     {
         while (true)
         {
@@ -73,12 +74,12 @@ internal sealed class SettingsSaver(
                 if (_pending is null)
                 {
                     _running = false;
-                    return Task.CompletedTask;
+                    return;
                 }
                 change = _pending;
                 _pending = null;
             }
-            if (!TrySave(change))
+            if (!await TrySaveAsync(change).ConfigureAwait(false))
             {
                 ui.Post("settings-not-saved", failed);
             }
@@ -86,11 +87,11 @@ internal sealed class SettingsSaver(
     }
 
     /// <summary>Saves; a failure of one change must not end the saving of later ones.</summary>
-    private bool TrySave(Func<Settings, Settings> change)
+    private async Task<bool> TrySaveAsync(Func<Settings, Settings> change)
     {
         try
         {
-            return settings.Update(change);
+            return await settings.UpdateAsync(change).ConfigureAwait(false);
         }
         catch (Exception e)
         {

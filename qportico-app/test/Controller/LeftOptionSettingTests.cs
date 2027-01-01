@@ -38,9 +38,11 @@ public sealed class LeftOptionSettingTests : IDisposable
     }
 
     [Fact]
-    public void A_new_window_starts_with_the_saved_setting()
+    public async Task A_new_window_starts_with_the_saved_setting()
     {
-        Assert.True(_services.App.Settings.Update(old => old with { LeftOptionAsAlt = true }));
+        Assert.True(
+            await _services.App.Settings.UpdateAsync(old => old with { LeftOptionAsAlt = true })
+        );
         var controller = new MainController(_view, _services.App);
 
         controller.Open(new("river", null, 22));

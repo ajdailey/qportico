@@ -101,7 +101,7 @@ public sealed class PictureExportTests : IDisposable
     {
         Assert.SkipWhen(Path.DirectorySeparatorChar == '\\', "Windows uses access lists");
         await Open(new FakePicture(1, 1, CellPixels.Standard));
-        Assert.True(_services.App.Settings.Update(now => now with { Pictures = false }));
+        Assert.True(await _services.App.Settings.UpdateAsync(now => now with { Pictures = false }));
         var other = _folder.File("other");
         File.WriteAllText(other, "");
 

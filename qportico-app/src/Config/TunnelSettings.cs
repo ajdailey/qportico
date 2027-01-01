@@ -28,6 +28,15 @@ public sealed record TunnelSettings(
     /// <summary>A silent client holds its place for five minutes at most.</summary>
     public const int MostSocksSeconds = 300;
 
+    /// <summary>Returns these settings with what the user changed.</summary>
+    /// <param name="before">What the user saw.</param>
+    /// <param name="after">What the user chose.</param>
+    public TunnelSettings Changed(TunnelSettings before, TunnelSettings after) =>
+        new(
+            after.Connections == before.Connections ? Connections : after.Connections,
+            after.SocksSeconds == before.SocksSeconds ? SocksSeconds : after.SocksSeconds
+        );
+
     /// <summary>Returns the limits as a connection takes them.</summary>
     public SshTunnelLimits ToLimits() =>
         new() { Connections = Connections, Request = TimeSpan.FromSeconds(SocksSeconds) };

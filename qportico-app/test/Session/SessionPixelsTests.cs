@@ -124,7 +124,7 @@ public sealed class SessionPixelsTests : IDisposable, ISessionListener
     [Fact]
     public async Task Without_pictures_the_host_does_not_learn_the_size_of_a_cell()
     {
-        Assert.True(_services.App.Settings.Update(old => old with { Pictures = false }));
+        Assert.True(await _services.App.Settings.UpdateAsync(old => old with { Pictures = false }));
         var (shell, emulator) = await Connect();
         Assert.Equal((_size, default), (shell.Size, shell.Cell));
         Assert.False(emulator.ShowsPictures);
