@@ -80,6 +80,9 @@ public sealed class MacTraits : UnixTraits
     public override WindowPreview WindowPreview => WindowPreview.Dock;
 
     /// <inheritdoc/>
+    public override KeyboardSource KeyboardSource => KeyboardSource.Mac;
+
+    /// <inheritdoc/>
     public override bool HasApplicationMenu => true;
 
     /// <inheritdoc/>

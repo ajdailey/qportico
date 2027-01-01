@@ -49,8 +49,19 @@ the tabs and what a tab shows, `Dialogs` the Connect, Preferences and close dial
   selected tab of the active window. A yes counts from one second after that.
 - `BannerView` shows the mark of each host's banner in bold at the left edge and sets the host's text in below it. Keep
   that distance: without it a line the window wraps could look like a mark. A direct connection has no mark.
-- The comma key with Shift is a shortcut on Windows and Linux. X11 tells only what Shift types there, so
-  `KeyMapper.IsCommaKey` knows it by that character and the place of the key.
+- `Platform.KeyboardLayout` tells what a key types alone and with Shift, while anything else is held too. `KeyMapper`
+  needs it for the name of a key in the Kitty form and for the comma key with Shift, which is a shortcut on Windows and
+  Linux. `OsTraits.KeyboardSource` chooses the class once. Where the system does not tell, `KeyMapper` goes by the event
+  and the place of the key.
+
+  | System | Class | When the keys are read again |
+  |---|---|---|
+  | Windows | `WindowsKeyboardLayout` | At a key, when the UI thread has another layout |
+  | macOS | `MacKeyboardLayout` | At a key, when the layout or the kind of keyboard is another one. Ask on the first thread only: the system ends a program that asks from another |
+  | Linux | `X11KeyboardLayout` | When the X server tells of a change. Each event names the layout in use |
+
+  - On Linux a background task has a connection of its own. Do not ask the server on the UI thread: it can be slow.
+  - `X11Loss` keeps the end of the server from ending the program on that task. The toolkit still ends it, as before.
 - The window looks up each key in `Keymap` before the focused control gets it.
   `KeyMapper` translates the rest for the program in the terminal.
 - With Ctrl, `KeyMapper.OnLayout` tells what the key types on the user's layout. A key in the place of a US letter

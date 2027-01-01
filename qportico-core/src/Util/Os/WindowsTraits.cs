@@ -52,6 +52,9 @@ public sealed class WindowsTraits : OsTraits
     public override WindowPreview WindowPreview => WindowPreview.Taskbar;
 
     /// <inheritdoc/>
+    public override KeyboardSource KeyboardSource => KeyboardSource.Windows;
+
+    /// <inheritdoc/>
     public override string SshAgentPipe => "openssh-ssh-agent";
 
     /// <inheritdoc/>

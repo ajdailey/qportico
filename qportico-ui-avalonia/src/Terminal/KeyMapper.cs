@@ -1,6 +1,7 @@
 using Avalonia.Input;
 using QPortico.App.Command;
 using QPortico.Core.Terminal;
+using QPortico.Ui.Platform;
 
 namespace QPortico.Ui.Terminal;
 
@@ -8,7 +9,8 @@ namespace QPortico.Ui.Terminal;
 /// <param name="mac">
 /// True where Cmd is the modifier of the shortcuts and Option types characters.
 /// </param>
-internal sealed class KeyMapper(bool mac)
+/// <param name="layout">Tells what the keys type; null for the layout of the system.</param>
+internal sealed class KeyMapper(bool mac, IKeyboardLayout? layout = null)
 {
     private const KeyModifiers _altGr = KeyModifiers.Control | KeyModifiers.Alt;
 
@@ -148,18 +150,23 @@ internal sealed class KeyMapper(bool mac)
         };
 
     /// <summary>
-    /// Reports whether a key pressed with Shift types a comma without it. Windows names the key so. X11 tells only the
-    /// character that Shift types: <c>&lt;</c> on a US keyboard, <c>;</c> on a German one and most others, <c>?</c> on a
+    /// Reports whether a key pressed with Shift types a comma without it; on a layout of another script, whether it is in
+    /// the place of the US comma. Without the layout, Windows names the key so, and X11 tells only the character that Shift
+    /// types: <c>&lt;</c> on a US keyboard, <c>;</c> on a German one and most others, <c>?</c> on a
     /// French one, where the key has the place of the US M. An input method can leave out the place.
     /// </summary>
-    private static bool IsCommaKey(KeyEventArgs e) =>
+    private bool IsCommaKey(KeyEventArgs e) =>
+        Signs(e) is { Alone: var alone }
+            ? alone == "," || (e.PhysicalKey == PhysicalKey.Comma && KeyScript.IsOther(alone))
+            : LooksLikeCommaKey(e);
+
+    private static bool LooksLikeCommaKey(KeyEventArgs e) =>
         e.Key == Key.OemComma
         || e.KeySymbol == ";"
         || (e.KeySymbol == "?" && e.PhysicalKey is PhysicalKey.M or PhysicalKey.Comma)
         // Another script, or a sign of its own. On a French keyboard the key in the place of the US comma types a dot.
         || (
-            !KeyState.IsWindows(e)
-            && e.PhysicalKey == PhysicalKey.Comma
+            e.PhysicalKey == PhysicalKey.Comma
             && e.Key is not (>= Key.A and <= Key.Z or Key.OemPeriod)
         );
 
@@ -209,19 +216,32 @@ internal sealed class KeyMapper(bool mac)
         && symbol != e.PhysicalKey.ToQwertyKeySymbol(e.KeyModifiers.HasFlag(KeyModifiers.Shift));
 
     /// <summary>
-    /// Returns what a key types without any modifier. The system does not tell it for a sign typed with Shift,
-    /// so it is known only for a digit key and where the key has the signs of a US keyboard.
+    /// Returns what a key types without any modifier, and the character itself when AltGr or Option chose it. Without the
+    /// layout it is known for a sign typed with Shift only on a digit key and where the key has the signs of a US keyboard.
     /// </summary>
-    private static string? Plain(KeyEventArgs e, string character)
+    private string? Plain(KeyEventArgs e, string character)
     {
         // With Ctrl, the character can be that of the US key.
         var typed = Printable(e.AlternateKeyText) ?? character;
         var lower = typed.ToLowerInvariant();
+        if (Signs(e) is { } signs && (Same(signs.Alone) || Same(signs.Shifted)))
+        {
+            return signs.Alone.ToLowerInvariant();
+        }
         return !e.KeyModifiers.HasFlag(KeyModifiers.Shift) || lower != typed ? lower
             : e.PhysicalKey.ToQwertyKeySymbol(true) == typed ? e.PhysicalKey.ToQwertyKeySymbol()
             : !char.IsAsciiDigit(typed[0]) && e.Key is >= Key.D0 and <= Key.D9 ? $"{e.Key - Key.D0}"
             : null;
+
+        // Caps Lock can have chosen the case.
+        bool Same(string? sign) => string.Equals(typed, sign, StringComparison.OrdinalIgnoreCase);
     }
+
+    /// <summary>Returns what a key beside the keypad types, when the system tells.</summary>
+    private KeySigns? Signs(KeyEventArgs e) =>
+        KeyNames.IsOnKeypad(e) ? null
+        : layout is null ? KeyboardLayout.Find(e)
+        : layout.Find(e);
 
     private static string? UsKey(KeyEventArgs e, bool shift = false) =>
         Printable(e.PhysicalKey.ToQwertyKeySymbol(shift));
@@ -270,17 +290,10 @@ internal sealed class KeyMapper(bool mac)
     }
 
     /// <summary>
-    /// Returns what a key types on the user's layout without Ctrl and Alt, or null when the system does not tell.
-    /// <list type="bullet">
-    /// <item>Windows gives no symbol with Ctrl. With Alt it gives the sign without Shift, and a letter as a capital. The
-    /// other text is right in both cases.</item>
-    /// <item>macOS leaves Option out of the other text, so there the symbol comes first.</item>
-    /// <item>X11 gives no symbol for some signs, such as the parentheses.</item>
-    /// </list>
+    /// Returns what a key types on the user's layout without Ctrl and Alt, or null when the system does not tell. Shift
+    /// and, on X11, AltGr count. The symbol alone is not enough: Windows gives none with Ctrl and another one with Alt, and
+    /// X11 none for some signs, such as the parentheses.
     /// </summary>
-    private static string? OnLayout(KeyEventArgs e)
-    {
-        var (symbol, other) = (Printable(e.KeySymbol), Printable(e.AlternateKeyText));
-        return KeyState.IsWindows(e) ? other ?? symbol : symbol ?? other;
-    }
+    private static string? OnLayout(KeyEventArgs e) =>
+        Printable(e.AlternateKeyText) ?? Printable(e.KeySymbol);
 }

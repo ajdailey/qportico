@@ -182,7 +182,7 @@ public sealed class KeyLayoutTests
         };
 
     private static CommandId? Find(KeyLayout layout, PhysicalKey place, KeyModifiers held) =>
-        new KeyMapper(mac: false).Stroke(layout.Event(place, held)) is { } stroke
+        new KeyMapper(mac: false, layout).Stroke(layout.Event(place, held)) is { } stroke
             ? Keymap.Defaults(mac: false).Find(stroke)
             : null;
 }

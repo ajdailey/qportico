@@ -1,9 +1,13 @@
 using Avalonia.Input;
+using QPortico.Ui.Platform;
 
 namespace QPortico.Ui.Tests.Terminal;
 
-/// <summary>The writing keys of a layout of Windows, and their events as the toolkit reports them there.</summary>
-internal sealed class KeyLayout
+/// <summary>
+/// The writing keys of a layout of Windows, and their events as the toolkit reports them there. It stands in for the
+/// layout of the system.
+/// </summary>
+internal sealed class KeyLayout : IKeyboardLayout
 {
     /// <summary>The places of the keys, row by row, as the rows of a layout have them.</summary>
     private static readonly PhysicalKey[] _places =
@@ -43,8 +47,8 @@ internal sealed class KeyLayout
 
     /// <summary>The French layout for typists: signs and letters with an accent in the places of US letters.</summary>
     internal static readonly KeyLayout Bepo = new(
-        "$\"«»()@+-/*=%" + "bépoè^vdljzwê" + "auiectsrnmç" + "àyx.k'qghf",
-        "#1234567890°`" + "BÉPOÈ!VDLJZWÊ" + "AUIECTSRNMÇ" + "ÀYX:K?QGHF"
+        "$\"«»()@+-/*=%" + "bépoè^vdljzwç" + "auie,ctsrnm" + "àyx.k'qghf",
+        "#1234567890°`" + "BÉPOÈ!VDLJZWÇ" + "AUIE;CTSRNM" + "ÀYX:K?QGHF"
     );
 
     internal static readonly KeyLayout Russian = new(
@@ -60,6 +64,11 @@ internal sealed class KeyLayout
             .ToDictionary(each => each.First, each => each.Second);
 
     internal IEnumerable<PhysicalKey> Places => _keys.Keys;
+
+    public KeySigns? Find(KeyEventArgs e) =>
+        _keys.TryGetValue(e.PhysicalKey, out var key)
+            ? new KeySigns($"{key.Plain}", $"{key.Shifted}")
+            : null;
 
     internal string Types(PhysicalKey place, bool shift) =>
         $"{(shift ? _keys[place].Shifted : _keys[place].Plain)}";
@@ -83,6 +92,7 @@ internal sealed class KeyLayout
                 : Key.Oem8,
             PhysicalKey = place,
             KeySymbol = held.HasFlag(KeyModifiers.Alt) ? $"{char.ToUpperInvariant(plain)}" : null,
+            KeyText = (held & ~KeyModifiers.Shift) == 0 ? Types(place, held != 0) : null,
             AlternateKeyText = Types(place, held.HasFlag(KeyModifiers.Shift)),
             KeyModifiers = held,
             PlatformKeyInfo = new PlatformKeyInfo(KnownPlatformKeyInfoFormats.Win32),

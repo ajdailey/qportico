@@ -17,6 +17,13 @@ public sealed class OsTraitsTests : IDisposable
         );
 
     [Fact]
+    public void Each_system_knows_its_keyboard() =>
+        Assert.Equal(
+            [KeyboardSource.Windows, KeyboardSource.XServer, KeyboardSource.Mac],
+            All.Select(os => os.KeyboardSource)
+        );
+
+    [Fact]
     public void Only_macOS_has_Cmd_and_points_of_one_unit()
     {
         Assert.Equal([false, false, true], All.Select(os => os.HasCommandKey));

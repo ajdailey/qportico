@@ -39,6 +39,9 @@ public abstract class OsTraits
     /// <summary>What the system shows of a window that is minimized or behind others.</summary>
     public virtual WindowPreview WindowPreview => WindowPreview.Desktop;
 
+    /// <summary>Who knows what the keys of the keyboard type.</summary>
+    public virtual KeyboardSource KeyboardSource => KeyboardSource.XServer;
+
     /// <summary>True where the system has a menu bar with an application menu, as macOS does.</summary>
     public virtual bool HasApplicationMenu => false;
 

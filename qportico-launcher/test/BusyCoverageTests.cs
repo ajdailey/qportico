@@ -89,6 +89,8 @@ public sealed class BusyCoverageTests
         ["Ssh.Client.Login.SignerKeys#RunAsync"] = _connecting,
         ["Ssh.Client.Tunnels.Tunnel#Start"] = _upkeep,
         ["Ssh.Client.Tunnels.Tunnel#AcceptAsync"] = _upkeep,
+        // Follows the keyboard layout of the X server.
+        ["Ui.Platform.KeyboardLayout#Start"] = _upkeep,
     };
 
     private static readonly CompiledCall[] _calls = [.. Shipped.All.SelectMany(CompiledCode.Calls)];

@@ -5,6 +5,7 @@ using Avalonia.Markup.Xaml;
 using Avalonia.Platform;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
+using QPortico.Core.Concurrency;
 using QPortico.Core.Util.Os;
 using QPortico.Ui.Platform;
 using QPortico.Ui.Theme;
@@ -22,6 +23,7 @@ public sealed partial class QPorticoApplication : Application
 
     private readonly Func<Window>? _mainWindow;
     private readonly ILogger _log = NullLogger.Instance;
+    private readonly Workers? _workers;
 
     /// <summary>Creates the application without a window, for the designer and tests.</summary>
     public QPorticoApplication() { }
@@ -32,15 +34,18 @@ public sealed partial class QPorticoApplication : Application
     /// Shows that typed passwords are kept from other programs. The caller ends it after the UI loop.
     /// </param>
     /// <param name="log">Receives failures of what all windows have; null for a start without a log.</param>
+    /// <param name="workers">Runs background tasks of all windows; null for a start without sessions.</param>
     public QPorticoApplication(
         Func<Window> mainWindow,
         SecureKeyboardUse keyboard,
-        ILogger? log = null
+        ILogger? log = null,
+        Workers? workers = null
     )
     {
         ArgumentNullException.ThrowIfNull(keyboard);
         _mainWindow = mainWindow;
         _log = log ?? _log;
+        _workers = workers;
     }
 
     /// <summary>The platform's values.</summary>
@@ -66,6 +71,7 @@ public sealed partial class QPorticoApplication : Application
         AccentColors.Follow(this);
         // Before the first window.
         MinimizedPicture.Use(MinimizedPicture.Create(Os, OpenIcon, _log), _log);
+        KeyboardLayout.Start(Os, _workers, _log);
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
             desktop.MainWindow = _mainWindow?.Invoke();

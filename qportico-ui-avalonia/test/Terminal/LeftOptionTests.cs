@@ -110,11 +110,11 @@ public sealed class LeftOptionTests : ITerminalEmulatorEvents, IDisposable
     {
         using var linux = new TerminalFixture();
         linux.Terminal.LeftOptionAsAlt = true;
-        var e = Event(_left, "e", "e", "x");
+        var e = Event(_left, "m", "m", null);
 
         linux.Terminal.RaiseEvent(e);
 
-        Assert.Equal("e", linux.Input.Presses[^1].Character);
+        Assert.Equal("m", linux.Input.Presses[^1].Character);
     }
 
     /// <summary>The right key started an accent, so the system needs the next key.</summary>
