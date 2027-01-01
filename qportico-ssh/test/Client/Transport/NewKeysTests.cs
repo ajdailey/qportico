@@ -344,13 +344,16 @@ public sealed class NewKeysTests
         await open.Host.ReplyAsync();
         await open.Host.ReadNewKeysAsync();
         time.Advance(TimeSpan.FromTicks(1));
-        Task? sending = null;
-        time.NextRead = () => sending = open.SendAsync(1);
+        // The host can have the message before the call returns.
+        var sending = new TaskCompletionSource<Task>(
+            TaskCreationOptions.RunContinuationsAsynchronously
+        );
+        time.NextRead = () => sending.SetResult(open.SendAsync(1));
 
         await open.Host.SendNewKeysAsync();
 
         Assert.Equal(1, await open.HostReadAsync());
-        await sending!.Bounded();
+        await (await sending.Task.Bounded()).Bounded();
         await open.Host.SendAsync(OpenLink.Data(2));
         Assert.Equal(2, await reading.Bounded());
     }
