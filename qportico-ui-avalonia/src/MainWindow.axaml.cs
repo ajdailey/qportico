@@ -325,7 +325,7 @@ public sealed partial class MainWindow : Window, IMainView
     private void ShowOver(Window dialog)
     {
         _busyCursor.Apply(dialog);
-        _tasks.Start("dialog", () => dialog.ShowDialog(this));
+        _tasks.Start("dialog", () => Modal.Open(dialog, this));
     }
 
     private ContextMenu TerminalMenu()

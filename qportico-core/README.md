@@ -156,14 +156,16 @@ memory on the drive.
 
 ## Protection of the process
 
-`Gui` calls both before the toolkit starts and the first password is typed.
+`Gui` calls `KeepOutOfDumps` and `RefuseRemoteBuses` before the toolkit starts and the first password is typed.
+`UnhandledErrors` calls `EndAfterError`.
 
 | Call | What it does | What stays |
 |---|---|---|
-| `OsTraits.KeepOutOfDumps` | Linux: a limit of 1 byte for core files. At 0 the kernel still hands the memory to a crash service. macOS: a limit of 0. Windows: reports of this process leave out the heap | On Windows: stacks in a report, and full dumps that the computer is set to keep |
+| `OsTraits.KeepOutOfDumps` | Linux: a limit of 1 byte for core files. At 0 the kernel still hands the memory to a crash service. macOS: a limit of 0. Windows: reports of this process leave out the heap | On Windows, after an error in native code: stacks in a report, and full dumps that the computer is set to keep |
+| `OsTraits.EndAfterError` | Windows: ends the process before the system reports it, with the exit code `0x80131623` and no entry in the event log. Linux and macOS: `Environment.FailFast` | An error in native code does not come here |
 | `OsTraits.RefuseRemoteBuses` | Linux: changes the variables with an address of D-Bus that is no socket of this computer, which the toolkit would connect to | |
 
-Both change what a program started from here inherits:
+`KeepOutOfDumps` and `RefuseRemoteBuses` change what a program started from here inherits:
 
 - `StartProgram` gives a program the limit from before. It raises the limit of this process for the time of the start,
   as Linux and macOS have no call that sets the limit of the new program alone. A crash in that moment can write the memory.

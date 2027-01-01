@@ -50,6 +50,16 @@ internal static class CallRuleSamples
 
     internal static object StartsTimerOfTimers() => new System.Timers.Timer();
 
+    internal static Task BlockingDialog(Window dialog, Window owner) => dialog.ShowDialog(owner);
+
+    internal static async Task<bool> BlockingDialogWithAResultInAsync(Window dialog, Window owner)
+    {
+        await Task.Yield();
+        return await dialog.ShowDialog<bool>(owner);
+    }
+
+    internal static Func<Window, Task> BlockingDialogLater(Window dialog) => dialog.ShowDialog;
+
     internal static string NamesFromAStream(FileStream stream) => stream.Name;
 
     internal static async Task<bool> NamesInAPatternInAsync(Stream stream)

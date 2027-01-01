@@ -53,6 +53,8 @@ public sealed class MainWindowTests : IDisposable
         WindowFixture.Click(dialog.FindControl<Button>("LicensesButton")!);
 
         var licenses = Assert.IsType<TextWindow>(Assert.Single(dialog.OwnedWindows));
+        Assert.False(dialog.CanMinimize);
+        Assert.False(licenses.CanMinimize);
         licenses.UpdateLayout();
         AccessKeys.CheckControls(licenses);
         Assert.Contains("Apache License", licenses.FindControl<TextBox>("Body")!.Text);
@@ -102,6 +104,7 @@ public sealed class MainWindowTests : IDisposable
         WindowFixture.Click(link);
 
         var log = Assert.IsType<TextWindow>(Assert.Single(Window.OwnedWindows));
+        Assert.True(log.CanMinimize);
         Assert.EndsWith("odd", log.FindControl<TextBox>("Body")!.Text);
         Assert.False(link.IsVisible);
         log.Close();

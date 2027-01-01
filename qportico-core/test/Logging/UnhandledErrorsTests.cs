@@ -41,7 +41,9 @@ public sealed class UnhandledErrorsTests : IDisposable
             Assert.Contains("Crash", each, StringComparison.Ordinal);
             Assert.DoesNotContain("flagword", each, StringComparison.Ordinal);
         });
-        Assert.Equal(6, code);
+        Assert.Equal(OperatingSystem.IsWindows() ? WindowsEnd.Code : 6, code);
+        // The runtime, which reports to the system, starts its text with other words.
+        Assert.StartsWith("System.InvalidOperationException", errors, StringComparison.Ordinal);
     }
 
     /// <summary>A failure of the start, before the settings are read.</summary>
@@ -65,6 +67,15 @@ public sealed class UnhandledErrorsTests : IDisposable
         var file = File.ReadAllText(Assert.Single(Directory.GetFiles(logs)));
         Assert.Contains(nameof(MuteException), file, StringComparison.Ordinal);
         Assert.Contains(nameof(MuteException), _end, StringComparison.Ordinal);
+    }
+
+    /// <summary>An error that leaves the handler would be reported by the system.</summary>
+    [Fact]
+    public void A_folder_that_fails_in_any_way_does_not_keep_the_program_from_ending()
+    {
+        Errors("mock\0folder").Handle(new IOException("mock-title"));
+
+        Assert.StartsWith("System.IO.IOException", _end, StringComparison.Ordinal);
     }
 
     [Fact]

@@ -32,6 +32,8 @@ public sealed class CallRules
     private const string _hiddenText =
         @"^Avalonia\.Controls\.TextBox::(set_)?(PasswordChar|RevealPassword)(Property)?$";
 
+    private const string _dialogs = @"^Avalonia\.Controls\.Window::ShowDialog$";
+
     private const string _clipboard =
         @"^Avalonia\.(Input\.Platform\.(IClipboard|ClipboardExtensions)::|Controls\.(TopLevel::(get_Clipboard|TryGetClipboard)|(TextBox|SelectableTextBlock)::(Copy|Cut)$)|Input\.DragDrop::DoDragDrop)";
 
@@ -204,7 +206,16 @@ public sealed class CallRules
     [Fact]
     public void No_text_box_hides_its_text() => Assert.Empty(Find(Shipped.All, _hiddenText));
 
+    /// <summary>It takes the Minimize button from each window that blocks its owner.</summary>
+    [Fact]
+    public void Dialogs_open_in_one_place() =>
+        Assert.Equal(
+            ["Ui.Dialogs.Modal#Open"],
+            Find(Shipped.All, _dialogs).Select(call => call.Site)
+        );
+
     [Theory]
+    [InlineData(_dialogs, "Blocking")]
     [InlineData(_background, "Starts")]
     [InlineData(_blocking, "Blocks")]
     [InlineData(_files, "Files")]

@@ -115,6 +115,11 @@ internal static class TestProgram
             case "crash":
                 Crash(arguments[1], arguments[2]);
                 return 0;
+            case "end":
+                OsTraits.Current.EndAfterError(
+                    new string('m', int.Parse(arguments[1], CultureInfo.InvariantCulture))
+                );
+                return 0;
             case "parent":
                 StartChild(arguments[1..]);
                 return 5;
@@ -182,8 +187,8 @@ internal static class TestProgram
     }
 
     /// <summary>
-    /// Ends on an error with a text of <see cref="Hidden"/>. The end is an exit: with the real one, some systems write a report of their own
-    /// outside the folder of the test.
+    /// Ends on an error with a text of <see cref="Hidden"/>. On Linux and macOS the end is an exit: with the real one,
+    /// some systems write a report of their own outside the folder of the test.
     /// </summary>
     private static void Crash(string text, string folder)
     {
@@ -191,11 +196,13 @@ internal static class TestProgram
         new UnhandledErrors("QPortico 1", OsTraits.Current)
         {
             Folder = folder,
-            End = error =>
-            {
-                Console.Error.Write(error);
-                Environment.Exit(6);
-            },
+            End = OperatingSystem.IsWindows()
+                ? null
+                : error =>
+                {
+                    Console.Error.Write(error);
+                    Environment.Exit(6);
+                },
         }.Register();
         throw new InvalidOperationException(quoted, new IOException($"No /x/{quoted}_key"));
     }

@@ -4,6 +4,7 @@ using Avalonia.Platform;
 using Avalonia.Styling;
 using QPortico.App.About;
 using QPortico.App.I18n;
+using QPortico.Ui.Dialogs;
 
 namespace QPortico.Ui;
 
@@ -40,12 +41,15 @@ public sealed partial class AboutDialog : Window
         LicensesButton.Content = Messages.Get(UiText.ButtonLicenses);
         LicensesButton.Click += (_, _) =>
             tasks.Start("dialog", () =>
-                new TextWindow(
-                    Messages.Get(UiText.LicensesTitle),
-                    licenses,
-                    atEnd: false,
-                    copy
-                ).ShowDialog(this)
+                Modal.Open(
+                    new TextWindow(
+                        Messages.Get(UiText.LicensesTitle),
+                        licenses,
+                        atEnd: false,
+                        copy
+                    ),
+                    this
+                )
             );
         CopyButton.Content = Messages.Get(UiText.ButtonCopyDetails);
         CopyButton.Click += (_, _) => copy(about.Details());
