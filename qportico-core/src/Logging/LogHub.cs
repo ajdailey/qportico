@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Text;
 using Microsoft.Extensions.Logging;
+using QPortico.Core.Util;
 
 namespace QPortico.Core.Logging;
 
@@ -15,6 +16,14 @@ namespace QPortico.Core.Logging;
 public sealed class LogHub(TextWriter error, LogLevel level, RecentLog recent, LogFile file)
     : ILoggerFactory
 {
+    /// <summary>The length a message, and each line of an exception, is cut at.</summary>
+    internal const int LongestLine = 4096;
+
+    /// <summary>The length an exception is cut at.</summary>
+    internal const int LongestException = 64 * 1024;
+
+    private const string _indent = "    ";
+
     private readonly TextWriter _error = TextWriter.Synchronized(error);
     private readonly LogLevel _recentLevel = Finer(level, LogLevel.Information);
     private readonly LogLevel _fileLevel = Finer(level, LogLevel.Debug);
@@ -37,8 +46,9 @@ public sealed class LogHub(TextWriter error, LogLevel level, RecentLog recent, L
         && (record >= level || record >= _recentLevel || (file.IsOpen && record >= _fileLevel));
 
     /// <summary>
-    /// Formats a record: time, level, thread, category and message, then the exception. A control
-    /// character in the message becomes <c>_</c>, so a record cannot imitate another line.
+    /// Formats a record: time, level, thread, category and message, then the exception. Text from
+    /// a host cannot imitate a record: an unsafe character, a line end in the message included,
+    /// becomes <c>_</c>, and each line of the exception is indented. <c>...</c> marks a cut.
     /// </summary>
     internal static string Format(
         DateTime time,
@@ -53,17 +63,26 @@ public sealed class LogHub(TextWriter error, LogLevel level, RecentLog recent, L
             .Append(time.ToString("yyyy-MM-dd HH:mm:ss,fff", CultureInfo.InvariantCulture))
             .Append(' ')
             .Append(Name(level).PadRight(5))
-            .Append(CultureInfo.InvariantCulture, $" [{thread}] {category} - ");
-        foreach (var c in message)
+            .Append(CultureInfo.InvariantCulture, $" [{thread}] {category} - ")
+            .Append(Clean(message));
+        if (exception?.ToString() is { } details)
         {
-            line.Append(char.IsControl(c) || c is '\u2028' or '\u2029' ? '_' : c);
-        }
-        if (exception is not null)
-        {
-            line.Append(Environment.NewLine).Append(exception);
+            foreach (
+                var part in Cut(details, LongestException).ReplaceLineEndings("\n").Split('\n')
+            )
+            {
+                line.Append(Environment.NewLine).Append(_indent).Append(Clean(part));
+            }
         }
         return line.ToString();
     }
+
+    private static string Clean(string text) =>
+        // After the cut, as it can leave half a character.
+        HostText.Clean(Cut(text, LongestLine), new(int.MaxValue, Replacement: '_'));
+
+    private static string Cut(string text, int length) =>
+        text.Length > length ? text[..length] + "..." : text;
 
     private static string Name(LogLevel level) =>
         level switch

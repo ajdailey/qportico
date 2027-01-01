@@ -5,17 +5,105 @@ reference.
 
 | Namespace | Contents |
 |---|---|
+| `QPortico.App` | `AppServices`: the shared services |
 | `Cli` | `CommandLine.Parse` and the actions it returns |
-| `Command` | `CommandId` and `MenuTable`: the menus, for every platform |
+| `Command` | `CommandId`, `MenuTable`: the menus, and `Keymap`: the shortcuts, both for every platform |
+| `Connection` | `Destination`: `[user@]host[:port]`; `TargetBuilder`: how a host is reached; `SessionServices`; `HostTextLength` |
 | `Config` | `Settings` and `SettingsStore`: `qportico.conf` |
-| `Controller` | `MainController` and `HelpController`: the main window's commands; `BusyWork` |
+| `Controller` | `MainController` and `HelpController`: the main window's commands; `SessionsController` and `SessionController`: the tabs; `DriveCheck`; `BusyWork` |
 | `Log` | `EventLoopWatchdog`, and `UiActivity`, the trail of UI operations it logs |
-| `View` | `IMainView` and `IUiDispatcher`, implemented by `qportico-ui-avalonia` |
+| `Session` | `TerminalSession`: a terminal and its connection |
+| `Theme` | `ColorSchemes`, `Contrast` |
+| `View` | `IMainView`, `ISessionView` and `IUiDispatcher`, implemented by `qportico-ui-avalonia` |
 | `I18n` | `Messages.resx`, with one `UiText` constant per entry |
 | `About` | Program name and version; the About dialog's content |
 
 Commands, background work, the settings file and logs are in
 [docs/help-and-logs.md](docs/help-and-logs.md).
+
+## Sessions
+
+`TerminalSession` is a worker that alone calls the emulator. Keys, text, sizes and
+commands reach it as messages from any thread.
+
+- `SshAttempt` is one connection: a worker logs in and reads, another writes. A host
+  that does not read holds up neither output nor keys.
+- Output that waits is bounded; then the reader stops. Input is never dropped. The terminal's own answers to the program
+  are, when too many wait.
+- `ITerminalEmulator.Write` can return before the end of its bytes. The session then takes
+  its messages and passes the rest with the next piece.
+- `EmulatorReports` receives the emulator's events. A program's request to copy text or to
+  start a file transfer has no effect.
+- `SessionFrames` prepares the pictures of a frame before it publishes the frame, so the UI thread only draws. A session
+  whose tab is hidden holds no pictures.
+- `HiddenOutputWatch` tells when one control string, such as a picture, hides the output.
+  `SessionController` shows a message with **Show Output**, which ends the string. It never ends by itself.
+- `PictureExport` runs **Copy Picture** and **Save Picture As...** on a worker. A failure or a cancel keeps the old file.
+- An emulator that throws ends the session for good.
+- The end of an attempt closes the shell, then the connection. A message from an
+  earlier attempt is dropped.
+
+`SessionController` shows the states and questions in the tab. Text from the host
+goes through `HostText.Clean` of `qportico-core`, cut at a `HostTextLength`. The text
+of a failure comes from `Messages.resx`, never from the exception's message.
+
+`QuestionDesk` shows one question at a time, the user's own before one of `AllowAgentUseAsync`.
+
+`SessionBanners` cleans the banners of a login and names the host of each once there is a jump host. Banners never reach
+the emulator: the view shows them outside the terminal, where a program cannot draw.
+
+`SessionTexts` adds to the questions and messages what a host could otherwise hide:
+
+- A question with fields of the host has a line beside them that says who asks, and that a
+  host never needs the passphrase of a key.
+- The result of the login names key files that other accounts can read, a known-hosts file that a trusted key could not be
+  added to, the authority that vouched for a changed key, and a line without effect that can be meant to revoke a key.
+  It stays until the user dismisses it or a new attempt starts.
+- A question that asks for a secret says first that a certificate replaced the host's known key.
+- A question of a jump host names that host, with a first line that says what it is.
+- The question for a passphrase names the other hosts that the same key logs in to.
+- A connection with a classical key exchange or weak algorithms has a line in the message, each jump host one of its own.
+
+## How a host is reached
+
+`TargetBuilder.BuildAsync(destination, cancel)` turns what the user typed into a `HostPlan`: the `SshTarget` with its
+jump hosts, the tunnels, and the lines of the configuration files without an effect. It reads files, so `SshAttempt`
+calls it on its worker.
+
+- For each setting the first source that states it wins: the typed destination, `~/.ssh/config`, the computer's file,
+  the defaults. A list counts whole. `Destination.User` and `Port` are null when nobody typed them; do not fill them in.
+- Each jump host is built from its own block. It gets nothing of the destination's block.
+- `PlanException` means that nothing was connected: a file is damaged or refuses the host, or a `ProxyCommand` cannot
+  run. Never go on without the setting.
+- No setting of a file may turn on agent forwarding, Kerberos, weak algorithms or a lesser check of the host's key.
+- `CommandRoute` turns a `ProxyCommand` into an `SshProgram`, and starts nothing. The program starts in the home folder,
+  with the environment of QPortico.
+- `HostPlan.Doubt` is set when a line without an effect could have changed the route. `RouteQuestion` then comes before
+  any connection and before a `ProgramQuestion`. `AllowedRoutes` answers it for lines that the user accepted, by the
+  SHA-256 hash of their places and of every file that was read.
+- `ProgramQuestion` comes before the first start. `AllowedCommands` answers it for a line that the user allowed for good.
+  It compares the SHA-256 hash of the line as written and the path of its program, for every host.
+- Only `ProgramQuestion` shows the line and the arguments, whole and through `HostText.Reveal`. They can hold a password: keep
+  them out of the log, titles and messages. `CommandTexts` puts the program's errors in quotation marks.
+- `SettingsStore` takes neither kind of hash from a file that another account can write.
+- `ISessionListener.Resolved` has the real host, before any question.
+- `ConfigNotices` shows each note once in a session, and one of the computer's file once for each content of the file.
+  `SeenHashes` in the settings remembers those. A note counts once its message has shown in the selected tab, or the user
+  has answered the question about it.
+- `SessionTunnels` opens the tunnels after the login, beside the shell. One that fails gives a warning.
+- `TunnelResult.IsForOthers`, the warning that other computers can use a tunnel, follows the addresses it listens at, not
+  the text in the file.
+
+## Shortcuts and access keys
+
+- `Keymap` is the only place that names a key of a shortcut. `KeymapTests` fails for
+  a stroke bound twice, and for Ctrl with a letter outside macOS, which belongs to
+  the program in the terminal.
+- `_` in a menu, button or label text marks its access key. `MenuTableTests` fails
+  for a missing or repeated one.
+- Text from a host or the user in such a label goes through `Mnemonics.Literal`.
+
+## Rules
 
 - Controllers hold state and decide; views render and raise events.
 - Every text a user sees is an entry in `Messages.resx`. `MessagesTests` fails
@@ -23,5 +111,5 @@ Commands, background work, the settings file and logs are in
 - English is the shipped language. A translation is a `Messages.<culture>.resx`
   file beside it, chosen by the user's interface language; a missing entry falls
   back to English.
-- `IUiDispatcher.Post` is the only route onto the UI thread. Background work
-  must not wait for a posted task.
+- `IUiDispatcher.Post` is the only route onto the UI thread. It names each task for
+  the watchdog. Background work must not wait for a posted task.

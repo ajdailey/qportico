@@ -1,0 +1,578 @@
+# Recorded from kitty 0.41.1 and xterm 398 on a US keyboard: form, key, modifiers (1 Shift, 2 Alt, 4 Ctrl), bytes.
+# A character key has what it types with Shift, if held, and without. Left out: keys the window took.
+kitty	Enter	0	\u{d}
+kitty	Enter	1	\u{1b}[13;2u
+kitty	Enter	2	\u{1b}[13;3u
+kitty	Enter	4	\u{1b}[13;5u
+kitty	Enter	5	\u{1b}[13;6u
+kitty	Enter	3	\u{1b}[13;4u
+kitty	Enter	6	\u{1b}[13;7u
+kitty	Enter	7	\u{1b}[13;8u
+kitty	Tab	0	\u{9}
+kitty	Tab	1	\u{1b}[9;2u
+kitty	Tab	2	\u{1b}[9;3u
+kitty	Tab	4	\u{1b}[9;5u
+kitty	Tab	5	\u{1b}[9;6u
+kitty	Tab	3	\u{1b}[9;4u
+kitty	Tab	6	\u{1b}[9;7u
+kitty	Tab	7	\u{1b}[9;8u
+kitty	Backspace	0	\u{7f}
+kitty	Backspace	1	\u{1b}[127;2u
+kitty	Backspace	2	\u{1b}[127;3u
+kitty	Backspace	4	\u{1b}[127;5u
+kitty	Backspace	5	\u{1b}[127;6u
+kitty	Backspace	3	\u{1b}[127;4u
+kitty	Backspace	6	\u{1b}[127;7u
+kitty	Backspace	7	\u{1b}[127;8u
+kitty	Escape	0	\u{1b}[27u
+kitty	Escape	1	\u{1b}[27;2u
+kitty	Escape	2	\u{1b}[27;3u
+kitty	Escape	4	\u{1b}[27;5u
+kitty	Escape	5	\u{1b}[27;6u
+kitty	Escape	3	\u{1b}[27;4u
+kitty	Escape	6	\u{1b}[27;7u
+kitty	Escape	7	\u{1b}[27;8u
+kitty	Character	2	\u{1b}[32;3u	 	 
+kitty	Character	4	\u{1b}[32;5u	 	 
+kitty	Character	5	\u{1b}[32;6u	 	 
+kitty	Character	3	\u{1b}[32;4u	 	 
+kitty	Character	6	\u{1b}[32;7u	 	 
+kitty	Character	7	\u{1b}[32;8u	 	 
+kitty	Up	0	\u{1b}[A
+kitty	Up	1	\u{1b}[1;2A
+kitty	Up	2	\u{1b}[1;3A
+kitty	Up	4	\u{1b}[1;5A
+kitty	Up	5	\u{1b}[1;6A
+kitty	Up	3	\u{1b}[1;4A
+kitty	Up	6	\u{1b}[1;7A
+kitty	Up	7	\u{1b}[1;8A
+kitty	Home	0	\u{1b}[H
+kitty	Home	1	\u{1b}[1;2H
+kitty	Home	2	\u{1b}[1;3H
+kitty	Home	4	\u{1b}[1;5H
+kitty	Home	5	\u{1b}[1;6H
+kitty	Home	3	\u{1b}[1;4H
+kitty	Home	6	\u{1b}[1;7H
+kitty	Home	7	\u{1b}[1;8H
+kitty	F1	0	\u{1b}[P
+kitty	F1	1	\u{1b}[1;2P
+kitty	F1	2	\u{1b}[1;3P
+kitty	F1	4	\u{1b}[1;5P
+kitty	F1	5	\u{1b}[1;6P
+kitty	F1	3	\u{1b}[1;4P
+kitty	F1	7	\u{1b}[1;8P
+kitty	F3	0	\u{1b}[13~
+kitty	F3	1	\u{1b}[13;2~
+kitty	F3	2	\u{1b}[13;3~
+kitty	F3	4	\u{1b}[13;5~
+kitty	F3	5	\u{1b}[13;6~
+kitty	F3	3	\u{1b}[13;4~
+kitty	F3	7	\u{1b}[13;8~
+kitty	F5	0	\u{1b}[15~
+kitty	F5	1	\u{1b}[15;2~
+kitty	F5	2	\u{1b}[15;3~
+kitty	F5	4	\u{1b}[15;5~
+kitty	F5	5	\u{1b}[15;6~
+kitty	F5	3	\u{1b}[15;4~
+kitty	F5	7	\u{1b}[15;8~
+kitty	Delete	0	\u{1b}[3~
+kitty	Delete	1	\u{1b}[3;2~
+kitty	Delete	2	\u{1b}[3;3~
+kitty	Delete	4	\u{1b}[3;5~
+kitty	Delete	5	\u{1b}[3;6~
+kitty	Delete	3	\u{1b}[3;4~
+kitty	Delete	6	\u{1b}[3;7~
+kitty	Delete	7	\u{1b}[3;8~
+kitty	KeypadEnter	0	\u{1b}[57414u
+kitty	KeypadEnter	1	\u{1b}[57414;2u
+kitty	KeypadEnter	2	\u{1b}[57414;3u
+kitty	KeypadEnter	4	\u{1b}[57414;5u
+kitty	KeypadEnter	5	\u{1b}[57414;6u
+kitty	KeypadEnter	3	\u{1b}[57414;4u
+kitty	KeypadEnter	6	\u{1b}[57414;7u
+kitty	KeypadEnter	7	\u{1b}[57414;8u
+kitty	KeypadAdd	0	+
+kitty	KeypadAdd	1	+
+kitty	KeypadAdd	2	\u{1b}[57413;3u
+kitty	KeypadAdd	4	\u{1b}[57413;5u
+kitty	KeypadAdd	5	\u{1b}[57413;6u
+kitty	KeypadAdd	3	\u{1b}[57413;4u
+kitty	KeypadAdd	7	\u{1b}[57413;8u
+kitty	KeypadBegin	0	\u{1b}[E
+kitty	KeypadBegin	1	\u{1b}[1;2E
+kitty	KeypadBegin	2	\u{1b}[1;3E
+kitty	KeypadBegin	4	\u{1b}[1;5E
+kitty	KeypadBegin	5	\u{1b}[1;6E
+kitty	KeypadBegin	3	\u{1b}[1;4E
+kitty	KeypadBegin	6	\u{1b}[1;7E
+kitty	KeypadBegin	7	\u{1b}[1;8E
+kitty	Character	2	\u{1b}[97;3u	a	a
+kitty	Character	4	\u{1b}[97;5u	a	a
+kitty	Character	5	\u{1b}[97;6u	A	a
+kitty	Character	3	\u{1b}[97;4u	A	a
+kitty	Character	6	\u{1b}[97;7u	a	a
+kitty	Character	7	\u{1b}[97;8u	A	a
+kitty	Character	2	\u{1b}[105;3u	i	i
+kitty	Character	4	\u{1b}[105;5u	i	i
+kitty	Character	5	\u{1b}[105;6u	I	i
+kitty	Character	3	\u{1b}[105;4u	I	i
+kitty	Character	6	\u{1b}[105;7u	i	i
+kitty	Character	7	\u{1b}[105;8u	I	i
+kitty	Character	2	\u{1b}[109;3u	m	m
+kitty	Character	4	\u{1b}[109;5u	m	m
+kitty	Character	5	\u{1b}[109;6u	M	m
+kitty	Character	3	\u{1b}[109;4u	M	m
+kitty	Character	6	\u{1b}[109;7u	m	m
+kitty	Character	7	\u{1b}[109;8u	M	m
+kitty	Character	2	\u{1b}[99;3u	c	c
+kitty	Character	4	\u{1b}[99;5u	c	c
+kitty	Character	5	\u{1b}[99;6u	C	c
+kitty	Character	3	\u{1b}[99;4u	C	c
+kitty	Character	6	\u{1b}[99;7u	c	c
+kitty	Character	7	\u{1b}[99;8u	C	c
+kitty	Character	2	\u{1b}[49;3u	1	1
+kitty	Character	4	\u{1b}[49;5u	1	1
+kitty	Character	5	\u{1b}[49;6u	!	1
+kitty	Character	3	\u{1b}[49;4u	!	1
+kitty	Character	6	\u{1b}[49;7u	1	1
+kitty	Character	7	\u{1b}[49;8u	!	1
+kitty	Character	2	\u{1b}[50;3u	2	2
+kitty	Character	4	\u{1b}[50;5u	2	2
+kitty	Character	5	\u{1b}[50;6u	@	2
+kitty	Character	3	\u{1b}[50;4u	@	2
+kitty	Character	6	\u{1b}[50;7u	2	2
+kitty	Character	7	\u{1b}[50;8u	@	2
+kitty	Character	2	\u{1b}[56;3u	8	8
+kitty	Character	4	\u{1b}[56;5u	8	8
+kitty	Character	5	\u{1b}[56;6u	*	8
+kitty	Character	3	\u{1b}[56;4u	*	8
+kitty	Character	6	\u{1b}[56;7u	8	8
+kitty	Character	7	\u{1b}[56;8u	*	8
+kitty	Character	2	\u{1b}[47;3u	/	/
+kitty	Character	4	\u{1b}[47;5u	/	/
+kitty	Character	5	\u{1b}[47;6u	?	/
+kitty	Character	3	\u{1b}[47;4u	?	/
+kitty	Character	6	\u{1b}[47;7u	/	/
+kitty	Character	7	\u{1b}[47;8u	?	/
+kitty	Character	2	\u{1b}[44;3u	,	,
+kitty	Character	4	\u{1b}[44;5u	,	,
+kitty	Character	5	\u{1b}[44;6u	<	,
+kitty	Character	3	\u{1b}[44;4u	<	,
+kitty	Character	6	\u{1b}[44;7u	,	,
+kitty	Character	7	\u{1b}[44;8u	<	,
+kitty	Character	2	\u{1b}[59;3u	;	;
+kitty	Character	4	\u{1b}[59;5u	;	;
+kitty	Character	5	\u{1b}[59;6u	:	;
+kitty	Character	3	\u{1b}[59;4u	:	;
+kitty	Character	6	\u{1b}[59;7u	;	;
+kitty	Character	7	\u{1b}[59;8u	:	;
+kitty	Character	2	\u{1b}[61;3u	=	=
+kitty	Character	4	\u{1b}[61;5u	=	=
+kitty	Character	5	\u{1b}[61;6u	+	=
+kitty	Character	3	\u{1b}[61;4u	+	=
+kitty	Character	6	\u{1b}[61;7u	=	=
+kitty	Character	7	\u{1b}[61;8u	+	=
+kitty	Character	2	\u{1b}[91;3u	[	[
+kitty	Character	4	\u{1b}[91;5u	[	[
+kitty	Character	5	\u{1b}[91;6u	{	[
+kitty	Character	3	\u{1b}[91;4u	{	[
+kitty	Character	6	\u{1b}[91;7u	[	[
+kitty	Character	7	\u{1b}[91;8u	{	[
+kitty	Character	2	\u{1b}[96;3u	`	`
+kitty	Character	4	\u{1b}[96;5u	`	`
+kitty	Character	5	\u{1b}[96;6u	~	`
+kitty	Character	3	\u{1b}[96;4u	~	`
+kitty	Character	6	\u{1b}[96;7u	`	`
+kitty	Character	7	\u{1b}[96;8u	~	`
+kitty	Character	2	\u{1b}[45;3u	-	-
+kitty	Character	4	\u{1b}[45;5u	-	-
+kitty	Character	5	\u{1b}[45;6u	_	-
+kitty	Character	3	\u{1b}[45;4u	_	-
+kitty	Character	6	\u{1b}[45;7u	-	-
+kitty	Character	7	\u{1b}[45;8u	_	-
+kitty	Character	2	\u{1b}[92;3u	\	\
+kitty	Character	4	\u{1b}[92;5u	\	\
+kitty	Character	5	\u{1b}[92;6u	|	\
+kitty	Character	3	\u{1b}[92;4u	|	\
+kitty	Character	6	\u{1b}[92;7u	\	\
+kitty	Character	7	\u{1b}[92;8u	|	\
+kitty	Character	2	\u{1b}[39;3u	'	'
+kitty	Character	4	\u{1b}[39;5u	'	'
+kitty	Character	5	\u{1b}[39;6u	"	'
+kitty	Character	3	\u{1b}[39;4u	"	'
+kitty	Character	6	\u{1b}[39;7u	'	'
+kitty	Character	7	\u{1b}[39;8u	"	'
+xterm1	Enter	0	\u{d}
+xterm1	Enter	1	\u{1b}[27;2;13~
+xterm1	Enter	2	\u{1b}\u{d}
+xterm1	Enter	4	\u{1b}[27;5;13~
+xterm1	Enter	5	\u{1b}[27;6;13~
+xterm1	Enter	3	\u{1b}[27;2;13~
+xterm1	Enter	6	\u{1b}\u{d}
+xterm1	Enter	7	\u{1b}[27;2;13~
+xterm1	Tab	0	\u{9}
+xterm1	Tab	1	\u{1b}[Z
+xterm1	Tab	2	\u{1b}\u{9}
+xterm1	Tab	4	\u{1b}[27;5;9~
+xterm1	Tab	5	\u{1b}[Z
+xterm1	Tab	3	\u{1b}[Z
+xterm1	Tab	6	\u{1b}\u{9}
+xterm1	Tab	7	\u{1b}[Z
+xterm1	Backspace	0	\u{7f}
+xterm1	Backspace	1	\u{7f}
+xterm1	Backspace	2	\u{1b}\u{7f}
+xterm1	Backspace	4	\u{8}
+xterm1	Backspace	5	\u{8}
+xterm1	Backspace	3	\u{1b}\u{7f}
+xterm1	Backspace	6	\u{1b}\u{8}
+xterm1	Backspace	7	\u{1b}\u{8}
+xterm1	Escape	0	\u{1b}
+xterm1	Escape	1	\u{1b}
+xterm1	Escape	2	\u{1b}\u{1b}
+xterm1	Escape	4	\u{1b}
+xterm1	Escape	5	\u{1b}
+xterm1	Escape	3	\u{1b}[27;2;27~
+xterm1	Escape	6	\u{1b}[27;5;27~
+xterm1	Escape	7	\u{1b}[27;6;27~
+xterm1	Character	2	\u{1b} 	 	 
+xterm1	Character	4	\u{0}	 	 
+xterm1	Character	5	\u{0}	 	 
+xterm1	Character	3	\u{1b} 	 	 
+xterm1	Character	6	\u{1b}\u{0}	 	 
+xterm1	Character	7	\u{1b}[27;6;32~	 	 
+xterm1	Up	0	\u{1b}[A
+xterm1	Up	1	\u{1b}[1;2A
+xterm1	Up	2	\u{1b}[1;3A
+xterm1	Up	4	\u{1b}[1;5A
+xterm1	Up	5	\u{1b}[1;6A
+xterm1	Up	3	\u{1b}[1;4A
+xterm1	Up	6	\u{1b}[1;7A
+xterm1	Up	7	\u{1b}[1;8A
+xterm1	Home	0	\u{1b}[H
+xterm1	Home	1	\u{1b}[1;2H
+xterm1	Home	2	\u{1b}[1;3H
+xterm1	Home	4	\u{1b}[1;5H
+xterm1	Home	5	\u{1b}[1;6H
+xterm1	Home	3	\u{1b}[1;4H
+xterm1	Home	6	\u{1b}[1;7H
+xterm1	Home	7	\u{1b}[1;8H
+xterm1	F1	0	\u{1b}OP
+xterm1	F1	1	\u{1b}[1;2P
+xterm1	F1	2	\u{1b}[1;3P
+xterm1	F1	4	\u{1b}[1;5P
+xterm1	F1	5	\u{1b}[1;6P
+xterm1	F1	3	\u{1b}[1;4P
+xterm1	F1	7	\u{1b}[1;8P
+xterm1	F3	0	\u{1b}OR
+xterm1	F3	1	\u{1b}[1;2R
+xterm1	F3	2	\u{1b}[1;3R
+xterm1	F3	4	\u{1b}[1;5R
+xterm1	F3	5	\u{1b}[1;6R
+xterm1	F3	3	\u{1b}[1;4R
+xterm1	F3	7	\u{1b}[1;8R
+xterm1	F5	0	\u{1b}[15~
+xterm1	F5	1	\u{1b}[15;2~
+xterm1	F5	2	\u{1b}[15;3~
+xterm1	F5	4	\u{1b}[15;5~
+xterm1	F5	5	\u{1b}[15;6~
+xterm1	F5	3	\u{1b}[15;4~
+xterm1	F5	7	\u{1b}[15;8~
+xterm1	Delete	0	\u{1b}[3~
+xterm1	Delete	1	\u{1b}[3;2~
+xterm1	Delete	2	\u{1b}[3;3~
+xterm1	Delete	4	\u{1b}[3;5~
+xterm1	Delete	5	\u{1b}[3;6~
+xterm1	Delete	3	\u{1b}[3;4~
+xterm1	Delete	6	\u{1b}[3;7~
+xterm1	Delete	7	\u{1b}[3;8~
+xterm1	KeypadBegin	0	\u{1b}[E
+xterm1	KeypadBegin	1	\u{1b}[1;2E
+xterm1	KeypadBegin	2	\u{1b}[1;3E
+xterm1	KeypadBegin	4	\u{1b}[1;5E
+xterm1	KeypadBegin	5	\u{1b}[1;6E
+xterm1	KeypadBegin	3	\u{1b}[1;4E
+xterm1	KeypadBegin	6	\u{1b}[1;7E
+xterm1	KeypadBegin	7	\u{1b}[1;8E
+xterm1	Character	2	\u{1b}a	a	a
+xterm1	Character	4	\u{1}	a	a
+xterm1	Character	5	\u{1}	A	a
+xterm1	Character	3	\u{1b}A	A	a
+xterm1	Character	6	\u{1b}\u{1}	a	a
+xterm1	Character	7	\u{1b}\u{1}	A	a
+xterm1	Character	2	\u{1b}i	i	i
+xterm1	Character	4	\u{9}	i	i
+xterm1	Character	5	\u{9}	I	i
+xterm1	Character	3	\u{1b}I	I	i
+xterm1	Character	6	\u{1b}\u{9}	i	i
+xterm1	Character	7	\u{1b}\u{9}	I	i
+xterm1	Character	2	\u{1b}m	m	m
+xterm1	Character	4	\u{d}	m	m
+xterm1	Character	5	\u{d}	M	m
+xterm1	Character	3	\u{1b}M	M	m
+xterm1	Character	6	\u{1b}\u{d}	m	m
+xterm1	Character	7	\u{1b}\u{d}	M	m
+xterm1	Character	2	\u{1b}c	c	c
+xterm1	Character	4	\u{3}	c	c
+xterm1	Character	5	\u{3}	C	c
+xterm1	Character	3	\u{1b}C	C	c
+xterm1	Character	6	\u{1b}\u{3}	c	c
+xterm1	Character	7	\u{1b}\u{3}	C	c
+xterm1	Character	2	\u{1b}1	1	1
+xterm1	Character	4	\u{1b}[27;5;49~	1	1
+xterm1	Character	5	\u{1b}[27;6;33~	!	1
+xterm1	Character	3	\u{1b}!	!	1
+xterm1	Character	6	\u{1b}[27;5;49~	1	1
+xterm1	Character	7	\u{1b}[27;6;33~	!	1
+xterm1	Character	2	\u{1b}2	2	2
+xterm1	Character	4	\u{0}	2	2
+xterm1	Character	5	\u{0}	@	2
+xterm1	Character	3	\u{1b}@	@	2
+xterm1	Character	6	\u{1b}\u{0}	2	2
+xterm1	Character	7	\u{1b}\u{0}	@	2
+xterm1	Character	2	\u{1b}8	8	8
+xterm1	Character	4	\u{7f}	8	8
+xterm1	Character	5	\u{1b}[27;6;42~	*	8
+xterm1	Character	3	\u{1b}*	*	8
+xterm1	Character	6	\u{1b}\u{7f}	8	8
+xterm1	Character	7	\u{1b}[27;6;42~	*	8
+xterm1	Character	2	\u{1b}/	/	/
+xterm1	Character	4	\u{1f}	/	/
+xterm1	Character	5	\u{1b}[27;6;63~	?	/
+xterm1	Character	3	\u{1b}?	?	/
+xterm1	Character	6	\u{1b}\u{1f}	/	/
+xterm1	Character	7	\u{1b}[27;6;63~	?	/
+xterm1	Character	2	\u{1b},	,	,
+xterm1	Character	4	\u{1b}[27;5;44~	,	,
+xterm1	Character	5	\u{1b}[27;6;60~	<	,
+xterm1	Character	3	\u{1b}<	<	,
+xterm1	Character	6	\u{1b}[27;5;44~	,	,
+xterm1	Character	7	\u{1b}[27;6;60~	<	,
+xterm1	Character	2	\u{1b};	;	;
+xterm1	Character	4	\u{1b}[27;5;59~	;	;
+xterm1	Character	5	\u{1b}[27;6;58~	:	;
+xterm1	Character	3	\u{1b}:	:	;
+xterm1	Character	6	\u{1b}[27;5;59~	;	;
+xterm1	Character	7	\u{1b}[27;6;58~	:	;
+xterm1	Character	2	\u{1b}=	=	=
+xterm1	Character	4	\u{1b}[27;5;61~	=	=
+xterm1	Character	5	\u{1b}[27;6;43~	+	=
+xterm1	Character	3	\u{1b}+	+	=
+xterm1	Character	6	\u{1b}[27;5;61~	=	=
+xterm1	Character	7	\u{1b}[27;6;43~	+	=
+xterm1	Character	2	\u{1b}[	[	[
+xterm1	Character	4	\u{1b}	[	[
+xterm1	Character	5	\u{1b}	{	[
+xterm1	Character	3	\u{1b}{	{	[
+xterm1	Character	6	\u{1b}\u{1b}	[	[
+xterm1	Character	7	\u{1b}\u{1b}	{	[
+xterm1	Character	2	\u{1b}`	`	`
+xterm1	Character	4	\u{0}	`	`
+xterm1	Character	5	\u{1e}	~	`
+xterm1	Character	3	\u{1b}~	~	`
+xterm1	Character	6	\u{1b}\u{0}	`	`
+xterm1	Character	7	\u{1b}\u{1e}	~	`
+xterm1	Character	2	\u{1b}-	-	-
+xterm1	Character	4	\u{1b}[27;5;45~	-	-
+xterm1	Character	5	\u{1f}	_	-
+xterm1	Character	3	\u{1b}_	_	-
+xterm1	Character	6	\u{1b}[27;5;45~	-	-
+xterm1	Character	7	\u{1b}\u{1f}	_	-
+xterm1	Character	2	\u{1b}\u{5c}	\	\
+xterm1	Character	4	\u{1c}	\	\
+xterm1	Character	5	\u{1c}	|	\
+xterm1	Character	3	\u{1b}|	|	\
+xterm1	Character	6	\u{1b}\u{1c}	\	\
+xterm1	Character	7	\u{1b}\u{1c}	|	\
+xterm1	Character	2	\u{1b}'	'	'
+xterm1	Character	4	\u{1b}[27;5;39~	'	'
+xterm1	Character	5	\u{1b}[27;6;34~	"	'
+xterm1	Character	3	\u{1b}"	"	'
+xterm1	Character	6	\u{1b}[27;5;39~	'	'
+xterm1	Character	7	\u{1b}[27;6;34~	"	'
+xterm2	Enter	0	\u{d}
+xterm2	Enter	1	\u{1b}[27;2;13~
+xterm2	Enter	2	\u{1b}[27;3;13~
+xterm2	Enter	4	\u{1b}[27;5;13~
+xterm2	Enter	5	\u{1b}[27;6;13~
+xterm2	Enter	3	\u{1b}[27;4;13~
+xterm2	Enter	6	\u{1b}[27;7;13~
+xterm2	Enter	7	\u{1b}[27;8;13~
+xterm2	Tab	0	\u{9}
+xterm2	Tab	1	\u{1b}[Z
+xterm2	Tab	2	\u{1b}[27;3;9~
+xterm2	Tab	4	\u{1b}[27;5;9~
+xterm2	Tab	5	\u{1b}[27;6;9~
+xterm2	Tab	3	\u{1b}[27;4;9~
+xterm2	Tab	6	\u{1b}[27;7;9~
+xterm2	Tab	7	\u{1b}[27;8;9~
+xterm2	Backspace	0	\u{7f}
+xterm2	Backspace	1	\u{1b}[27;2;127~
+xterm2	Backspace	2	\u{1b}[27;3;127~
+xterm2	Backspace	4	\u{8}
+xterm2	Backspace	5	\u{1b}[27;6;8~
+xterm2	Backspace	3	\u{1b}[27;4;127~
+xterm2	Backspace	6	\u{1b}[27;7;8~
+xterm2	Backspace	7	\u{1b}[27;8;8~
+xterm2	Escape	0	\u{1b}
+xterm2	Escape	1	\u{1b}[27;2;27~
+xterm2	Escape	2	\u{1b}[27;3;27~
+xterm2	Escape	4	\u{1b}[27;5;27~
+xterm2	Escape	5	\u{1b}[27;6;27~
+xterm2	Escape	3	\u{1b}[27;4;27~
+xterm2	Escape	6	\u{1b}[27;7;27~
+xterm2	Escape	7	\u{1b}[27;8;27~
+xterm2	Character	2	\u{1b}[27;3;32~	 	 
+xterm2	Character	4	\u{1b}[27;5;32~	 	 
+xterm2	Character	5	\u{1b}[27;6;32~	 	 
+xterm2	Character	3	\u{1b}[27;4;32~	 	 
+xterm2	Character	6	\u{1b}[27;7;32~	 	 
+xterm2	Character	7	\u{1b}[27;8;32~	 	 
+xterm2	Up	0	\u{1b}[A
+xterm2	Up	1	\u{1b}[1;2A
+xterm2	Up	2	\u{1b}[1;3A
+xterm2	Up	4	\u{1b}[1;5A
+xterm2	Up	5	\u{1b}[1;6A
+xterm2	Up	3	\u{1b}[1;4A
+xterm2	Up	6	\u{1b}[1;7A
+xterm2	Up	7	\u{1b}[1;8A
+xterm2	Home	0	\u{1b}[H
+xterm2	Home	1	\u{1b}[1;2H
+xterm2	Home	2	\u{1b}[1;3H
+xterm2	Home	4	\u{1b}[1;5H
+xterm2	Home	5	\u{1b}[1;6H
+xterm2	Home	3	\u{1b}[1;4H
+xterm2	Home	6	\u{1b}[1;7H
+xterm2	Home	7	\u{1b}[1;8H
+xterm2	F1	0	\u{1b}OP
+xterm2	F1	1	\u{1b}[1;2P
+xterm2	F1	2	\u{1b}[1;3P
+xterm2	F1	4	\u{1b}[1;5P
+xterm2	F1	5	\u{1b}[1;6P
+xterm2	F1	3	\u{1b}[1;4P
+xterm2	F1	7	\u{1b}[1;8P
+xterm2	F3	0	\u{1b}OR
+xterm2	F3	1	\u{1b}[1;2R
+xterm2	F3	2	\u{1b}[1;3R
+xterm2	F3	4	\u{1b}[1;5R
+xterm2	F3	5	\u{1b}[1;6R
+xterm2	F3	3	\u{1b}[1;4R
+xterm2	F3	7	\u{1b}[1;8R
+xterm2	F5	0	\u{1b}[15~
+xterm2	F5	1	\u{1b}[15;2~
+xterm2	F5	2	\u{1b}[15;3~
+xterm2	F5	4	\u{1b}[15;5~
+xterm2	F5	5	\u{1b}[15;6~
+xterm2	F5	3	\u{1b}[15;4~
+xterm2	F5	7	\u{1b}[15;8~
+xterm2	Delete	0	\u{1b}[3~
+xterm2	Delete	1	\u{1b}[3;2~
+xterm2	Delete	2	\u{1b}[3;3~
+xterm2	Delete	4	\u{1b}[3;5~
+xterm2	Delete	5	\u{1b}[3;6~
+xterm2	Delete	3	\u{1b}[3;4~
+xterm2	Delete	6	\u{1b}[3;7~
+xterm2	Delete	7	\u{1b}[3;8~
+xterm2	KeypadBegin	0	\u{1b}[E
+xterm2	KeypadBegin	1	\u{1b}[1;2E
+xterm2	KeypadBegin	2	\u{1b}[1;3E
+xterm2	KeypadBegin	4	\u{1b}[1;5E
+xterm2	KeypadBegin	5	\u{1b}[1;6E
+xterm2	KeypadBegin	3	\u{1b}[1;4E
+xterm2	KeypadBegin	6	\u{1b}[1;7E
+xterm2	KeypadBegin	7	\u{1b}[1;8E
+xterm2	Character	2	\u{1b}[27;3;97~	a	a
+xterm2	Character	4	\u{1b}[27;5;97~	a	a
+xterm2	Character	5	\u{1b}[27;6;65~	A	a
+xterm2	Character	3	\u{1b}[27;4;65~	A	a
+xterm2	Character	6	\u{1b}[27;7;97~	a	a
+xterm2	Character	7	\u{1b}[27;8;65~	A	a
+xterm2	Character	2	\u{1b}[27;3;105~	i	i
+xterm2	Character	4	\u{1b}[27;5;105~	i	i
+xterm2	Character	5	\u{1b}[27;6;73~	I	i
+xterm2	Character	3	\u{1b}[27;4;73~	I	i
+xterm2	Character	6	\u{1b}[27;7;105~	i	i
+xterm2	Character	7	\u{1b}[27;8;73~	I	i
+xterm2	Character	2	\u{1b}[27;3;109~	m	m
+xterm2	Character	4	\u{1b}[27;5;109~	m	m
+xterm2	Character	5	\u{1b}[27;6;77~	M	m
+xterm2	Character	3	\u{1b}[27;4;77~	M	m
+xterm2	Character	6	\u{1b}[27;7;109~	m	m
+xterm2	Character	7	\u{1b}[27;8;77~	M	m
+xterm2	Character	2	\u{1b}[27;3;99~	c	c
+xterm2	Character	4	\u{1b}[27;5;99~	c	c
+xterm2	Character	5	\u{1b}[27;6;67~	C	c
+xterm2	Character	3	\u{1b}[27;4;67~	C	c
+xterm2	Character	6	\u{1b}[27;7;99~	c	c
+xterm2	Character	7	\u{1b}[27;8;67~	C	c
+xterm2	Character	2	\u{1b}[27;3;49~	1	1
+xterm2	Character	4	\u{1b}[27;5;49~	1	1
+xterm2	Character	5	\u{1b}[27;6;33~	!	1
+xterm2	Character	3	\u{1b}[27;4;33~	!	1
+xterm2	Character	6	\u{1b}[27;7;49~	1	1
+xterm2	Character	7	\u{1b}[27;8;33~	!	1
+xterm2	Character	2	\u{1b}[27;3;50~	2	2
+xterm2	Character	4	\u{1b}[27;5;50~	2	2
+xterm2	Character	5	\u{1b}[27;6;64~	@	2
+xterm2	Character	3	\u{1b}[27;4;64~	@	2
+xterm2	Character	6	\u{1b}[27;7;50~	2	2
+xterm2	Character	7	\u{1b}[27;8;64~	@	2
+xterm2	Character	2	\u{1b}[27;3;56~	8	8
+xterm2	Character	4	\u{1b}[27;5;56~	8	8
+xterm2	Character	5	\u{1b}[27;6;42~	*	8
+xterm2	Character	3	\u{1b}[27;4;42~	*	8
+xterm2	Character	6	\u{1b}[27;7;56~	8	8
+xterm2	Character	7	\u{1b}[27;8;42~	*	8
+xterm2	Character	2	\u{1b}[27;3;47~	/	/
+xterm2	Character	4	\u{1b}[27;5;47~	/	/
+xterm2	Character	5	\u{1b}[27;6;63~	?	/
+xterm2	Character	3	\u{1b}[27;4;63~	?	/
+xterm2	Character	6	\u{1b}[27;7;47~	/	/
+xterm2	Character	7	\u{1b}[27;8;63~	?	/
+xterm2	Character	2	\u{1b}[27;3;44~	,	,
+xterm2	Character	4	\u{1b}[27;5;44~	,	,
+xterm2	Character	5	\u{1b}[27;6;60~	<	,
+xterm2	Character	3	\u{1b}[27;4;60~	<	,
+xterm2	Character	6	\u{1b}[27;7;44~	,	,
+xterm2	Character	7	\u{1b}[27;8;60~	<	,
+xterm2	Character	2	\u{1b}[27;3;59~	;	;
+xterm2	Character	4	\u{1b}[27;5;59~	;	;
+xterm2	Character	5	\u{1b}[27;6;58~	:	;
+xterm2	Character	3	\u{1b}[27;4;58~	:	;
+xterm2	Character	6	\u{1b}[27;7;59~	;	;
+xterm2	Character	7	\u{1b}[27;8;58~	:	;
+xterm2	Character	2	\u{1b}[27;3;61~	=	=
+xterm2	Character	4	\u{1b}[27;5;61~	=	=
+xterm2	Character	5	\u{1b}[27;6;43~	+	=
+xterm2	Character	3	\u{1b}[27;4;43~	+	=
+xterm2	Character	6	\u{1b}[27;7;61~	=	=
+xterm2	Character	7	\u{1b}[27;8;43~	+	=
+xterm2	Character	2	\u{1b}[27;3;91~	[	[
+xterm2	Character	4	\u{1b}[27;5;91~	[	[
+xterm2	Character	5	\u{1b}[27;6;123~	{	[
+xterm2	Character	3	\u{1b}[27;4;123~	{	[
+xterm2	Character	6	\u{1b}[27;7;91~	[	[
+xterm2	Character	7	\u{1b}[27;8;123~	{	[
+xterm2	Character	2	\u{1b}[27;3;96~	`	`
+xterm2	Character	4	\u{1b}[27;5;96~	`	`
+xterm2	Character	5	\u{1b}[27;6;126~	~	`
+xterm2	Character	3	\u{1b}[27;4;126~	~	`
+xterm2	Character	6	\u{1b}[27;7;96~	`	`
+xterm2	Character	7	\u{1b}[27;8;126~	~	`
+xterm2	Character	2	\u{1b}[27;3;45~	-	-
+xterm2	Character	4	\u{1b}[27;5;45~	-	-
+xterm2	Character	5	\u{1b}[27;6;95~	_	-
+xterm2	Character	3	\u{1b}[27;4;95~	_	-
+xterm2	Character	6	\u{1b}[27;7;45~	-	-
+xterm2	Character	7	\u{1b}[27;8;95~	_	-
+xterm2	Character	2	\u{1b}[27;3;92~	\	\
+xterm2	Character	4	\u{1b}[27;5;92~	\	\
+xterm2	Character	5	\u{1b}[27;6;124~	|	\
+xterm2	Character	3	\u{1b}[27;4;124~	|	\
+xterm2	Character	6	\u{1b}[27;7;92~	\	\
+xterm2	Character	7	\u{1b}[27;8;124~	|	\
+xterm2	Character	2	\u{1b}[27;3;39~	'	'
+xterm2	Character	4	\u{1b}[27;5;39~	'	'
+xterm2	Character	5	\u{1b}[27;6;34~	"	'
+xterm2	Character	3	\u{1b}[27;4;34~	"	'
+xterm2	Character	6	\u{1b}[27;7;39~	'	'
+xterm2	Character	7	\u{1b}[27;8;34~	"	'

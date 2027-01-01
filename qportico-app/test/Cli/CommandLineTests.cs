@@ -1,5 +1,8 @@
+using System.Text.RegularExpressions;
 using Microsoft.Extensions.Logging;
 using QPortico.App.Cli;
+using QPortico.App.Connection;
+using QPortico.App.I18n;
 
 namespace QPortico.App.Tests.Cli;
 
@@ -40,20 +43,85 @@ public sealed class CommandLineTests
         Assert.True(CommandLine.Parse(["--log"]).DebugLogFile);
 
     [Fact]
-    public void An_unknown_level_is_an_error() =>
-        Assert.Equal("Unknown log level: loud", CommandLine.Parse(["-d", "loud"]).Error);
+    public void A_destination_opens_a_session()
+    {
+        var parsed = CommandLine.Parse(["--log", "me@river:2222"]);
+
+        Assert.Equal(CommandAction.OpenWindow, parsed.Action);
+        Assert.Equal(new Destination("river", "me", 2222), parsed.Destination);
+        Assert.StartsWith(
+            "Unexpected argument: b\n",
+            CommandLine.Parse(["a", "b"]).Error,
+            StringComparison.Ordinal
+        );
+    }
+
+    /// <summary>The message goes to a terminal, which would act on them.</summary>
+    [Fact]
+    public void An_error_shows_no_control_characters_of_the_argument() =>
+        Assert.StartsWith(
+            "Unexpected argument: b_[31m_\n",
+            CommandLine.Parse(["a", "b\e[31m\u202e"]).Error,
+            StringComparison.Ordinal
+        );
+
+    [Fact]
+    public void An_unknown_level_is_an_error_that_names_the_levels()
+    {
+        var error = CommandLine.Parse(["-d", "loud"]).Error;
+
+        Assert.StartsWith(
+            "Unknown log level: loud\nUse error, warn, info, debug or trace, or 1 (info), 2 (debug) or 3 (trace).\n",
+            error,
+            StringComparison.Ordinal
+        );
+        string[] levels = ["error", "warn", "info", "debug", "trace", "1", "2", "3"];
+        Assert.All(levels, level => Assert.Null(CommandLine.Parse(["-d", level]).Error));
+    }
+
+    [Fact]
+    public void The_help_names_the_default_level()
+    {
+        var name = Regex
+            .Match(
+                Messages.Get(UiText.CliUsage),
+                @"The default is (\w+)",
+                RegexOptions.NonBacktracking
+            )
+            .Groups[1]
+            .Value;
+
+        var named = CommandLine.Parse(["-d", name]);
+        Assert.Null(named.Error);
+        Assert.Equal(CommandLine.Parse([]).Level, named.Level);
+    }
 
     [Theory]
     [InlineData("--debug")]
     [InlineData("--settings")]
     [InlineData("--settings", "")]
     [InlineData("--unknown")]
-    [InlineData("host")]
-    public void An_error_names_the_argument(params string[] arguments)
+    [InlineData("-host")]
+    [InlineData("--debug", "loud")]
+    public void An_error_names_the_argument_and_the_help(params string[] arguments)
     {
         var parsed = CommandLine.Parse(arguments);
 
         Assert.Equal(CommandAction.Fail, parsed.Action);
-        Assert.Contains(arguments[0], parsed.Error, StringComparison.Ordinal);
+        Assert.Contains(
+            arguments[^1] is "loud" ? "loud" : arguments[0],
+            parsed.Error,
+            StringComparison.Ordinal
+        );
+        Assert.EndsWith("qportico --help", parsed.Error, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void A_text_that_is_no_host_is_an_error_that_names_it()
+    {
+        var parsed = CommandLine.Parse(["two words"]);
+
+        Assert.Equal(CommandAction.Fail, parsed.Action);
+        Assert.Contains("two words", parsed.Error, StringComparison.Ordinal);
     }
 }

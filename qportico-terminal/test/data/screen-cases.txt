@@ -1,0 +1,960 @@
+# Recorded from xterm 398, 80 by 24: name, output, cursor, rows (row:columns read=text),
+# cells (row;column=code point; 20 is also a blank, 0 the second half of a wide character),
+# reply, style (row;column=its SGR report).
+size	\u{1b}[18t	1;1	1:12=		\u{1b}[8;24;80t	
+DA1	\u{1b}[c	1;1	1:12=		\u{1b}[?64;1;2;6;9;15;16;17;18;21;22;28c	
+DA2	\u{1b}[>c	1;1	1:12=		\u{1b}[>41;398;0c	
+DA3	\u{1b}[=c	1;1	1:12=		\u{1b}P!|00000000\u{1b}\u{5c}	
+xtversion	\u{1b}[>q	1;1	1:12=		\u{1b}P>|XTerm(398)\u{1b}\u{5c}	
+DSR5	\u{1b}[5n	1;1	1:12=		\u{1b}[0n	
+DECID	\u{1b}Z	1;1	1:12=		\u{1b}[?64;1;2;6;9;15;16;17;18;21;22;28c	
+REQTPARM	\u{1b}[x	1;1	1:12=			
+DECRQM ?1	\u{1b}[?1$p	1;1			\u{1b}[?1;2$y	
+DECRQM ?3	\u{1b}[?3$p	1;1			\u{1b}[?3;2$y	
+DECRQM ?4	\u{1b}[?4$p	1;1			\u{1b}[?4;2$y	
+DECRQM ?5	\u{1b}[?5$p	1;1			\u{1b}[?5;2$y	
+DECRQM ?6	\u{1b}[?6$p	1;1			\u{1b}[?6;2$y	
+DECRQM ?7	\u{1b}[?7$p	1;1			\u{1b}[?7;1$y	
+DECRQM ?8	\u{1b}[?8$p	1;1			\u{1b}[?8;4$y	
+DECRQM ?9	\u{1b}[?9$p	1;1			\u{1b}[?9;2$y	
+DECRQM ?12	\u{1b}[?12$p	1;1			\u{1b}[?12;2$y	
+DECRQM ?25	\u{1b}[?25$p	1;1			\u{1b}[?25;1$y	
+DECRQM ?40	\u{1b}[?40$p	1;1			\u{1b}[?40;2$y	
+DECRQM ?45	\u{1b}[?45$p	1;1			\u{1b}[?45;2$y	
+DECRQM ?47	\u{1b}[?47$p	1;1			\u{1b}[?47;2$y	
+DECRQM ?66	\u{1b}[?66$p	1;1			\u{1b}[?66;2$y	
+DECRQM ?67	\u{1b}[?67$p	1;1			\u{1b}[?67;2$y	
+DECRQM ?69	\u{1b}[?69$p	1;1			\u{1b}[?69;2$y	
+DECRQM ?80	\u{1b}[?80$p	1;1			\u{1b}[?80;2$y	
+DECRQM ?1000	\u{1b}[?1000$p	1;1			\u{1b}[?1000;2$y	
+DECRQM ?1004	\u{1b}[?1004$p	1;1			\u{1b}[?1004;2$y	
+DECRQM ?1005	\u{1b}[?1005$p	1;1			\u{1b}[?1005;2$y	
+DECRQM ?1006	\u{1b}[?1006$p	1;1			\u{1b}[?1006;2$y	
+DECRQM ?1007	\u{1b}[?1007$p	1;1			\u{1b}[?1007;2$y	
+DECRQM ?1015	\u{1b}[?1015$p	1;1			\u{1b}[?1015;2$y	
+DECRQM ?1016	\u{1b}[?1016$p	1;1			\u{1b}[?1016;2$y	
+DECRQM ?1034	\u{1b}[?1034$p	1;1			\u{1b}[?1034;1$y	
+DECRQM ?1036	\u{1b}[?1036$p	1;1			\u{1b}[?1036;2$y	
+DECRQM ?1039	\u{1b}[?1039$p	1;1			\u{1b}[?1039;2$y	
+DECRQM ?1045	\u{1b}[?1045$p	1;1			\u{1b}[?1045;2$y	
+DECRQM ?1047	\u{1b}[?1047$p	1;1			\u{1b}[?1047;2$y	
+DECRQM ?1048	\u{1b}[?1048$p	1;1			\u{1b}[?1048;1$y	
+DECRQM ?1049	\u{1b}[?1049$p	1;1			\u{1b}[?1049;2$y	
+DECRQM ?2004	\u{1b}[?2004$p	1;1			\u{1b}[?2004;2$y	
+DECRQM ?2026	\u{1b}[?2026$p	1;1			\u{1b}[?2026;0$y	
+DECRQM ?2027	\u{1b}[?2027$p	1;1			\u{1b}[?2027;0$y	
+DECRQM ?2048	\u{1b}[?2048$p	1;1			\u{1b}[?2048;0$y	
+DECRQM ?9999	\u{1b}[?9999$p	1;1			\u{1b}[?9999;0$y	
+DECRQM 2	\u{1b}[2$p	1;1			\u{1b}[2;2$y	
+DECRQM 4	\u{1b}[4$p	1;1			\u{1b}[4;2$y	
+DECRQM 12	\u{1b}[12$p	1;1			\u{1b}[12;1$y	
+DECRQM 20	\u{1b}[20$p	1;1			\u{1b}[20;2$y	
+DECRQM 99	\u{1b}[99$p	1;1			\u{1b}[99;0$y	
+DECRQSS m	\u{1b}P$qm\u{1b}\u{5c}	1;1			\u{1b}P1$r0m\u{1b}\u{5c}	
+DECRQSS "p	\u{1b}P$q"p\u{1b}\u{5c}	1;1			\u{1b}P1$r64;1"p\u{1b}\u{5c}	
+DECRQSS  q	\u{1b}P$q q\u{1b}\u{5c}	1;1			\u{1b}P1$r2 q\u{1b}\u{5c}	
+DECRQSS "q	\u{1b}P$q"q\u{1b}\u{5c}	1;1			\u{1b}P1$r0"q\u{1b}\u{5c}	
+DECRQSS r	\u{1b}P$qr\u{1b}\u{5c}	1;1			\u{1b}P1$r1;24r\u{1b}\u{5c}	
+DECRQSS s	\u{1b}P$qs\u{1b}\u{5c}	1;1			\u{1b}P1$r1;80s\u{1b}\u{5c}	
+DECRQSS t	\u{1b}P$qt\u{1b}\u{5c}	1;1			\u{1b}P1$r24t\u{1b}\u{5c}	
+DECRQSS $|	\u{1b}P$q$|\u{1b}\u{5c}	1;1			\u{1b}P1$r80$|\u{1b}\u{5c}	
+DECRQSS *x	\u{1b}P$q*x\u{1b}\u{5c}	1;1			\u{1b}P1$r0*x\u{1b}\u{5c}	
+DECRQSS zz	\u{1b}P$qzz\u{1b}\u{5c}	1;1			\u{1b}P0$r\u{1b}\u{5c}	
+DECRQSS >4m	\u{1b}P$q>4m\u{1b}\u{5c}	1;1			\u{1b}P1$r>4;0m\u{1b}\u{5c}	
+DECRQSS m attrs	\u{1b}[1;3;4;38;5;200;48;2;1;2;3m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;1;4;3;38:5:200;48:2::1:2:3m\u{1b}\u{5c}	
+DECRQSS m underline	\u{1b}[4:3;31;102m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;31;102m\u{1b}\u{5c}	
+raw 9B in utf8	a\x9b31mb	1;3	1:12=ab			
+C2 9B in utf8	a\u{9b}31mb	1;3	1:12=ab			
+C2 85 in utf8	a\u{85}b	2;2	1:12=a|2:12=b			
+raw 85 in utf8	a\x85b	2;2	1:12=a|2:12=b			
+C2 90 string	a\u{90}$qm\u{9c}b	1;2	1:12=a			
+ESC % @ then raw 85	\x1b%@a\x85b\x1b%G	2;2	1:12=a|2:12=b			
+invalid E6 41	\xe6\xbcA	1;3	1:12=_A			
+invalid C0 80	\xc0\x80A	1;3	1:12=\u{ff40}A			
+surrogate	\xed\xa0\x80A	1;3	1:12=_A			
+nul/del	a\u{0}b\u{7f}c	1;4	1:12=abc			
+CAN in CSI	\u{1b}[31\u{18}mx	1;3	1:12=mx			
+SUB in CSI	a\u{1b}[31\u{1a}mx	1;5	1:12=a\u{2426}mx			
+SUB ground	a\u{1a}b	1;4	1:12=a\u{2426}b			
+C0 in CSI	abc\u{1b}[\u{d}1Cx	1;3	1:12=axc			
+ESC in CSI	\u{1b}[3\u{1b}[2Cx	1;4	1:12=  x			
+colon in cup	\u{1b}[2:3Hx	1;2	1:12=x|2:12=			
+private after digit	\u{1b}[1?2Cx	1;2	1:12=x			
+huge param	\u{1b}[99999999999Cx	1;80	1:12=			
+40 params	\u{1b}[1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1mx	1;2	1:12=x			
+param 35th sgr	\u{1b}[0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;7m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;7m\u{1b}\u{5c}	
+intermediate then param	\u{1b}[ 2Cx	1;2	1:12=x			
+ESC in OSC then char	\u{1b}]2;a\u{1b}cx	1;2	1:12=x			
+CAN in OSC	\u{1b}]2;a\u{18}x	1;2	1:12=x			
+LF in OSC	\u{1b}]2;a\u{a}b\u{7}x	1;2	1:12=x|2:12=			
+pending: CPR	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy	1;80	1:12=xxxxxxxxxxxx			
+pending+char	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxyz	2;2	1:3=xxx|2:3=z	1;79=78,1;80=79		
+pending+CR	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{d}z	1;2	1:3=zxx|2:3=	1;79=78,1;80=79		
+pending+LF	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{a}z	2;80	1:3=xxx|2:3=	1;79=78,1;80=79		
+pending+BS	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{8}z	1;80	1:3=xxx|2:3=	1;79=7a,1;80=79		
+pending+HT	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{9}z	2;2	1:3=xxx|2:3=z	1;79=78,1;80=79		
+pending+CUF0	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{1b}[Cz	1;80	1:3=xxx|2:3=	1;79=78,1;80=7a		
+pending+CUB	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{1b}[Dz	1;80	1:3=xxx|2:3=	1;79=7a,1;80=79		
+pending+CUU	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{1b}[Az	1;80	1:3=xxx|2:3=	1;79=78,1;80=7a		
+pending+CUD	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{1b}[Bz	2;80	1:3=xxx|2:3=	1;79=78,1;80=79		
+pending+EL	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{1b}[Kz	1;80	1:3=xxx|2:3=	1;79=78,1;80=7a		
+pending+EL1	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{1b}[1Kz	1;80	1:3=|2:3=	1;79=20,1;80=7a		
+pending+ED	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{1b}[Jz	1;80	1:3=xxx|2:3=	1;79=78,1;80=7a		
+pending+ECH	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{1b}[Xz	1;80	1:3=xxx|2:3=	1;79=78,1;80=7a		
+pending+DCH	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{1b}[Pz	1;80	1:3=xxx|2:3=	1;79=78,1;80=7a		
+pending+ICH	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{1b}[@z	1;80	1:3=xxx|2:3=	1;79=78,1;80=7a		
+pending+SGR	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{1b}[mz	2;2	1:3=xxx|2:3=z	1;79=78,1;80=79		
+pending+DECSCRC	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{1b}7\u{1b}8z	2;2	1:3=xxx|2:3=z	1;79=78,1;80=79		
+pending+DECSCRC2	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{1b}7\u{1b}[H\u{1b}8z	2;2	1:3=xxx|2:3=z	1;79=78,1;80=79		
+pending+DECSTBM	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{1b}[rz	1;2	1:3=zxx|2:3=	1;79=78,1;80=79		
+pending+awm	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{1b}[?7l\u{1b}[?7hz	2;2	1:3=xxx|2:3=z	1;79=78,1;80=79		
+pending+IL	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{1b}[Lz	1;2	1:3=z|2:3=xxx	1;79=20,1;80=20		
+pending+IND	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{1b}Dz	2;80	1:3=xxx|2:3=	1;79=78,1;80=79		
+pending+RI	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{1b}Mz	1;80	1:3=|2:3=xxx	1;79=20,1;80=7a		
+pending+HPA	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{1b}[80Gz	1;80	1:3=xxx|2:3=	1;79=78,1;80=7a		
+pending+VPR	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{1b}[ez	2;80	1:3=xxx|2:3=	1;79=78,1;80=79		
+pending+DECOM	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{1b}[?6lz	1;2	1:3=zxx|2:3=	1;79=78,1;80=79		
+pending+cursor	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{1b}[?25l\u{1b}[?25hz	2;2	1:3=xxx|2:3=z	1;79=78,1;80=79		
+pending+altsave	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{1b}[?1048h\u{1b}[?1048lz	2;2	1:3=xxx|2:3=z	1;79=78,1;80=79		
+pending+alt	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{1b}[?1049h\u{1b}[?1049lz	2;2	1:3=xxx|2:3=z	1;79=78,1;80=79		
+pending+REP	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{1b}[2b	2;3	1:3=xxx|2:3=yy	1;79=78,1;80=79		
+pending+mark	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{301}z	2;2	1:3=xxx|2:3=z	1;79=78,1;80=fd		
+pending+CHT	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{1b}[Iz	2;2	1:3=xxx|2:3=z	1;79=78,1;80=79		
+pending+SU	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{1b}[Sz	2;2	1:3=|2:3=z	1;79=20,1;80=20		
+pending+tabset	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{1b}Hz	2;2	1:3=xxx|2:3=z	1;79=78,1;80=79		
+pending+HPR	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{1b}[az	1;80	1:3=xxx|2:3=	1;79=78,1;80=7a		
+row2 pending+BS	\u{1b}[2;1Hxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{8}\u{8}z	2;79	2:3=xxx	2;78=7a,2;79=78,2;80=79		
+noawm wide at edge	\u{1b}[?7lxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{6f22}z	1;80	1:3=xxx|2:3=	1;78=78,1;79=78,1;80=7a		
+wide at last col	\u{1b}[1;80H\u{6f22}	2;3	1:3=|2:3=\u{6f22}_	1;80=20		
+wide overwrite left	\u{6f22}\u{6f22}\u{1b}[1;1Hx	1;2	1:12=x \u{6f22}_			
+wide overwrite right	\u{6f22}\u{6f22}\u{1b}[1;2Hx	1;3	1:12= x\u{6f22}_			
+ECH half wide	\u{6f22}\u{6f22}\u{1b}[1;2H\u{1b}[Xx	1;3	1:12= x\u{6f22}_			
+DCH half wide	\u{6f22}\u{6f22}a\u{1b}[1;2H\u{1b}[P	1;2	1:12= \u{6f22}_a			
+ICH in wide	\u{6f22}\u{6f22}a\u{1b}[1;2H\u{1b}[@	1;2	1:12=   \u{6f22}_a			
+emoji modifier	\u{1f44d}\u{1f3fd}x	1;6	1:12=\u{f44d}_\u{f3fd}_x			
+zwj	\u{1f468}\u{200d}\u{1f469}x	1;6	1:12=\u{f468}_\u{f469}_x			
+flag	\u{1f1e9}\u{1f1ea}x	1;4	1:12=\u{f1e9}\u{f1ea}x			
+vs16	\u{2764}\u{fe0f}x	1;3	1:12=\u{2764}x			
+vs15	\u{231a}\u{fe0e}x	1;4	1:12=\u{231a}_x			
+hangul jamo	\u{1112}\u{1161}\u{11ab}x	1;4	1:12=\u{1112}_x			
+soft hyphen	a\u{ad}b	1;4	1:12=a\u{ad}b			
+zwsp	a\u{200b}b	1;3	1:12=ab			
+arabic number sign	\u{600}x	1;3	1:12=\u{600}x			
+mark at column 1	\u{301}x	1;2	1:12=x			
+hexagram	\u{4dc0}x	1;4	1:12=\u{4dc0}_x			
+trigram	\u{2630}x	1;4	1:12=\u{2630}_x			
+u2028	a\u{2028}b	1;4	1:12=a\u{2028}b			
+rtl override	a\u{202e}b	1;3	1:12=ab			
+hangul filler	\u{3164}x	1;2	1:12=x			
+halfwidth hangul filler	\u{ffa0}x	1;2	1:12=x			
+jamo filler	\u{115f}x	1;4	1:12=\u{115f}_x			
+tag	a\u{e0041}b	1;3	1:12=ab			
+unassigned	\u{378}x	1;3	1:12=\u{378}x			
+pua	\u{e0a0}x	1;3	1:12=\u{e0a0}x			
+indic	\u{915}\u{93f}x	1;4	1:12=\u{915}\u{93f}x			
+ambiguous	\u{b1}x	1;3	1:12=\u{b1}x			
+base	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}ffffff\u{d}\u{a}gggggg\u{d}\u{a}hhhhhh\u{d}\u{a}	9;1	1:6=aaaaaa|2:6=bbbbbb|3:6=cccccc|4:6=dddddd|5:6=eeeeee|6:6=ffffff|7:6=gggggg|8:6=hhhhhh			
+DECSTBM homes	\u{1b}[5;5H\u{1b}[3;6r	1;1				
+DECSTBM homes in origin	\u{1b}[?6h\u{1b}[3;6r	1;1				
+DECSTBM bad (6;3)	\u{1b}[5;5H\u{1b}[6;3r	5;5				
+DECSTBM equal	\u{1b}[5;5H\u{1b}[3;3r	5;5				
+DECSTBM bottom > size	\u{1b}[5;5H\u{1b}[3;99r	1;1				
+DECSTBM bottom 0	\u{1b}[5;5H\u{1b}[3;0r	1;1				
+DECSTBM top > size	\u{1b}[5;5H\u{1b}[30;40r	5;5				
+DECOM set homes	\u{1b}[3;6r\u{1b}[?6h	1;1				
+DECOM reset homes	\u{1b}[3;6r\u{1b}[?6h\u{1b}[2;2H\u{1b}[?6l	1;1				
+DECOM CUP clamp	\u{1b}[3;6r\u{1b}[?6h\u{1b}[20;3H	4;3				
+DECOM VPA	\u{1b}[3;6r\u{1b}[?6h\u{1b}[2;9H\u{1b}[3d	3;9				
+LF in region	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}ffffff\u{d}\u{a}gggggg\u{d}\u{a}hhhhhh\u{d}\u{a}\u{1b}[3;5r\u{1b}[5;1H\u{a}X	5;2	1:6=aaaaaa|2:6=bbbbbb|3:6=dddddd|4:6=eeeeee|5:6=X|6:6=ffffff|7:6=gggggg|8:6=hhhhhh			
+LF at screen bottom below region	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}ffffff\u{d}\u{a}gggggg\u{d}\u{a}hhhhhh\u{d}\u{a}\u{1b}[1;5r\u{1b}[24;1H\u{a}X	24;2	1:6=aaaaaa|2:6=bbbbbb|3:6=cccccc|4:6=dddddd|5:6=eeeeee|6:6=ffffff|7:6=gggggg|8:6=hhhhhh			
+CUU inside	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}ffffff\u{d}\u{a}gggggg\u{d}\u{a}hhhhhh\u{d}\u{a}\u{1b}[3;5r\u{1b}[4;1H\u{1b}[9AX	3;2	1:6=aaaaaa|2:6=bbbbbb|3:6=Xccccc|4:6=dddddd|5:6=eeeeee|6:6=ffffff|7:6=gggggg|8:6=hhhhhh			
+CUU above	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}ffffff\u{d}\u{a}gggggg\u{d}\u{a}hhhhhh\u{d}\u{a}\u{1b}[3;5r\u{1b}[2;1H\u{1b}[9AX	1;2	1:6=Xaaaaa|2:6=bbbbbb|3:6=cccccc|4:6=dddddd|5:6=eeeeee|6:6=ffffff|7:6=gggggg|8:6=hhhhhh			
+CUU from below	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}ffffff\u{d}\u{a}gggggg\u{d}\u{a}hhhhhh\u{d}\u{a}\u{1b}[3;5r\u{1b}[8;1H\u{1b}[9AX	3;2	1:6=aaaaaa|2:6=bbbbbb|3:6=Xccccc|4:6=dddddd|5:6=eeeeee|6:6=ffffff|7:6=gggggg|8:6=hhhhhh			
+CUD inside	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}ffffff\u{d}\u{a}gggggg\u{d}\u{a}hhhhhh\u{d}\u{a}\u{1b}[3;5r\u{1b}[4;1H\u{1b}[9BX	5;2	1:6=aaaaaa|2:6=bbbbbb|3:6=cccccc|4:6=dddddd|5:6=Xeeeee|6:6=ffffff|7:6=gggggg|8:6=hhhhhh			
+RI at top margin	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}ffffff\u{d}\u{a}gggggg\u{d}\u{a}hhhhhh\u{d}\u{a}\u{1b}[3;5r\u{1b}[3;1H\u{1b}MX	3;2	1:6=aaaaaa|2:6=bbbbbb|3:6=X|4:6=cccccc|5:6=dddddd|6:6=ffffff|7:6=gggggg|8:6=hhhhhh			
+RI above	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}ffffff\u{d}\u{a}gggggg\u{d}\u{a}hhhhhh\u{d}\u{a}\u{1b}[3;5r\u{1b}[1;1H\u{1b}MX	1;2	1:6=Xaaaaa|2:6=bbbbbb|3:6=cccccc|4:6=dddddd|5:6=eeeeee|6:6=ffffff|7:6=gggggg|8:6=hhhhhh			
+IL	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}ffffff\u{d}\u{a}gggggg\u{d}\u{a}hhhhhh\u{d}\u{a}\u{1b}[2;6r\u{1b}[4;3H\u{1b}[2LX	4;2	1:6=aaaaaa|2:6=bbbbbb|3:6=cccccc|4:6=X|5:6=|6:6=dddddd|7:6=gggggg|8:6=hhhhhh			
+IL outside	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}ffffff\u{d}\u{a}gggggg\u{d}\u{a}hhhhhh\u{d}\u{a}\u{1b}[2;6r\u{1b}[8;3H\u{1b}[2LX	8;4	1:6=aaaaaa|2:6=bbbbbb|3:6=cccccc|4:6=dddddd|5:6=eeeeee|6:6=ffffff|7:6=gggggg|8:6=hhXhhh			
+DL	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}ffffff\u{d}\u{a}gggggg\u{d}\u{a}hhhhhh\u{d}\u{a}\u{1b}[2;6r\u{1b}[4;3H\u{1b}[MX	4;2	1:6=aaaaaa|2:6=bbbbbb|3:6=cccccc|4:6=Xeeeee|5:6=ffffff|6:6=|7:6=gggggg|8:6=hhhhhh			
+SU	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}ffffff\u{d}\u{a}gggggg\u{d}\u{a}hhhhhh\u{d}\u{a}\u{1b}[2;6r\u{1b}[2SX	1;2	1:6=Xaaaaa|2:6=dddddd|3:6=eeeeee|4:6=ffffff|5:6=|6:6=|7:6=gggggg|8:6=hhhhhh			
+SD	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}ffffff\u{d}\u{a}gggggg\u{d}\u{a}hhhhhh\u{d}\u{a}\u{1b}[2;6r\u{1b}[2TX	1;2	1:6=Xaaaaa|2:6=|3:6=|4:6=bbbbbb|5:6=cccccc|6:6=dddddd|7:6=gggggg|8:6=hhhhhh			
+SD ^	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}ffffff\u{d}\u{a}gggggg\u{d}\u{a}hhhhhh\u{d}\u{a}\u{1b}[2;6r\u{1b}[2^X	1;2	1:6=Xaaaaa|2:6=|3:6=|4:6=bbbbbb|5:6=cccccc|6:6=dddddd|7:6=gggggg|8:6=hhhhhh			
+SU 99	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}ffffff\u{d}\u{a}gggggg\u{d}\u{a}hhhhhh\u{d}\u{a}\u{1b}[99SX	9;2	1:6=|2:6=|3:6=|4:6=|5:6=|6:6=|7:6=|8:6=			
+ED0	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}ffffff\u{d}\u{a}gggggg\u{d}\u{a}hhhhhh\u{d}\u{a}\u{1b}[4;3H\u{1b}[J	4;3	1:6=aaaaaa|2:6=bbbbbb|3:6=cccccc|4:6=dd|5:6=|6:6=|7:6=|8:6=			
+ED1	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}ffffff\u{d}\u{a}gggggg\u{d}\u{a}hhhhhh\u{d}\u{a}\u{1b}[4;3H\u{1b}[1J	4;3	1:6=|2:6=|3:6=|4:6=   ddd|5:6=eeeeee|6:6=ffffff|7:6=gggggg|8:6=hhhhhh			
+ED2 keeps cursor	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}ffffff\u{d}\u{a}gggggg\u{d}\u{a}hhhhhh\u{d}\u{a}\u{1b}[4;3H\u{1b}[2JX	4;4	1:6=|2:6=|3:6=|4:6=  X|5:6=|6:6=|7:6=|8:6=			
+DECIC	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}ffffff\u{d}\u{a}gggggg\u{d}\u{a}hhhhhh\u{d}\u{a}\u{1b}[1;3H\u{1b}[2'}	1;3	1:6=aa  aa|2:6=bb  bb|3:6=cc  cc|4:6=dd  dd|5:6=ee  ee|6:6=ff  ff|7:6=gg  gg|8:6=hh  hh			
+DECDC	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}ffffff\u{d}\u{a}gggggg\u{d}\u{a}hhhhhh\u{d}\u{a}\u{1b}[1;3H\u{1b}[2'~	1;3	1:6=aaaa|2:6=bbbb|3:6=cccc|4:6=dddd|5:6=eeee|6:6=ffff|7:6=gggg|8:6=hhhh			
+DECBI	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}ffffff\u{d}\u{a}gggggg\u{d}\u{a}hhhhhh\u{d}\u{a}\u{1b}[1;1H\u{1b}6	1;1	1:6= aaaaa|2:6= bbbbb|3:6= ccccc|4:6= ddddd|5:6= eeeee|6:6= fffff|7:6= ggggg|8:6= hhhhh			
+DECFI	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}ffffff\u{d}\u{a}gggggg\u{d}\u{a}hhhhhh\u{d}\u{a}\u{1b}[1;4H\u{1b}9X	1;6	1:6=aaaaXa|2:6=bbbbbb|3:6=cccccc|4:6=dddddd|5:6=eeeeee|6:6=ffffff|7:6=gggggg|8:6=hhhhhh			
+CUD below	\u{1b}[3;5r\u{1b}[8;1H\u{1b}[99B	24;1				
+CUD above	\u{1b}[3;5r\u{1b}[1;1H\u{1b}[99B	5;1				
+VPR ignores region	\u{1b}[3;5r\u{1b}[4;1H\u{1b}[9e	13;1				
+CNL	\u{1b}[3;5r\u{1b}[4;4H\u{1b}[9E	5;1				
+CPL	\u{1b}[3;5r\u{1b}[4;4H\u{1b}[9F	3;1				
+DECSLRM homes	\u{1b}[?69h\u{1b}[4;4H\u{1b}[3;5s	1;1				
+DECSLRM bad	\u{1b}[?69h\u{1b}[4;4H\u{1b}[5;3s	4;4				
+DECSLRM equal	\u{1b}[?69h\u{1b}[4;4H\u{1b}[5;5s	4;4				
+DECLRMM set	\u{1b}[4;4H\u{1b}[?69h	4;4				
+DECLRMM reset	\u{1b}[?69h\u{1b}[3;5s\u{1b}[4;4H\u{1b}[?69l	4;4				
+CSI s with parameters and mode 69 off	\u{1b}[4;4H\u{1b}[3;5s\u{1b}[H\u{1b}[uX	1;2	1:6=X|2:6=|3:6=|4:6=|5:6=|6:6=|7:6=|8:6=			
+LR wrap	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}ffffff\u{d}\u{a}gggggg\u{d}\u{a}hhhhhh\u{d}\u{a}\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;4HABCDEF	3;4	1:6=aaaABa|2:6=bbCDEb|3:6=ccFccc|4:6=dddddd|5:6=eeeeee|6:6=ffffff|7:6=gggggg|8:6=hhhhhh			
+LR wrap right of margin	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}ffffff\u{d}\u{a}gggggg\u{d}\u{a}hhhhhh\u{d}\u{a}\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;6HABCDEF	1;12	1:6=aaaaaA|2:6=bbbbbb|3:6=cccccc|4:6=dddddd|5:6=eeeeee|6:6=ffffff|7:6=gggggg|8:6=hhhhhh			
+LR wrap from left	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}ffffff\u{d}\u{a}gggggg\u{d}\u{a}hhhhhh\u{d}\u{a}\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;1HABCDEFGH	2;5	1:6=ABCDEa|2:6=bbFGHb|3:6=cccccc|4:6=dddddd|5:6=eeeeee|6:6=ffffff|7:6=gggggg|8:6=hhhhhh			
+LR LF at bottom	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}ffffff\u{d}\u{a}gggggg\u{d}\u{a}hhhhhh\u{d}\u{a}\u{1b}[?69h\u{1b}[3;5s\u{1b}[2;4r\u{1b}[4;4H\u{a}X	4;5	1:6=aaaaaa|2:6=bbcccb|3:6=ccdddc|4:6=dd X d|5:6=eeeeee|6:6=ffffff|7:6=gggggg|8:6=hhhhhh			
+LR LF at bottom outside	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}ffffff\u{d}\u{a}gggggg\u{d}\u{a}hhhhhh\u{d}\u{a}\u{1b}[?69h\u{1b}[3;5s\u{1b}[2;4r\u{1b}[4;1H\u{a}X	4;2	1:6=aaaaaa|2:6=bbbbbb|3:6=cccccc|4:6=Xddddd|5:6=eeeeee|6:6=ffffff|7:6=gggggg|8:6=hhhhhh			
+LR IL	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}ffffff\u{d}\u{a}gggggg\u{d}\u{a}hhhhhh\u{d}\u{a}\u{1b}[?69h\u{1b}[3;5s\u{1b}[2;4H\u{1b}[LX	2;4	1:6=aaaaaa|2:6=bbX  b|3:6=ccbbbc|4:6=ddcccd|5:6=eeddde|6:6=ffeeef|7:6=ggfffg|8:6=hhgggh			
+LR IL outside	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}ffffff\u{d}\u{a}gggggg\u{d}\u{a}hhhhhh\u{d}\u{a}\u{1b}[?69h\u{1b}[3;5s\u{1b}[2;1H\u{1b}[LX	2;2	1:6=aaaaaa|2:6=Xbbbbb|3:6=cccccc|4:6=dddddd|5:6=eeeeee|6:6=ffffff|7:6=gggggg|8:6=hhhhhh			
+LR DL	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}ffffff\u{d}\u{a}gggggg\u{d}\u{a}hhhhhh\u{d}\u{a}\u{1b}[?69h\u{1b}[3;5s\u{1b}[2;4H\u{1b}[M	2;3	1:6=aaaaaa|2:6=bbcccb|3:6=ccdddc|4:6=ddeeed|5:6=eefffe|6:6=ffgggf|7:6=gghhhg|8:6=hh   h			
+LR ICH	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}ffffff\u{d}\u{a}gggggg\u{d}\u{a}hhhhhh\u{d}\u{a}\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;4H\u{1b}[@	1;4	1:6=aaa aa|2:6=bbbbbb|3:6=cccccc|4:6=dddddd|5:6=eeeeee|6:6=ffffff|7:6=gggggg|8:6=hhhhhh			
+LR DCH	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}ffffff\u{d}\u{a}gggggg\u{d}\u{a}hhhhhh\u{d}\u{a}\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;3H\u{1b}[P	1;3	1:6=aaaa a|2:6=bbbbbb|3:6=cccccc|4:6=dddddd|5:6=eeeeee|6:6=ffffff|7:6=gggggg|8:6=hhhhhh			
+LR DCH outside	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}ffffff\u{d}\u{a}gggggg\u{d}\u{a}hhhhhh\u{d}\u{a}\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;1H\u{1b}[P	1;1	1:6=aaaaaa|2:6=bbbbbb|3:6=cccccc|4:6=dddddd|5:6=eeeeee|6:6=ffffff|7:6=gggggg|8:6=hhhhhh			
+LR EL	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}ffffff\u{d}\u{a}gggggg\u{d}\u{a}hhhhhh\u{d}\u{a}\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;4H\u{1b}[K	1;4	1:6=aaa|2:6=bbbbbb|3:6=cccccc|4:6=dddddd|5:6=eeeeee|6:6=ffffff|7:6=gggggg|8:6=hhhhhh			
+LR ECH	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}ffffff\u{d}\u{a}gggggg\u{d}\u{a}hhhhhh\u{d}\u{a}\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;4H\u{1b}[9X	1;4	1:6=aaa|2:6=bbbbbb|3:6=cccccc|4:6=dddddd|5:6=eeeeee|6:6=ffffff|7:6=gggggg|8:6=hhhhhh			
+LR SU	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}ffffff\u{d}\u{a}gggggg\u{d}\u{a}hhhhhh\u{d}\u{a}\u{1b}[?69h\u{1b}[3;5s\u{1b}[S	1;1	1:6=aabbba|2:6=bbcccb|3:6=ccdddc|4:6=ddeeed|5:6=eefffe|6:6=ffgggf|7:6=gghhhg|8:6=hh   h			
+LR SL inside	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}ffffff\u{d}\u{a}gggggg\u{d}\u{a}hhhhhh\u{d}\u{a}\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;4H\u{1b}[ @	1;4	1:6=aaaa a|2:6=bbbb b|3:6=cccc c|4:6=dddd d|5:6=eeee e|6:6=ffff f|7:6=gggg g|8:6=hhhh h			
+LR SR inside	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}ffffff\u{d}\u{a}gggggg\u{d}\u{a}hhhhhh\u{d}\u{a}\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;4H\u{1b}[ A	1;4	1:6=aa aaa|2:6=bb bbb|3:6=cc ccc|4:6=dd ddd|5:6=ee eee|6:6=ff fff|7:6=gg ggg|8:6=hh hhh			
+LR SL outside	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}ffffff\u{d}\u{a}gggggg\u{d}\u{a}hhhhhh\u{d}\u{a}\u{1b}[?69h\u{1b}[3;5s\u{1b}[ @	1;1	1:6=aaaaaa|2:6=bbbbbb|3:6=cccccc|4:6=dddddd|5:6=eeeeee|6:6=ffffff|7:6=gggggg|8:6=hhhhhh			
+LR CR inside	\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;4H\u{d}	1;3				
+LR CR left of	\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;2H\u{d}	1;1				
+LR CR right of	\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;9H\u{d}	1;3				
+LR CR origin	\u{1b}[?69h\u{1b}[3;5s\u{1b}[?6h\u{1b}[1;2H\u{d}	1;1				
+LR CUF	\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;4H\u{1b}[99C	1;5				
+LR CUF from left	\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;1H\u{1b}[99C	1;5				
+LR CUF from right	\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;8H\u{1b}[99C	1;80				
+LR CUB inside	\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;5H\u{1b}[99D	1;3				
+LR CUB from left	\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;2H\u{1b}[99D	1;1				
+LR CUB from right	\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;9H\u{1b}[99D	1;3				
+LR HT	\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;4H\u{9}	1;5				
+LR HT outside	\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;6H\u{9}	1;5				
+LR BS at left	\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;3H\u{8}	1;3				
+LR origin CUP	\u{1b}[?69h\u{1b}[3;5s\u{1b}[?6h\u{1b}[1;1H	1;1				
+LR origin CHA	\u{1b}[?69h\u{1b}[3;5s\u{1b}[?6h\u{1b}[2G	1;2				
+LR CNL	\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;4H\u{1b}[E	2;3				
+LR DECSTR	\u{1b}[?69h\u{1b}[3;5s\u{1b}[!p\u{1b}[1;4H\u{1b}[99C	1;80				
+HT	\u{9}	1;9				
+HT end	\u{1b}[1;78H\u{9}\u{9}	1;80				
+CBT	\u{1b}[1;20H\u{1b}[2Z	1;9				
+CBT big	\u{1b}[1;20H\u{1b}[99Z	1;1				
+TBC 0	\u{1b}[1;9H\u{1b}[g\u{1b}[H\u{9}	1;17				
+TBC 3	\u{1b}[3g\u{9}	1;80				
+HTS	\u{1b}[1;5H\u{1b}H\u{1b}[H\u{9}	1;5				
+TBC 1	\u{1b}[1;9H\u{1b}[1g\u{1b}[H\u{9}	1;9				
+DECST8C	\u{1b}[3g\u{1b}[?5W\u{9}	1;80				
+DECSTR tabs	\u{1b}[3g\u{1b}[!p\u{9}	1;80				
+RIS tabs	\u{1b}[3g\u{1b}c\u{9}	1;9				
+CHT 0	\u{1b}[0I	1;9				
+DECALN	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}ffffff\u{d}\u{a}gggggg\u{d}\u{a}hhhhhh\u{d}\u{a}\u{1b}[3;5r\u{1b}[?6h\u{1b}#8	1;1	1:6=EEEEEE|2:6=EEEEEE			
+DECALN margins	\u{1b}[3;5r\u{1b}#8\u{1b}[4;1H\u{1b}[9A	1;1				
+REP	ab\u{1b}[3bc	1;7	1:8=abbbbc			
+REP after CR	ab\u{d}\u{1b}[3b	1;1	1:8=ab			
+REP after CUP	ab\u{1b}[1;5H\u{1b}[1b	1;5	1:8=ab			
+REP after SGR	ab\u{1b}[1m\u{1b}[2b\u{1b}[m	1;3	1:8=ab			
+REP none	\u{1b}[3bx	1;2	1:8=x			
+REP wide	\u{6f22}\u{1b}[2bx	1;8	1:8=\u{6f22}_\u{6f22}_\u{6f22}_x			
+REP cluster	e\u{301}\u{1b}[2bx	1;5	1:8=\u{e9}eex			
+REP twice	a\u{1b}[1b\u{1b}[1b	1;3	1:8=aa			
+IRM	abc\u{1b}[H\u{1b}[4hX\u{1b}[4l	1;2	1:8=Xabc			
+IRM wide	abc\u{1b}[H\u{1b}[4h\u{6f22}\u{1b}[4l	1;3	1:8=\u{6f22}_abc			
+DECRC without save	\u{1b}[5;5H\u{1b}8X	1;2	1:8=X			
+DECSC charset	\u{1b}(0\u{1b}7\u{1b}(B\u{1b}8q	1;2	1:8=\u{2500}			
+SS2	\u{1b}*0\u{1b}Nqq	1;3	1:8=\u{2500}q			
+SO SI	\u{1b})0q\u{e}q\u{f}q	1;4	1:8=q\u{2500}q			
+LS2	\u{1b}*0\u{1b}nq\u{f}q	1;3	1:8=\u{2500}q			
+acs beside UTF-8	\u{1b}(0\u{e9}\u{6f22}q\u{1b}(B	1;5	1:8=\u{e9}\u{6f22}_\u{2500}			
+UK	\u{1b}(A#\u{1b}(B	1;2	1:8=#			
+unknown set	\u{1b}(0\u{1b}(zq\u{1b}(B	1;2	1:8=\u{2500}			
+ESC % G	\u{1b}(0\u{1b}%Gq\u{1b}(B	1;2	1:8=\u{2500}			
+DECSCA DECSEL	\u{1b}[1"qab\u{1b}[0"qcd\u{1b}[?2K	1;5	1:8=ab			
+DECSCA EL	\u{1b}[1"qab\u{1b}[0"q\u{1b}[2K	1;3	1:8=			
+memory lock	\u{1b}l\u{1b}mx	1;2	1:8=x			
+printer off	\u{1b}[i\u{1b}[4iabc	1;4	1:8=abc			
+printer on	\u{1b}[5iabc\u{1b}[4ix	1;5	1:8=abcx			
+acs 5f-6f	\u{1b}(0_`abcdefghijklmno\u{1b}(B	1;18	1:17=_\u{25c6}\u{2592}\u{2409}\u{240c}\u{240d}\u{240a}\u{b0}\u{b1}\u{2424}\u{240b}\u{2518}\u{2510}\u{250c}\u{2514}\u{253c}\u{23ba}			
+acs 70-7e	\u{1b}(0pqrstuvwxyz{|}~\u{1b}(B	1;16	1:15=\u{23bb}\u{2500}\u{23bc}\u{23bd}\u{251c}\u{2524}\u{2534}\u{252c}\u{2502}\u{2264}\u{2265}\u{3c0}\u{2260}\u{a3}\u{b7}			
+DECSC origin	\u{1b}[3;6r\u{1b}[?6h\u{1b}[2;2H\u{1b}7\u{1b}[?6l\u{1b}[H\u{1b}8	2;2				
+DECSC per screen	\u{1b}[2;2H\u{1b}7\u{1b}[?47h\u{1b}[5;5H\u{1b}7\u{1b}[?47l\u{1b}8	2;2				
+1049 cursor	\u{1b}[2;2H\u{1b}[?1049h\u{1b}[9;9H\u{1b}[?1049l	2;2				
+1049 cursor in alt	\u{1b}[2;2H\u{1b}[?1049h	2;2				
+1049 twice	\u{1b}[2;2H\u{1b}[?1049h\u{1b}[5;5H\u{1b}[?1049h\u{1b}[7;7H\u{1b}[?1049l	2;2				
+1049l alone	\u{1b}[2;2H\u{1b}7\u{1b}[4;4H\u{1b}[?1049l	2;2				
+margins shared	\u{1b}[3;5r\u{1b}[?1049h\u{1b}[4;1H\u{1b}[9A	3;1				
+DECSTR cursor	\u{1b}[5;5H\u{1b}[!p	5;5				
+DECSTR saved cursor	\u{1b}[5;5H\u{1b}7\u{1b}[!p\u{1b}[9;9H\u{1b}8	1;1				
+1049 clears	\u{1b}[?1049habc\u{1b}[?1049l\u{1b}[?1049h	1;1	1:6=			
+47 keeps	\u{1b}[?47habc\u{1b}[?47l\u{1b}[?47h	1;4	1:6=abc			
+1047 clears at exit	\u{1b}[?1047habc\u{1b}[?1047l\u{1b}[?47h	1;4	1:6=			
+DECSTR modes	\u{1b}[?1;5;6;45;66;1000;1006;2004;1004;12h\u{1b}[?7;25l\u{1b}[4;20h\u{1b}[!p	1;1				
+DECSTR style	\u{1b}[6 q\u{1b}[!p\u{1b}P$q q\u{1b}\u{5c}	1;1			\u{1b}P1$r2 q\u{1b}\u{5c}	
+SGR 1;38;5	\u{1b}[1;38;5m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;1;30m\u{1b}\u{5c}	
+SGR 38:5:3;4	\u{1b}[38:5:3;4m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;4;33m\u{1b}\u{5c}	
+SGR 38:2:1:2:3	\u{1b}[38:2:1:2:3m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;38:2::1:2:3m\u{1b}\u{5c}	
+SGR 38;2;1;2;3;4	\u{1b}[38;2;1;2;3;4m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;4;38:2::1:2:3m\u{1b}\u{5c}	
+SGR 38;5;300;1	\u{1b}[38;5;300;1m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;1m\u{1b}\u{5c}	
+SGR 4;58;5;9;31	\u{1b}[4;58;5;9;31m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;4;5;9;31m\u{1b}\u{5c}	
+SGR 21	\u{1b}[21m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;21m\u{1b}\u{5c}	
+SGR 38;7;1	\u{1b}[38;7;1m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;1m\u{1b}\u{5c}	
+bce col1 ECH	abc\u{1b}[1;1H\u{1b}[7;1;4;38;5;5;48;5;2m\u{1b}[X	1;1	1:4= bc			1;1=[0;35;42m
+bce col1 ICH	abc\u{1b}[1;1H\u{1b}[7;1;4;38;5;5;48;5;2m\u{1b}[@	1;1	1:4= abc			1;1=[0;35;42m
+bce col1 DECIC	abc\u{1b}[1;1H\u{1b}[7;1;4;38;5;5;48;5;2m\u{1b}['}	1;1	1:4= abc			1;1=[0;35;42m
+bce col1 DECERA	abc\u{1b}[1;1H\u{1b}[7;1;4;38;5;5;48;5;2m\u{1b}[1;1;1;1$z	1;1	1:4= bc			1;1=[0;1;4;7;35;42m
+bce col1 DECFRA	abc\u{1b}[1;1H\u{1b}[7;1;4;38;5;5;48;5;2m\u{1b}[32;1;1;1;1$x	1;1	1:4= bc			1;1=[0;1;4;7;35;42m
+bce margin DCH	abc\u{1b}[1;1H\u{1b}[42m\u{1b}[P	1;1				1;80=[0;42m
+REP huge	x\u{1b}[100000b	24;17	1:3=xxx|2:3=xxx|24:3=xxx			
+ED3	\u{1b}[24;1Ha\u{a}\u{a}\u{a}\u{1b}[3J	24;2	23:3=			
+alt HT pending	x\u{1b}[?5W	1;2	1:3=x			
+LRMM HT past margin	\u{1b}[?69h\u{1b}[3;12s\u{1b}[1;14H\u{9}	1;12				
+1048 awm	\u{1b}[?1048h	1;1				
+RI pending	\u{1b}[1;80Hx\u{1b}My	1;80	1:3=|2:3=			
+tab past end	\u{1b}[1;80Ha\u{9}b	2;2	1:3=|2:3=b			
+tab then char	\u{1b}[1;79H\u{9}a\u{8}b	1;80	1:3=			
+BEL in CSI	\u{1b}[2\u{7}Cx	1;4	1:4=  x			
+OSC utf8	\u{1b}]2;\u{e9}\u{6f22}\u{1b}\u{5c}\u{1b}[21t	1;1			\u{1b}]l\u{e9}\u{6f22}\u{1b}\u{5c}	
+string APC C0	\u{1b}_a\u{a}b\u{1b}\u{5c}x	1;2	1:3=x|2:3=			
+bad utf8 F5	\xf5\x80\x80\x80A	1;3	1:12=_A			
+bad utf8 F0 9F	\xf0\x9fA	1;3	1:12=_A			
+two bad	\xff\xffA	1;4	1:12=__A			
+lone cont A0	a\xa0b	1;4	1:12=a\u{a0}b			
+noncharacter	\u{fffe}x\u{fdd0}y	1;5	1:12=_x\u{fdd0}y			
+IL/DL col	ab\u{d}\u{a}cd\u{1b}[1;2H\u{1b}[L	1;1	1:3=|2:3=ab			
+DECSED J	\u{1b}[1"qab\u{1b}[0"qcd\u{1b}[?2J	1;5	1:5=ab			
+CUP 0 0	\u{1b}[5;5H\u{1b}[0;0H	1;1				
+CUP ;5	\u{1b}[;5H	1;5				
+CUU 0	\u{1b}[5;5H\u{1b}[0A	4;5				
+sgr empty param	\u{1b}[1;;4m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;4m\u{1b}\u{5c}	
+SM ansi/private mix	\u{1b}[4;?25h	1;1				
+DECSCUSR 0	\u{1b}[0 q\u{1b}P$q q\u{1b}\u{5c}\u{1b}[7 q\u{1b}P$q q\u{1b}\u{5c}\u{1b}[9 q\u{1b}P$q q\u{1b}\u{5c}	1;1			\u{1b}P1$r1 q\u{1b}\u{5c}\u{1b}P1$r1 q\u{1b}\u{5c}\u{1b}P1$r1 q\u{1b}\u{5c}	
+e-acute in CSI	\u{1b}[3\u{e9}Ax	1;3	1:12=Ax			
+e-acute in CSI, C	\u{1b}[3\u{e9}Cx	1;3	1:12=Cx			
+han in CSI	\u{1b}[3\u{6f22}Cx	1;3	1:12=Cx			
+raw FF in CSI	\x1b[3\xffCx	1;3	1:12=Cx			
+raw C3 A9 split	\u{1b}[\u{e9}5Cx	1;4	1:12=5Cx			
+e-acute in ESC	\u{1b}\u{e9}Ex	1;3	1:12=Ex|2:12=			
+raw FF in ESC	ab\x1b\xffEx	1;5	1:12=abEx|2:12=			
+e-acute after ESC #	\u{1b}#\u{e9}8x	1;3	1:12=8x|2:12=			
+DEL in CSI	\u{1b}[3\u{7f}Cx	1;5	1:12=   x			
+DEL in ESC	ab\u{1b}\u{7f}Ex	2;2	1:12=ab|2:12=x			
+CR in ESC	ab\u{1b}\u{d}Ex	2;2	1:12=ab|2:12=x			
+3 intermediates ESC	\u{1b}###Ax	1;2	1:12=x|2:12=			
+3 intermediates CSI	\u{1b}[2 !"qx	1;2	1:12=x			
+2 markers	\u{1b}[??7lx	1;2	1:12=x			
+colon first in SGR	\u{1b}[:4m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[mx	1;2	1:12=x		\u{1b}P1$r0m\u{1b}\u{5c}	
+4: SGR	\u{1b}[4:m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[mx	1;2	1:12=x		\u{1b}P1$r0m\u{1b}\u{5c}	
+colon in > m	\u{1b}[>4:2mx\u{1b}[mx	1;3	1:12=xx			
+DCS 1$qm	\u{1b}P1$qm\u{1b}\u{5c}x	1;2	1:12=x			
+DCS ?$qm	\u{1b}P?$qm\u{1b}\u{5c}x	1;2	1:12=x			
+DCS$qm CAN	\u{1b}P$qm\u{18}x	1;2	1:12=x			
+DCS$qm BEL	\u{1b}P$qm\u{7}y\u{1b}\u{5c}x	1;2	1:12=x		\u{1b}P0$r\u{1b}\u{5c}	
+DCS $qm with LF	\u{1b}P$q\u{a}m\u{1b}\u{5c}x	1;2	1:12=x|2:12=		\u{1b}P0$r\u{1b}\u{5c}	
+OSC ESC LF \	\u{1b}]2;zz\u{1b}\u{a}\u{5c}\u{1b}[21tx	2;2	1:12=|2:12=x		\u{1b}]lzz\u{1b}\u{5c}	
+OSC ESC E	\u{1b}]2;yy\u{1b}E\u{1b}[21tx	2;2	1:12=|2:12=x		\u{1b}]lzz\u{1b}\u{5c}	
+OSC ESC ESC \	\u{1b}]2;yz\u{1b}\u{1b}\u{5c}\u{1b}[21tx	1;2	1:12=x|2:12=		\u{1b}]lyz\u{1b}\u{5c}	
+OSC CAN	\u{1b}]2;ww\u{18}\u{1b}[21tx	1;2	1:12=x		\u{1b}]lyz\u{1b}\u{5c}	
+OSC SUB	\u{1b}]2;ww\u{1a}x	1;3	1:12=\u{2426}x			
+DEL in OSC	\u{1b}]2;a\u{7f}b\u{7}\u{1b}[21tx	1;2	1:12=x		\u{1b}]la?b\u{1b}\u{5c}	
+APC BEL	\u{1b}_a\u{7}b\u{1b}\u{5c}x	1;2	1:12=x			
+ESC k	\u{1b}kabc\u{1b}\u{5c}x	1;5	1:12=abcx			
+mark after CUP	ab\u{1b}[1;5H\u{301}x	1;6	1:8=ab  x|2:8=	1;1=61,1;2=62,1;3=20,1;4=20,1;5=78,1;6=20,1;7=20		
+mark after CUP into text	abcdef\u{1b}[1;4H\u{301}x	1;5	1:8=abcxef|2:8=	1;1=61,1;2=62,1;3=63,1;4=78,1;5=65,1;6=66,1;7=20		
+mark after CR	ab\u{d}\u{301}x	1;2	1:8=xb|2:8=	1;1=78,1;2=62,1;3=20,1;4=20,1;5=20,1;6=20,1;7=20		
+mark after LF	ab\u{a}\u{301}x	2;4	1:8=ab|2:8=  x	1;1=61,1;2=62,1;3=20,1;4=20,1;5=20,1;6=20,1;7=20		
+mark after BS	abc\u{8}\u{301}x	1;4	1:8=abx|2:8=	1;1=61,1;2=62,1;3=78,1;4=20,1;5=20,1;6=20,1;7=20		
+mark after SGR	ab\u{1b}[1m\u{301}x	1;4	1:8=abx|2:8=	1;1=61,1;2=62,1;3=78,1;4=20,1;5=20,1;6=20,1;7=20		
+mark after HT	ab\u{9}\u{301}x	1;10	1:8=ab|2:8=	1;1=61,1;2=62,1;3=20,1;4=20,1;5=20,1;6=20,1;7=20,1;8=20,1;9=78		
+mark after EL	ab\u{1b}[1K\u{301}x	1;4	1:8=  x|2:8=	1;1=20,1;2=20,1;3=78,1;4=20,1;5=20,1;6=20,1;7=20		
+mark after ECH of it	ab\u{8}\u{1b}[X\u{301}x	1;3	1:8=ax|2:8=	1;1=61,1;2=78,1;3=20,1;4=20,1;5=20,1;6=20,1;7=20		
+mark after IRM	abc\u{1b}[1;2H\u{1b}[4hz\u{301}\u{1b}[4l	1;3	1:8=a\u{17a}bc|2:8=	1;1=61,1;2=17a,1;3=62,1;4=63,1;5=20,1;6=20,1;7=20		
+mark on wide	\u{6f22}\u{301}x	1;4	1:8=\u{6f22}_x|2:8=	1;1=6f22,1;2=0,1;3=78,1;4=20,1;5=20,1;6=20,1;7=20		
+mark after REP	a\u{1b}[2b\u{301}x	1;5	1:8=aa\u{e1}x|2:8=	1;1=61,1;2=61,1;3=e1,1;4=78,1;5=20,1;6=20,1;7=20		
+mark after SU	ab\u{d}\u{a}c\u{1b}[S\u{301}x	2;3	1:8=c|2:8= x	1;1=63,1;2=20,1;3=20,1;4=20,1;5=20,1;6=20,1;7=20,2;1=20,2;2=78		
+mark after RIS-like clear	ab\u{1b}[2J\u{301}x	1;4	1:8=  x|2:8=	1;1=20,1;2=20,1;3=78,1;4=20,1;5=20,1;6=20,1;7=20		
+17 marks	a\u{301}\u{301}\u{301}\u{301}\u{301}x	1;3	1:8=\u{e1}x|2:8=	1;1=e1,1;2=78,1;3=20,1;4=20,1;5=20,1;6=20,1;7=20		
+noawm then awm	\u{1b}[?7lxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxyq\u{1b}[?7hz	2;2	1:3=xxx|2:3=z	1;79=78,1;80=71		
+noawm mark	\u{1b}[?7lxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{301}	1;80	1:3=xxx|2:3=	1;79=78,1;80=fd		
+noawm wide in last two	\u{1b}[?7lxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{6f22}\u{6f22}	1;80	1:3=xxx|2:3=	1;78=78,1;79=6f22,1;80=0		
+awm wide pending	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{6f22}\u{6f22}	2;3	1:3=xxx|2:3=\u{6f22}_	1;78=78,1;79=6f22,1;80=0		
+last column right of margin	\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;80Hab	2;4	1:6=|2:6=  b	1;80=61,2;1=20,2;3=62		
+LR wide at margin	\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;5H\u{6f22}x	2;5	1:8=|2:8=  \u{6f22}_x			
+LR wide over margin	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;4Ha\u{6f22}	2;5	1:8=aaaaaa|2:8=bb\u{6f22}_bb			
+LR wide ends at margin	\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;4H\u{6f22}x	2;4	1:8=   \u{6f22}_|2:8=  x			
+LR wide crosses from left	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;2H\u{6f22}\u{6f22}\u{6f22}	2;5	1:8=a\u{6f22}_\u{6f22}_a|2:8=bb\u{6f22}_bb			
+IRM LR	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;3H\u{1b}[4hXY\u{1b}[4l	1;5	1:8=aaXYaa|2:8=bbbbbb			
+IRM right of LR	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;6H\u{1b}[4hXY\u{1b}[4l	1;8	1:8=aaaaaXY|2:8=bbbbbb			
+IRM left of LR	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;1H\u{1b}[4hXY\u{1b}[4l	1;3	1:8=XYaaaa|2:8=bbbbbb			
+IRM wide split	\u{6f22}\u{6f22}\u{6f22}\u{1b}[1;2H\u{1b}[4hX\u{1b}[4l	1;3	1:8= X \u{6f22}_\u{6f22}_|2:8=			
+IRM at end	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{1b}[1;1H\u{1b}[4h\u{6f22}\u{1b}[4l	1;3	1:4=\u{6f22}_xx|2:4=	1;79=78,1;80=78		
+IRM pushes wide	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{6f22}\u{1b}[1;1H\u{1b}[4hA\u{1b}[4l	1;2	1:4=Axxx|2:4=	1;78=78,1;79=78,1;80=6f22		
+IRM pending	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{1b}[4hz\u{1b}[4l	2;2	1:4=xxxx|2:4=z	1;79=78,1;80=79		
+REP LR wrap	\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;4HA\u{1b}[4b	2;5	1:8=   AA|2:8=  AAA|3:8=			
+REP IRM	abc\u{1b}[1;2H\u{1b}[4hX\u{1b}[2b\u{1b}[4l	1;5	1:8=aXXXbc|2:8=			
+REP acs	\u{1b}(0q\u{1b}[2b\u{1b}(B	1;4	1:8=\u{2500}\u{2500}\u{2500}|2:8=			
+REP after mark	ae\u{301}\u{1b}[2b	1;5	1:8=a\u{e9}ee|2:8=			
+REP after wide wrap	\u{6f22}\u{1b}[2b\u{1b}[1b	1;7	1:8=\u{6f22}_\u{6f22}_\u{6f22}_|2:8=			
+REP after DEL	a\u{7f}\u{1b}[2b	1;2	1:8=a|2:8=			
+REP after NUL	a\u{0}\u{1b}[2b	1;2	1:8=a|2:8=			
+REP after unknown	a\u{1b}[99y\u{1b}[2b	1;2	1:8=a|2:8=			
+REP 0	a\u{1b}[0b	1;3	1:8=aa|2:8=			
+REP after OSC	a\u{1b}]2;t\u{7}\u{1b}[2b	1;2	1:8=a|2:8=			
+REP after charset	a\u{1b}(B\u{1b}[2b	1;2	1:8=a|2:8=			
+LR DECFI at right	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;5H\u{1b}9	1;5	1:8=aaaa a|2:8=bbbb b|3:8=cccc c|4:8=dddd d|5:8=eeee e			
+LR DECFI right of	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;7H\u{1b}9	1;8	1:8=aaaaaa|2:8=bbbbbb|3:8=cccccc|4:8=dddddd|5:8=eeeeee			
+LR DECFI below region	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}\u{1b}[?69h\u{1b}[3;5s\u{1b}[2;3r\u{1b}[5;5H\u{1b}9	5;5	1:8=aaaaaa|2:8=bbbbbb|3:8=cccccc|4:8=dddddd|5:8=eeeeee			
+LR DECBI at left	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;3H\u{1b}6	1;3	1:8=aa aaa|2:8=bb bbb|3:8=cc ccc|4:8=dd ddd|5:8=ee eee			
+LR DECBI left of	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;2H\u{1b}6	1;1	1:8=aaaaaa|2:8=bbbbbb|3:8=cccccc|4:8=dddddd|5:8=eeeeee			
+LR DECIC in	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;4H\u{1b}['}	1;4	1:8=aaa aa|2:8=bbb bb|3:8=ccc cc|4:8=ddd dd|5:8=eee ee			
+LR DECIC outside	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;1H\u{1b}['}	1;1	1:8=aaaaaa|2:8=bbbbbb|3:8=cccccc|4:8=dddddd|5:8=eeeeee			
+LR DECDC in	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;4H\u{1b}['~	1;4	1:8=aaaa a|2:8=bbbb b|3:8=cccc c|4:8=dddd d|5:8=eeee e			
+LR DECIC region	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}\u{1b}[?69h\u{1b}[3;5s\u{1b}[2;3r\u{1b}[2;4H\u{1b}['}	2;4	1:8=aaaaaa|2:8=bbb bb|3:8=ccc cc|4:8=dddddd|5:8=eeeeee			
+LR DECIC above region	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}\u{1b}[?69h\u{1b}[3;5s\u{1b}[2;3r\u{1b}[1;4H\u{1b}['}	1;4	1:8=aaaaaa|2:8=bbbbbb|3:8=cccccc|4:8=dddddd|5:8=eeeeee			
+LR SL above region	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}\u{1b}[?69h\u{1b}[3;5s\u{1b}[2;3r\u{1b}[1;4H\u{1b}[ @	1;4	1:8=aaaaaa|2:8=bbbbbb|3:8=cccccc|4:8=dddddd|5:8=eeeeee			
+LR SR region	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}\u{1b}[?69h\u{1b}[3;5s\u{1b}[2;3r\u{1b}[2;4H\u{1b}[ A	2;4	1:8=aaaaaa|2:8=bb bbb|3:8=cc ccc|4:8=dddddd|5:8=eeeeee			
+LR RI outside at top	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;1H\u{1b}M	1;1	1:8=aaaaaa|2:8=bbbbbb|3:8=cccccc|4:8=dddddd|5:8=eeeeee			
+LR RI at top	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;4H\u{1b}M	1;4	1:8=aa   a|2:8=bbaaab|3:8=ccbbbc|4:8=ddcccd|5:8=eeddde			
+LR IND right	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;5r\u{1b}[5;7H\u{1b}D	5;7	1:8=aaaaaa|2:8=bbbbbb|3:8=cccccc|4:8=dddddd|5:8=eeeeee			
+LR SU outside	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;1H\u{1b}[S	1;1	1:8=aabbba|2:8=bbcccb|3:8=ccdddc|4:8=ddeeed|5:8=ee   e			
+LR SD	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}\u{1b}[?69h\u{1b}[3;5s\u{1b}[T	1;1	1:8=aa   a|2:8=bbaaab|3:8=ccbbbc|4:8=ddcccd|5:8=eeddde			
+LR ED1	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}\u{1b}[?69h\u{1b}[3;5s\u{1b}[2;4H\u{1b}[1J	2;4	1:8=|2:8=    bb|3:8=cccccc|4:8=dddddd|5:8=eeeeee			
+LR ICH big	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;4H\u{1b}[99@	1;4	1:8=aaa  a|2:8=bbbbbb|3:8=cccccc|4:8=dddddd|5:8=eeeeee			
+LR DCH big	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;4H\u{1b}[99P	1;4	1:8=aaa  a|2:8=bbbbbb|3:8=cccccc|4:8=dddddd|5:8=eeeeee			
+LR IL big	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}\u{1b}[?69h\u{1b}[3;5s\u{1b}[2;4H\u{1b}[99L	2;3	1:8=aaaaaa|2:8=bb   b|3:8=cc   c|4:8=dd   d|5:8=ee   e			
+LR NEL	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;4H\u{1b}EX	2;4	1:8=aaaaaa|2:8=bbXbbb|3:8=cccccc|4:8=dddddd|5:8=eeeeee			
+LR DECALN	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}\u{1b}[?69h\u{1b}[3;5s\u{1b}#8\u{1b}[1;4H\u{d}	1;1	1:8=EEEEEEEE|2:8=EEEEEEEE|3:8=EEEEEEEE|4:8=EEEEEEEE|5:8=EEEEEEEE			
+LR HPR	\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;4H\u{1b}[99a	1;80				
+LR HPR left of	\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;1H\u{1b}[99a	1;80				
+LR CBT	\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;5H\u{1b}[Z	1;1				
+LR CBT right of	\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;20H\u{1b}[9Z	1;1				
+LR CHA	\u{1b}[?69h\u{1b}[3;5s\u{1b}[99G	1;80				
+LR HPA	\u{1b}[?69h\u{1b}[3;5s\u{1b}[99`	1;80				
+LR CUP	\u{1b}[?69h\u{1b}[3;5s\u{1b}[99;99H	24;80				
+LR origin CUP again	\u{1b}[?69h\u{1b}[3;5s\u{1b}[2;5r\u{1b}[?6h\u{1b}[99;99H	4;3				
+LR origin CHA again	\u{1b}[?69h\u{1b}[3;5s\u{1b}[?6h\u{1b}[99G	1;3				
+LR origin HPR	\u{1b}[?69h\u{1b}[3;5s\u{1b}[?6h\u{1b}[99a	1;3				
+LR origin VPR	\u{1b}[?69h\u{1b}[3;5s\u{1b}[2;5r\u{1b}[?6h\u{1b}[99e	4;1				
+LR origin CBT	\u{1b}[?69h\u{1b}[3;5s\u{1b}[?6h\u{1b}[1;3H\u{1b}[9Z	1;1				
+LR origin CNL	\u{1b}[?69h\u{1b}[3;5s\u{1b}[2;5r\u{1b}[?6h\u{1b}[99E	4;1				
+LR CPL right of	\u{1b}[?69h\u{1b}[3;5s\u{1b}[3;9H\u{1b}[F	2;3				
+LR BS left of	\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;2H\u{8}\u{8}\u{8}	1;1				
+LR BS right of	\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;7H\u{8}\u{8}\u{8}\u{8}\u{8}\u{8}	1;3				
+LR CHT from left	\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;1H\u{1b}[I	1;5				
+LR CHT 9 right of	\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;8H\u{1b}[9I	1;5				
+LR NEL left of	\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;2H\u{1b}E	2;1				
+LR CNL left of	\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;2H\u{1b}[E	2;1				
+DECRC in smaller region	\u{1b}[2;9r\u{1b}[?6h\u{1b}[8;5H\u{1b}7\u{1b}[2;4r\u{1b}8	3;5				
+DECRC in moved region	\u{1b}[2;9r\u{1b}[?6h\u{1b}[3;5H\u{1b}7\u{1b}[5;9r\u{1b}8	0;5				
+DECRC origin after reset	\u{1b}[2;9r\u{1b}[?6h\u{1b}[3;5H\u{1b}7\u{1b}[?6l\u{1b}[r\u{1b}8\u{1b}[?6l\u{1b}[1;1H\u{1b}8	4;5				
+CUU origin	\u{1b}[3;9r\u{1b}[?6h\u{1b}[99A	1;1				
+VPR origin	\u{1b}[3;9r\u{1b}[?6h\u{1b}[99e	7;1				
+DECSTBM no parameters	\u{1b}[3;9r\u{1b}[5;5H\u{1b}[r	1;1				
+DECSTBM one	\u{1b}[5;5H\u{1b}[24r	5;5				
+TBC 2	\u{1b}[2g\u{9}	1;9				
+CHA 0	\u{1b}[0G	1;1				
+VPA 0	\u{1b}[5;5H\u{1b}[0d	1;5				
+CUF 0	\u{1b}[0C	1;2				
+HTS at 1	\u{1b}[3g\u{1b}[1;40H\u{1b}H\u{d}\u{9}	1;40				
+CHT 3	\u{1b}[3I	1;25				
+CBT 0	\u{1b}[1;20H\u{1b}[0Z	1;17				
+IL 0	\u{1b}[2;5H\u{1b}[0L	2;1				
+SL col	\u{1b}[2;5H\u{1b}[ @	2;5				
+pending+NEL	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{1b}Ez	2;2	1:3=xxx|2:3=z	1;79=78,1;80=79		
+pending+VT	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{b}z	2;80	1:3=xxx|2:3=	1;79=78,1;80=79		
+pending+FF	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{c}z	2;80	1:3=xxx|2:3=	1;79=78,1;80=79		
+pending+DL	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{1b}[Mz	1;2	1:3=z|2:3=	1;79=20,1;80=20		
+pending+DECALN	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{1b}#8z	1;2	1:3=zEE|2:3=EEE	1;79=45,1;80=45		
+pending+SD	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{1b}[Tz	2;2	1:3=|2:3=zxx	1;79=20,1;80=20		
+pending+DECFI	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{1b}9z	2;2	1:3=xxx|2:3=z	1;79=79,1;80=20		
+pending+DECBI	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{1b}6z	1;80	1:3=xxx|2:3=	1;79=7a,1;80=79		
+pending+DECIC	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{1b}['}z	2;2	1:3=xxx|2:3=z	1;79=78,1;80=20		
+pending+DECDC	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{1b}['~z	2;2	1:3=xxx|2:3=z	1;79=78,1;80=20		
+pending+SL	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{1b}[ @z	2;2	1:3=xxx|2:3=z	1;79=79,1;80=20		
+pending+SR	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{1b}[ Az	2;2	1:3= xx|2:3=z	1;79=78,1;80=78		
+pending+69	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{1b}[?69hz	2;2	1:3=xxx|2:3=z	1;79=78,1;80=79		
+pending+69 on off	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{1b}[?69h\u{1b}[?69lz	2;2	1:3=xxx|2:3=z	1;79=78,1;80=79		
+pending+DECSLRM	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{1b}[?69h\u{1b}[sz	1;2	1:3=zxx|2:3=	1;79=78,1;80=79		
+pending+CUP	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{1b}[1;80Hz	1;80	1:3=xxx|2:3=	1;79=78,1;80=7a		
+pending+VPA	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{1b}[1dz	1;80	1:3=xxx|2:3=	1;79=78,1;80=7a		
+pending+CBT	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{1b}[Zz	2;2	1:3=xxx|2:3=z	1;79=78,1;80=79		
+pending+charset	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{1b}(Bz	2;2	1:3=xxx|2:3=z	1;79=78,1;80=79		
+pending+SO	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{e}\u{f}z	2;2	1:3=xxx|2:3=z	1;79=78,1;80=79		
+pending+IRM	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{1b}[4h\u{1b}[4lz	2;2	1:3=xxx|2:3=z	1;79=78,1;80=79		
+pending+bad STBM	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{1b}[9;3rz	2;2	1:3=xxx|2:3=z	1;79=78,1;80=79		
+pending+unknown	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{1b}[99yz	2;2	1:3=xxx|2:3=z	1;79=78,1;80=79		
+pending+NUL	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{0}z	2;2	1:3=xxx|2:3=z	1;79=78,1;80=79		
+pending+DECOM on	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{1b}[?6hz	1;2	1:3=zxx|2:3=	1;79=78,1;80=79		
+pending+?5W	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{1b}[?5Wz	2;2	1:3=xxx|2:3=z	1;79=78,1;80=79		
+pending+DECSCUSR	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{1b}[2 qz	2;2	1:3=xxx|2:3=z	1;79=78,1;80=79		
+pending+RM20	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{1b}[20lz	2;2	1:3=xxx|2:3=z	1;79=78,1;80=79		
+pending+ED3	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{1b}[3Jz	2;2	1:3=xxx|2:3=z	1;79=78,1;80=79		
+pending+ED1	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{1b}[1Jz	1;80	1:3=|2:3=	1;79=20,1;80=7a		
+pending+EL2	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{1b}[2Kz	1;80	1:3=|2:3=	1;79=20,1;80=7a		
+pending+DECSTR	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{1b}[!pz	2;2	1:3=xxx|2:3=z	1;79=78,1;80=79		
+pending+47	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{1b}[?47h\u{1b}[?47lz	2;2	1:3=xxx|2:3=z	1;79=78,1;80=79		
+bce LF	\u{1b}[24;1Ha\u{1b}[1;4;31;42m\u{a}	24;2				
+bce RI	a\u{1b}[1;4;31;42m\u{1b}M	1;2				
+bce SU	a\u{1b}[1;4;31;42m\u{1b}[S	1;2				
+bce IL	a\u{1b}[1;4;31;42m\u{1b}[L	1;1				
+bce DL	a\u{1b}[1;4;31;42m\u{1b}[M	1;1				
+bce ED	\u{1b}[1;4;31;42m\u{1b}[2J	1;1				
+bce EL	\u{1b}[1;4;31;42m\u{1b}[K	1;1				
+bce LR SU	\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;4;31;42m\u{1b}[S	1;1				
+bce LR DCH	\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;4;31;42m\u{1b}[1;3H\u{1b}[P	1;3				
+bce SR	\u{1b}[1;4;31;42m\u{1b}[ A	1;1				
+bce IRM	abc\u{1b}[1;1H\u{1b}[1;4;31;42m\u{1b}[4hx\u{1b}[4l	1;2				
+wide overwrite left style	\u{1b}[1;4;31;42m\u{6f22}\u{1b}[0;33m\u{1b}[1;1Hx	1;2				
+wide overwrite right style	\u{1b}[1;4;31;42m\u{6f22}\u{1b}[0;33;44m\u{1b}[1;2Hx	1;3				
+DCH half style	\u{1b}[1;4;31;42m\u{6f22}\u{6f22}\u{1b}[0;33;44m\u{1b}[1;2H\u{1b}[P	1;2				
+DECALN style	\u{1b}[1;4;31;42m\u{1b}#8	1;1				
+gap style	abc\u{1b}[1;4;31;42m\u{1b}[1;9Hx	1;10				
+tab style	\u{1b}[1;4;31;42ma\u{9}x	1;10				
+wrap gap style	\u{1b}[1;4;31;42mxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{6f22}	2;3				
+wide after LR SU split	\u{1b}[1;4;31;42m\u{1b}[2;2H\u{6f22}\u{1b}[m\u{1b}[?69h\u{1b}[3;5s\u{1b}[S	1;1				
+ICH half style	\u{1b}[1;4;31;42m\u{6f22}\u{6f22}\u{1b}[0;33;44m\u{1b}[1;2H\u{1b}[@	1;2				
+ECH half style	\u{1b}[1;4;31;42m\u{6f22}\u{1b}[0;33;44m\u{1b}[1;2H\u{1b}[X	1;2				
+EL half style	\u{1b}[1;4;31;42m\u{6f22}\u{1b}[0;33;44m\u{1b}[1;2H\u{1b}[K	1;2				
+EL half	\u{6f22}\u{6f22}\u{1b}[1;2H\u{1b}[K	1;2	1:8=|2:8=	1;1=20,1;2=20,1;3=20,1;4=20		
+EL1 half	\u{6f22}\u{6f22}\u{1b}[1;1H\u{1b}[1K	1;1	1:8=  \u{6f22}_|2:8=	1;1=20,1;2=20,1;3=6f22,1;4=0		
+LR SU split wide	a\u{d}\u{a}b\u{6f22}\u{6f22}c\u{1b}[?69h\u{1b}[3;5s\u{1b}[S	1;1	1:8=a  \u{6f22}_|2:8=b    c	1;1=61,1;2=20,1;3=20,1;4=6f22,1;5=0,1;6=20,1;7=20,2;1=62,2;2=20,2;3=20,2;4=20,2;5=20,2;6=63,2;7=20		
+LR DCH split wide	\u{6f22}\u{6f22}\u{6f22}\u{6f22}\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;3H\u{1b}[P	1;3	1:8=\u{6f22}_ \u{6f22}  \u{6f22}_|2:8=	1;1=6f22,1;2=0,1;3=20,1;4=6f22,1;5=20,1;6=20,1;7=6f22,1;8=0		
+LR ICH split wide	\u{6f22}\u{6f22}\u{6f22}\u{6f22}\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;3H\u{1b}[@	1;3	1:8=\u{6f22}_ \u{6f22}__\u{6f22}_|2:8=	1;1=6f22,1;2=0,1;3=20,1;4=6f22,1;5=0,1;6=0,1;7=6f22,1;8=0		
+SL wide	\u{6f22}\u{6f22}\u{1b}[ @	1;5	1:8= \u{6f22}_|2:8=	1;1=20,1;2=6f22,1;3=0,1;4=20,1;5=20,1;6=20,1;7=20		
+DCH wide left	\u{6f22}\u{6f22}a\u{1b}[1;1H\u{1b}[P	1;1	1:8= \u{6f22}_a|2:8=	1;1=20,1;2=6f22,1;3=0,1;4=61,1;5=20,1;6=20,1;7=20		
+ICH wide end	\u{6f22}\u{6f22}\u{1b}[1;1H\u{1b}[@	1;1	1:8= \u{6f22}_\u{6f22}_|2:8=	1;1=20,1;2=6f22,1;3=0,1;4=6f22,1;5=0,1;6=20,1;7=20		
+acs 5f 7f	\u{1b}(0a_b`\u{1b}(B	1;5	1:8=\u{2592}_\u{2409}\u{25c6}|2:8=	1;1=2592,1;2=0,1;3=2409,1;4=25c6,1;5=20,1;6=20,1;7=20		
+SS2 then control	\u{1b}*0\u{1b}N\u{d}q	1;2	1:8=\u{2500}|2:8=	1;1=2500,1;2=20,1;3=20,1;4=20,1;5=20,1;6=20,1;7=20		
+SS2 then CSI	\u{1b}*0\u{1b}N\u{1b}[1Cqq	1;4	1:8= \u{2500}q|2:8=	1;1=20,1;2=2500,1;3=71,1;4=20,1;5=20,1;6=20,1;7=20		
+SS2 UTF-8	\u{1b}*0\u{1b}N\u{e9}qq	1;5	1:8=\u{c3}\u{a9}qq|2:8=	1;1=c3,1;2=a9,1;3=71,1;4=71,1;5=20,1;6=20,1;7=20		
+SS2 mark	a\u{1b}*0\u{1b}N\u{301}qq	1;5	1:8=a\u{cc}qq|2:8=	1;1=61,1;2=cc,1;3=71,1;4=71,1;5=20,1;6=20,1;7=20		
+LS3	\u{1b}+0\u{1b}oq\u{f}	1;2	1:8=\u{2500}|2:8=	1;1=2500,1;2=20,1;3=20,1;4=20,1;5=20,1;6=20,1;7=20		
+SS3	\u{1b}+0\u{1b}Oqq	1;3	1:8=\u{2500}q|2:8=	1;1=2500,1;2=71,1;3=20,1;4=20,1;5=20,1;6=20,1;7=20		
+DECSC shift	\u{1b})0\u{e}\u{1b}7\u{f}\u{1b}8q\u{f}	1;2	1:8=\u{2500}|2:8=	1;1=2500,1;2=20,1;3=20,1;4=20,1;5=20,1;6=20,1;7=20		
+acs text	\u{1b}(0ABC 123\u{1b}(B	1;8	1:8=ABC 123|2:8=	1;1=41,1;2=42,1;3=43,1;4=20,1;5=31,1;6=32,1;7=33		
+G1 96 set	\u{1b}-A\u{e}q\u{f}	1;2	1:8=q|2:8=	1;1=71,1;2=20,1;3=20,1;4=20,1;5=20,1;6=20,1;7=20		
+1049 charset	\u{1b}(0\u{1b}[?1049h\u{1b}(B\u{1b}[?1049lq\u{1b}(B	1;2	1:8=\u{2500}|2:8=	1;1=2500,1;2=20,1;3=20,1;4=20,1;5=20,1;6=20,1;7=20		
+SU 0	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}\u{1b}[0S	6;1	1:8=bbbbbb|2:8=cccccc|3:8=dddddd|4:8=eeeeee|5:8=			
+SD big	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}\u{1b}[2;4r\u{1b}[99T	1;1	1:8=aaaaaa|2:8=|3:8=|4:8=|5:8=eeeeee			
+IL big	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}\u{1b}[2;4r\u{1b}[3;2H\u{1b}[99L	3;1	1:8=aaaaaa|2:8=bbbbbb|3:8=|4:8=|5:8=eeeeee			
+DL big	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}\u{1b}[2;4r\u{1b}[3;2H\u{1b}[99M	3;1	1:8=aaaaaa|2:8=bbbbbb|3:8=|4:8=|5:8=eeeeee			
+IL last	\u{1b}[24;5H\u{1b}[9L	24;1				
+NEL region bottom	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}\u{1b}[2;4r\u{1b}[4;3H\u{1b}EX	4;2	1:8=aaaaaa|2:8=cccccc|3:8=dddddd|4:8=X|5:8=eeeeee			
+T with 5	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}\u{1b}[1;2;3;4;5T	6;1	1:8=aaaaaa|2:8=bbbbbb|3:8=cccccc|4:8=dddddd|5:8=eeeeee			
+T with 2	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}\u{1b}[1;2T	6;1	1:8=aaaaaa|2:8=bbbbbb|3:8=cccccc|4:8=dddddd|5:8=eeeeee			
+T 0	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}\u{1b}[0T	6;1	1:8=aaaaaa|2:8=bbbbbb|3:8=cccccc|4:8=dddddd|5:8=eeeeee			
+EL 3	abc\u{1b}[1;2H\u{1b}[3K	1;2	1:8=abc|2:8=			
+ED 4	abc\u{1b}[1;2H\u{1b}[4J	1;2	1:8=abc|2:8=			
+EL 0;1	abc\u{1b}[1;2H\u{1b}[0;1K	1;2	1:8=a|2:8=			
+CUP 3 parameters	\u{1b}[2;3;4Hx	2;4	1:8=|2:8=  x			
+DECALN cursor	\u{1b}[5;5H\u{1b}#8	1;1				
+SGR 38;5;1:2	\u{1b}[38;5;1:2m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;2;31m\u{1b}\u{5c}	
+SGR 38;5;1:2;4	\u{1b}[38;5;1:2;4m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;4;2;31m\u{1b}\u{5c}	
+SGR 48;2;1;2:3;4	\u{1b}[48;2;1;2:3;4m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;4;48:2::1:2:3m\u{1b}\u{5c}	
+SGR 48;2;1:2;3;4	\u{1b}[48;2;1:2;3;4m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;4;48:2::1:2:3m\u{1b}\u{5c}	
+SGR 38:5;1	\u{1b}[38:5;1m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;1m\u{1b}\u{5c}	
+SGR 38;2;1:2;3;4;1	\u{1b}[38;2;1:2;3;4;1m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;1;4;38:2::1:2:3m\u{1b}\u{5c}	
+SGR 38;5:1;4	\u{1b}[38;5:1;4m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;4;31m\u{1b}\u{5c}	
+SGR 38;1:2;4	\u{1b}[38;1:2;4m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;4m\u{1b}\u{5c}	
+SGR 4:1;38;5	\u{1b}[4:1;38;5m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;30m\u{1b}\u{5c}	
+line drawing then A	\u{1b}(0\u{1b}(Aq\u{1b}(B	1;2	1:8=q|2:8=			
+line drawing then 1	\u{1b}(0\u{1b}(1q\u{1b}(B	1;2	1:8=q|2:8=			
+line drawing then 5	\u{1b}(0\u{1b}(5q\u{1b}(B	1;2	1:8=q|2:8=			
+line drawing then "%5	\u{1b}(0\u{1b}(%5q\u{1b}(B	1;2	1:8=q|2:8=			
+LR NEL right of at bottom	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;4r\u{1b}[4;7H\u{1b}EX	4;4	1:8=aaaaaa|2:8=bbbbbb|3:8=cccccc|4:8=ddXddd|5:8=eeeeee			
+LR NEL left of at bottom	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;4r\u{1b}[4;1H\u{1b}EX	4;2	1:8=aaaaaa|2:8=bbbbbb|3:8=cccccc|4:8=Xddddd|5:8=eeeeee			
+RI outside at top margin	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}\u{1b}[?69h\u{1b}[3;5s\u{1b}[2;4r\u{1b}[2;1H\u{1b}MX	2;2	1:8=aaaaaa|2:8=Xbbbbb|3:8=cccccc|4:8=dddddd|5:8=eeeeee			
+DECALN origin	\u{1b}[3;6r\u{1b}[?6h\u{1b}#8\u{1b}[?6$p	1;1			\u{1b}[?6;2$y	
+DECALN 69	\u{1b}[?69h\u{1b}[3;6s\u{1b}#8\u{1b}[?69$p	1;1			\u{1b}[?69;1$y	
+DECIC count wide	\u{6f22}\u{6f22}\u{6f22}\u{1b}[1;3H\u{1b}['}	1;3	1:8=\u{6f22}_ \u{6f22}_\u{6f22}_|2:8=			
+ESC 8 SS2	\u{1b}*0\u{1b}N\u{1b}7\u{1b}8qq	1;3	1:8=\u{2500}q|2:8=			
+SS2 twice	\u{1b}*0\u{1b}N\u{1b}Nqq	1;3	1:8=\u{2500}q|2:8=			
+wide at last over text	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{1b}[1;80Hq\u{1b}[1;80H\u{6f22}	2;3	1:8=xxxxxxxx|2:8=\u{6f22}_			
+IRM mark	abc\u{1b}[1;1H\u{1b}[4he\u{301}f\u{1b}[4l	1;3	1:8=\u{e9}fabc|2:8=			
+ED0 pending line 2	a\u{d}\u{a}xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy\u{1b}[J	2;80	1:8=a|2:8=xxxxxxxx			
+CBT at 1	\u{1b}[ZX	1;2	1:8=X|2:8=			
+DECBI col 1	abc\u{1b}[1;1H\u{1b}6X	1;2	1:8=Xabc|2:8=			
+? J 3	\u{1b}[?2JX	1;2	1:8=X|2:8=			
+L with marker	aaaaaa\u{d}\u{a}bbbbbb\u{d}\u{a}cccccc\u{d}\u{a}dddddd\u{d}\u{a}eeeeee\u{d}\u{a}\u{1b}[1;1H\u{1b}[?1L	1;1	1:8=aaaaaa|2:8=bbbbbb|3:8=cccccc|4:8=dddddd|5:8=eeeeee			
+VT in LR	\u{1b}[?69h\u{1b}[3;5s\u{1b}[1;4H\u{b}X	2;5	1:8=|2:8=   X			
+REP across lines	\u{1b}[1;79Hab\u{1b}[3b	2;4	1:8=|2:8=bbb			
+ESC d	\u{1b}[2;2H\u{1b}dX	2;3	1:8=|2:8= X			
+blink 1 q	\u{1b}[1 q\u{1b}[?12$p\u{1b}P$q q\u{1b}\u{5c}	1;1			\u{1b}[?12;1$y\u{1b}P1$r1 q\u{1b}\u{5c}	
+blink 2 q	\u{1b}[2 q\u{1b}[?12$p\u{1b}P$q q\u{1b}\u{5c}	1;1			\u{1b}[?12;2$y\u{1b}P1$r2 q\u{1b}\u{5c}	
+blink ?12h	\u{1b}[?12h\u{1b}[?12$p\u{1b}P$q q\u{1b}\u{5c}	1;1			\u{1b}[?12;1$y\u{1b}P1$r1 q\u{1b}\u{5c}	
+blink ?12h 2 q	\u{1b}[?12h\u{1b}[2 q\u{1b}[?12$p\u{1b}P$q q\u{1b}\u{5c}	1;1			\u{1b}[?12;2$y\u{1b}P1$r2 q\u{1b}\u{5c}	
+blink ?12h 1 q	\u{1b}[?12h\u{1b}[1 q\u{1b}[?12$p\u{1b}P$q q\u{1b}\u{5c}	1;1			\u{1b}[?12;1$y\u{1b}P1$r1 q\u{1b}\u{5c}	
+blink 5 q ?12l	\u{1b}[5 q\u{1b}[?12l\u{1b}[?12$p\u{1b}P$q q\u{1b}\u{5c}	1;1			\u{1b}[?12;2$y\u{1b}P1$r6 q\u{1b}\u{5c}	
+blink 6 q ?12h	\u{1b}[6 q\u{1b}[?12h\u{1b}[?12$p\u{1b}P$q q\u{1b}\u{5c}	1;1			\u{1b}[?12;1$y\u{1b}P1$r5 q\u{1b}\u{5c}	
+blink 6 q	\u{1b}[6 q\u{1b}[?12$p\u{1b}P$q q\u{1b}\u{5c}	1;1			\u{1b}[?12;2$y\u{1b}P1$r6 q\u{1b}\u{5c}	
+blink 3 4 q	\u{1b}[3 q\u{1b}P$q q\u{1b}\u{5c}\u{1b}[4 q\u{1b}P$q q\u{1b}\u{5c}	1;1			\u{1b}P1$r3 q\u{1b}\u{5c}\u{1b}P1$r4 q\u{1b}\u{5c}	
+blink ?12h ?12l	\u{1b}[?12h\u{1b}[?12l\u{1b}P$q q\u{1b}\u{5c}	1;1			\u{1b}P1$r2 q\u{1b}\u{5c}	
+shape 7	\u{1b}[4 q\u{1b}[7 q\u{1b}P$q q\u{1b}\u{5c}	1;1			\u{1b}P1$r4 q\u{1b}\u{5c}	
+set ?1	\u{1b}[?1h\u{1b}[?1$p	1;1			\u{1b}[?1;1$y	
+DECSTR mode ?1	\u{1b}[?1h\u{1b}[!p\u{1b}[?1$p	1;1			\u{1b}[?1;2$y	
+RIS mode ?1	\u{1b}[?1h\u{1b}c\u{1b}[?1$p	1;1			\u{1b}[?1;2$y	
+save restore ?1	\u{1b}[?1h\u{1b}[?1s\u{1b}[?1l\u{1b}[?1r\u{1b}[?1$p	1;1			\u{1b}[?1;1$y	
+restore unsaved ?1	\u{1b}[?1h\u{1b}[?1r\u{1b}[?1$p	1;1			\u{1b}[?1;1$y	
+set ?5	\u{1b}[?5h\u{1b}[?5$p	1;1			\u{1b}[?5;1$y	
+DECSTR mode ?5	\u{1b}[?5h\u{1b}[!p\u{1b}[?5$p	1;1			\u{1b}[?5;1$y	
+RIS mode ?5	\u{1b}[?5h\u{1b}c\u{1b}[?5$p	1;1			\u{1b}[?5;2$y	
+save restore ?5	\u{1b}[?5h\u{1b}[?5s\u{1b}[?5l\u{1b}[?5r\u{1b}[?5$p	1;1			\u{1b}[?5;1$y	
+restore unsaved ?5	\u{1b}[?5h\u{1b}[?5r\u{1b}[?5$p	1;1			\u{1b}[?5;1$y	
+set ?7	\u{1b}[?7l\u{1b}[?7$p	1;1			\u{1b}[?7;2$y	
+DECSTR mode ?7	\u{1b}[?7l\u{1b}[!p\u{1b}[?7$p	1;1			\u{1b}[?7;1$y	
+RIS mode ?7	\u{1b}[?7l\u{1b}c\u{1b}[?7$p	1;1			\u{1b}[?7;1$y	
+save restore ?7	\u{1b}[?7l\u{1b}[?7s\u{1b}[?7h\u{1b}[?7r\u{1b}[?7$p	1;1			\u{1b}[?7;2$y	
+restore unsaved ?7	\u{1b}[?7l\u{1b}[?7r\u{1b}[?7$p	1;1			\u{1b}[?7;2$y	
+set ?9	\u{1b}[?9h\u{1b}[?9$p	1;1			\u{1b}[?9;1$y	
+DECSTR mode ?9	\u{1b}[?9h\u{1b}[!p\u{1b}[?9$p	1;1			\u{1b}[?9;1$y	
+RIS mode ?9	\u{1b}[?9h\u{1b}c\u{1b}[?9$p	1;1			\u{1b}[?9;2$y	
+save restore ?9	\u{1b}[?9h\u{1b}[?9s\u{1b}[?9l\u{1b}[?9r\u{1b}[?9$p	1;1			\u{1b}[?9;1$y	
+restore unsaved ?9	\u{1b}[?9h\u{1b}[?9r\u{1b}[?9$p	1;1			\u{1b}[?9;1$y	
+set ?12	\u{1b}[?12h\u{1b}[?12$p	1;1			\u{1b}[?12;1$y	
+DECSTR mode ?12	\u{1b}[?12h\u{1b}[!p\u{1b}[?12$p	1;1			\u{1b}[?12;2$y	
+RIS mode ?12	\u{1b}[?12h\u{1b}c\u{1b}[?12$p	1;1			\u{1b}[?12;2$y	
+save restore ?12	\u{1b}[?12h\u{1b}[?12s\u{1b}[?12l\u{1b}[?12r\u{1b}[?12$p	1;1			\u{1b}[?12;1$y	
+restore unsaved ?12	\u{1b}[?12h\u{1b}[?12r\u{1b}[?12$p	1;1			\u{1b}[?12;1$y	
+set ?25	\u{1b}[?25l\u{1b}[?25$p	1;1			\u{1b}[?25;2$y	
+DECSTR mode ?25	\u{1b}[?25l\u{1b}[!p\u{1b}[?25$p	1;1			\u{1b}[?25;1$y	
+RIS mode ?25	\u{1b}[?25l\u{1b}c\u{1b}[?25$p	1;1			\u{1b}[?25;1$y	
+save restore ?25	\u{1b}[?25l\u{1b}[?25s\u{1b}[?25h\u{1b}[?25r\u{1b}[?25$p	1;1			\u{1b}[?25;2$y	
+restore unsaved ?25	\u{1b}[?25l\u{1b}[?25r\u{1b}[?25$p	1;1			\u{1b}[?25;2$y	
+set ?66	\u{1b}[?66h\u{1b}[?66$p	1;1			\u{1b}[?66;1$y	
+DECSTR mode ?66	\u{1b}[?66h\u{1b}[!p\u{1b}[?66$p	1;1			\u{1b}[?66;2$y	
+RIS mode ?66	\u{1b}[?66h\u{1b}c\u{1b}[?66$p	1;1			\u{1b}[?66;2$y	
+save restore ?66	\u{1b}[?66h\u{1b}[?66s\u{1b}[?66l\u{1b}[?66r\u{1b}[?66$p	1;1			\u{1b}[?66;2$y	
+restore unsaved ?66	\u{1b}[?66h\u{1b}[?66r\u{1b}[?66$p	1;1			\u{1b}[?66;1$y	
+set ?69	\u{1b}[?69h\u{1b}[?69$p	1;1			\u{1b}[?69;1$y	
+DECSTR mode ?69	\u{1b}[?69h\u{1b}[!p\u{1b}[?69$p	1;1			\u{1b}[?69;2$y	
+RIS mode ?69	\u{1b}[?69h\u{1b}c\u{1b}[?69$p	1;1			\u{1b}[?69;2$y	
+save restore ?69	\u{1b}[?69h\u{1b}[?69s\u{1b}[?69l\u{1b}[?69r\u{1b}[?69$p	1;1			\u{1b}[?69;1$y	
+restore unsaved ?69	\u{1b}[?69h\u{1b}[?69r\u{1b}[?69$p	1;1			\u{1b}[?69;1$y	
+set ?1000	\u{1b}[?1000h\u{1b}[?1000$p	1;1			\u{1b}[?1000;1$y	
+DECSTR mode ?1000	\u{1b}[?1000h\u{1b}[!p\u{1b}[?1000$p	1;1			\u{1b}[?1000;1$y	
+RIS mode ?1000	\u{1b}[?1000h\u{1b}c\u{1b}[?1000$p	1;1			\u{1b}[?1000;2$y	
+save restore ?1000	\u{1b}[?1000h\u{1b}[?1000s\u{1b}[?1000l\u{1b}[?1000r\u{1b}[?1000$p	1;1			\u{1b}[?1000;1$y	
+restore unsaved ?1000	\u{1b}[?1000h\u{1b}[?1000r\u{1b}[?1000$p	1;1			\u{1b}[?1000;1$y	
+set ?1002	\u{1b}[?1002h\u{1b}[?1002$p	1;1			\u{1b}[?1002;1$y	
+DECSTR mode ?1002	\u{1b}[?1002h\u{1b}[!p\u{1b}[?1002$p	1;1			\u{1b}[?1002;1$y	
+RIS mode ?1002	\u{1b}[?1002h\u{1b}c\u{1b}[?1002$p	1;1			\u{1b}[?1002;2$y	
+save restore ?1002	\u{1b}[?1002h\u{1b}[?1002s\u{1b}[?1002l\u{1b}[?1002r\u{1b}[?1002$p	1;1			\u{1b}[?1002;1$y	
+restore unsaved ?1002	\u{1b}[?1002h\u{1b}[?1002r\u{1b}[?1002$p	1;1			\u{1b}[?1002;1$y	
+set ?1003	\u{1b}[?1003h\u{1b}[?1003$p	1;1			\u{1b}[?1003;1$y	
+DECSTR mode ?1003	\u{1b}[?1003h\u{1b}[!p\u{1b}[?1003$p	1;1			\u{1b}[?1003;1$y	
+RIS mode ?1003	\u{1b}[?1003h\u{1b}c\u{1b}[?1003$p	1;1			\u{1b}[?1003;2$y	
+save restore ?1003	\u{1b}[?1003h\u{1b}[?1003s\u{1b}[?1003l\u{1b}[?1003r\u{1b}[?1003$p	1;1			\u{1b}[?1003;1$y	
+restore unsaved ?1003	\u{1b}[?1003h\u{1b}[?1003r\u{1b}[?1003$p	1;1			\u{1b}[?1003;1$y	
+set ?1006	\u{1b}[?1006h\u{1b}[?1006$p	1;1			\u{1b}[?1006;1$y	
+DECSTR mode ?1006	\u{1b}[?1006h\u{1b}[!p\u{1b}[?1006$p	1;1			\u{1b}[?1006;1$y	
+RIS mode ?1006	\u{1b}[?1006h\u{1b}c\u{1b}[?1006$p	1;1			\u{1b}[?1006;2$y	
+save restore ?1006	\u{1b}[?1006h\u{1b}[?1006s\u{1b}[?1006l\u{1b}[?1006r\u{1b}[?1006$p	1;1			\u{1b}[?1006;2$y	
+restore unsaved ?1006	\u{1b}[?1006h\u{1b}[?1006r\u{1b}[?1006$p	1;1			\u{1b}[?1006;2$y	
+set ?1004	\u{1b}[?1004h\u{1b}[?1004$p	1;1			\u{1b}[?1004;1$y	
+DECSTR mode ?1004	\u{1b}[?1004h\u{1b}[!p\u{1b}[?1004$p	1;1			\u{1b}[?1004;1$y	
+RIS mode ?1004	\u{1b}[?1004h\u{1b}c\u{1b}[?1004$p	1;1			\u{1b}[?1004;2$y	
+save restore ?1004	\u{1b}[?1004h\u{1b}[?1004s\u{1b}[?1004l\u{1b}[?1004r\u{1b}[?1004$p	1;1			\u{1b}[?1004;1$y	
+restore unsaved ?1004	\u{1b}[?1004h\u{1b}[?1004r\u{1b}[?1004$p	1;1			\u{1b}[?1004;1$y	
+set ?1007	\u{1b}[?1007h\u{1b}[?1007$p	1;1			\u{1b}[?1007;1$y	
+DECSTR mode ?1007	\u{1b}[?1007h\u{1b}[!p\u{1b}[?1007$p	1;1			\u{1b}[?1007;1$y	
+RIS mode ?1007	\u{1b}[?1007h\u{1b}c\u{1b}[?1007$p	1;1			\u{1b}[?1007;1$y	
+save restore ?1007	\u{1b}[?1007h\u{1b}[?1007s\u{1b}[?1007l\u{1b}[?1007r\u{1b}[?1007$p	1;1			\u{1b}[?1007;1$y	
+restore unsaved ?1007	\u{1b}[?1007h\u{1b}[?1007r\u{1b}[?1007$p	1;1			\u{1b}[?1007;1$y	
+set ?2004	\u{1b}[?2004h\u{1b}[?2004$p	1;1			\u{1b}[?2004;1$y	
+DECSTR mode ?2004	\u{1b}[?2004h\u{1b}[!p\u{1b}[?2004$p	1;1			\u{1b}[?2004;1$y	
+RIS mode ?2004	\u{1b}[?2004h\u{1b}c\u{1b}[?2004$p	1;1			\u{1b}[?2004;2$y	
+save restore ?2004	\u{1b}[?2004h\u{1b}[?2004s\u{1b}[?2004l\u{1b}[?2004r\u{1b}[?2004$p	1;1			\u{1b}[?2004;1$y	
+restore unsaved ?2004	\u{1b}[?2004h\u{1b}[?2004r\u{1b}[?2004$p	1;1			\u{1b}[?2004;2$y	
+set ?1034	\u{1b}[?1034l\u{1b}[?1034$p	1;1			\u{1b}[?1034;2$y	
+DECSTR mode ?1034	\u{1b}[?1034l\u{1b}[!p\u{1b}[?1034$p	1;1			\u{1b}[?1034;2$y	
+RIS mode ?1034	\u{1b}[?1034l\u{1b}c\u{1b}[?1034$p	1;1			\u{1b}[?1034;2$y	
+save restore ?1034	\u{1b}[?1034l\u{1b}[?1034s\u{1b}[?1034h\u{1b}[?1034r\u{1b}[?1034$p	1;1			\u{1b}[?1034;2$y	
+restore unsaved ?1034	\u{1b}[?1034l\u{1b}[?1034r\u{1b}[?1034$p	1;1			\u{1b}[?1034;2$y	
+set 4	\u{1b}[4h\u{1b}[4$p	1;1			\u{1b}[4;1$y	
+DECSTR mode 4	\u{1b}[4h\u{1b}[!p\u{1b}[4$p	1;1			\u{1b}[4;2$y	
+RIS mode 4	\u{1b}[4h\u{1b}c\u{1b}[4$p	1;1			\u{1b}[4;2$y	
+set 20	\u{1b}[20h\u{1b}[20$p	1;1			\u{1b}[20;1$y	
+DECSTR mode 20	\u{1b}[20h\u{1b}[!p\u{1b}[20$p	1;1			\u{1b}[20;1$y	
+RIS mode 20	\u{1b}[20h\u{1b}c\u{1b}[20$p	1;1			\u{1b}[20;2$y	
+set ?6	\u{1b}[?6h\u{1b}[?6$p	1;1			\u{1b}[?6;1$y	
+DECSTR mode ?6	\u{1b}[?6h\u{1b}[!p\u{1b}[?6$p	1;1			\u{1b}[?6;2$y	
+RIS mode ?6	\u{1b}[?6h\u{1b}c\u{1b}[?6$p	1;1			\u{1b}[?6;2$y	
+save restore ?6	\u{1b}[?6h\u{1b}[?6s\u{1b}[?6l\u{1b}[?6r\u{1b}[?6$p	1;1			\u{1b}[?6;1$y	
+restore unsaved ?6	\u{1b}[?6h\u{1b}[?6r\u{1b}[?6$p	1;1			\u{1b}[?6;1$y	
+save survives RIS	\u{1b}[?1h\u{1b}[?1s\u{1b}[?1l\u{1b}c\u{1b}[?1r\u{1b}[?1$p	1;1			\u{1b}[?1;1$y	
+save survives DECSTR	\u{1b}[?1h\u{1b}[?1s\u{1b}[?1l\u{1b}[!p\u{1b}[?1r\u{1b}[?1$p	1;1			\u{1b}[?1;1$y	
+save two	\u{1b}[?1;2004h\u{1b}[?1;2004s\u{1b}[?1;2004l\u{1b}[?1;2004r\u{1b}[?1$p\u{1b}[?2004$p	1;1			\u{1b}[?1;1$y\u{1b}[?2004;1$y	
+save none	\u{1b}[?1h\u{1b}[?s\u{1b}[?1l\u{1b}[?r\u{1b}[?1$p	1;1			\u{1b}[?1;2$y	
+restore twice	\u{1b}[?1h\u{1b}[?1s\u{1b}[?1l\u{1b}[?1r\u{1b}[?1l\u{1b}[?1r\u{1b}[?1$p	1;1			\u{1b}[?1;1$y	
+mouse 1000 1002	\u{1b}[?1000h\u{1b}[?1002h\u{1b}[?9$p\u{1b}[?1000$p\u{1b}[?1002$p\u{1b}[?1003$p	1;1			\u{1b}[?9;2$y\u{1b}[?1000;2$y\u{1b}[?1002;1$y\u{1b}[?1003;2$y	
+mouse 1002 1000	\u{1b}[?1002h\u{1b}[?1000h\u{1b}[?9$p\u{1b}[?1000$p\u{1b}[?1002$p\u{1b}[?1003$p	1;1			\u{1b}[?9;2$y\u{1b}[?1000;1$y\u{1b}[?1002;2$y\u{1b}[?1003;2$y	
+mouse 1000 1002l	\u{1b}[?1000h\u{1b}[?1002l\u{1b}[?9$p\u{1b}[?1000$p\u{1b}[?1002$p\u{1b}[?1003$p	1;1			\u{1b}[?9;2$y\u{1b}[?1000;2$y\u{1b}[?1002;2$y\u{1b}[?1003;2$y	
+mouse 1003 9l	\u{1b}[?1003h\u{1b}[?9l\u{1b}[?9$p\u{1b}[?1000$p\u{1b}[?1002$p\u{1b}[?1003$p	1;1			\u{1b}[?9;2$y\u{1b}[?1000;2$y\u{1b}[?1002;2$y\u{1b}[?1003;2$y	
+mouse 1000 1006 save 1002	\u{1b}[?1000h\u{1b}[?1000s\u{1b}[?1002h\u{1b}[?1000r\u{1b}[?9$p\u{1b}[?1000$p\u{1b}[?1002$p\u{1b}[?1003$p	1;1			\u{1b}[?9;2$y\u{1b}[?1000;1$y\u{1b}[?1002;2$y\u{1b}[?1003;2$y	
+mouse 1002s 1003 1002r	\u{1b}[?1002s\u{1b}[?1003h\u{1b}[?1002r\u{1b}[?9$p\u{1b}[?1000$p\u{1b}[?1002$p\u{1b}[?1003$p	1;1			\u{1b}[?9;2$y\u{1b}[?1000;2$y\u{1b}[?1002;2$y\u{1b}[?1003;2$y	
+mouse 1002 1003s 1003r	\u{1b}[?1002h\u{1b}[?1003s\u{1b}[?1000h\u{1b}[?1003r\u{1b}[?9$p\u{1b}[?1000$p\u{1b}[?1002$p\u{1b}[?1003$p	1;1			\u{1b}[?9;2$y\u{1b}[?1000;2$y\u{1b}[?1002;1$y\u{1b}[?1003;2$y	
+alt 47	\u{1b}[?47h\u{1b}[?47$p\u{1b}[?1047$p\u{1b}[?1048$p\u{1b}[?1049$p\u{1b}[?47l\u{1b}[?47$p\u{1b}[?1047$p\u{1b}[?1048$p\u{1b}[?1049$p	1;1			\u{1b}[?47;1$y\u{1b}[?1047;1$y\u{1b}[?1048;1$y\u{1b}[?1049;1$y\u{1b}[?47;2$y\u{1b}[?1047;2$y\u{1b}[?1048;1$y\u{1b}[?1049;2$y	
+alt 1047	\u{1b}[?1047h\u{1b}[?47$p\u{1b}[?1047$p\u{1b}[?1048$p\u{1b}[?1049$p\u{1b}[?1047l\u{1b}[?47$p\u{1b}[?1047$p\u{1b}[?1048$p\u{1b}[?1049$p	1;1			\u{1b}[?47;1$y\u{1b}[?1047;1$y\u{1b}[?1048;1$y\u{1b}[?1049;1$y\u{1b}[?47;2$y\u{1b}[?1047;2$y\u{1b}[?1048;1$y\u{1b}[?1049;2$y	
+alt 1049	\u{1b}[?1049h\u{1b}[?47$p\u{1b}[?1047$p\u{1b}[?1048$p\u{1b}[?1049$p\u{1b}[?1049l\u{1b}[?47$p\u{1b}[?1047$p\u{1b}[?1048$p\u{1b}[?1049$p	1;1			\u{1b}[?47;1$y\u{1b}[?1047;1$y\u{1b}[?1048;1$y\u{1b}[?1049;1$y\u{1b}[?47;2$y\u{1b}[?1047;2$y\u{1b}[?1048;1$y\u{1b}[?1049;2$y	
+alt 1048h	\u{1b}[?1048h\u{1b}[?1048$p	1;1			\u{1b}[?1048;1$y	
+alt 1048l	\u{1b}[?1048l\u{1b}[?1048$p	1;1			\u{1b}[?1048;1$y	
+alt save 47	ab\u{1b}[?47s\u{1b}[?47h\u{1b}[3;3Hcd\u{1b}[?47r\u{1b}[?47$p\u{1b}[?1047$p\u{1b}[?1048$p\u{1b}[?1049$px	3;6	1:6=ab|3:6=    x		\u{1b}[?47;2$y\u{1b}[?1047;2$y\u{1b}[?1048;1$y\u{1b}[?1049;2$y	
+alt save 1047	ab\u{1b}[?1047s\u{1b}[?1047h\u{1b}[3;3Hcd\u{1b}[?1047r\u{1b}[?47$p\u{1b}[?1047$p\u{1b}[?1048$p\u{1b}[?1049$px	3;6	1:6=ab|3:6=    x		\u{1b}[?47;2$y\u{1b}[?1047;2$y\u{1b}[?1048;1$y\u{1b}[?1049;2$y	
+alt save 1049	ab\u{1b}[?1049s\u{1b}[?1049h\u{1b}[3;3Hcd\u{1b}[?1049r\u{1b}[?47$p\u{1b}[?1047$p\u{1b}[?1048$p\u{1b}[?1049$px	3;6	1:6=ab|3:6=    x		\u{1b}[?47;2$y\u{1b}[?1047;2$y\u{1b}[?1048;1$y\u{1b}[?1049;2$y	
+alt 1048 restore	\u{1b}[2;2H\u{1b}[?1048s\u{1b}[4;4H\u{1b}[?1048r	2;2				
+alt 1048 save twice	\u{1b}[2;2H\u{1b}[?1048h\u{1b}[4;4H\u{1b}[?1048l	2;2				
+LNM LF	ab\u{1b}[20h\u{a}cd\u{1b}[20l	2;3	1:4=ab|2:4=cd			
+LNM VT	ab\u{1b}[20h\u{b}cd\u{1b}[20l	2;3	1:4=ab|2:4=cd			
+LNM FF	ab\u{1b}[20h\u{c}cd\u{1b}[20l	2;3	1:4=ab|2:4=cd			
+LNM IND	ab\u{1b}[20h\u{1b}Dcd\u{1b}[20l	2;5	1:4=ab|2:4=  cd			
+LNM LF at bottom outside	\u{1b}[2;3r\u{1b}[24;5H\u{1b}[20h\u{a}\u{1b}[20l	24;1				
+LNM margins	\u{1b}[?69h\u{1b}[3;9s\u{1b}[1;5H\u{1b}[20h\u{a}\u{1b}[20l	2;3				
+?3h	abc\u{1b}[?3h\u{1b}[?3$p	1;4	1:5=abc		\u{1b}[?3;2$y	
+?40 ?3	abc\u{1b}[?3l\u{1b}[?3$p	1;4	1:5=abc		\u{1b}[?3;2$y	
+?6h again	\u{1b}[2;5r\u{1b}[?6h\u{1b}[2;3H\u{1b}[?6h	1;1				
+?6l when off	\u{1b}[2;3H\u{1b}[?6l	1;1				
+?6r	\u{1b}[?6s\u{1b}[2;3H\u{1b}[?6r	1;1				
+modes several	\u{1b}[?1;7;25h\u{1b}[?1;25l\u{1b}[?1$p\u{1b}[?7$p\u{1b}[?25$p	1;1			\u{1b}[?1;2$y\u{1b}[?7;1$y\u{1b}[?25;2$y	
+ANSI modes several	\u{1b}[4;20h\u{1b}[4$p\u{1b}[20$p	1;1			\u{1b}[4;1$y\u{1b}[20;1$y	
+modes with colon	\u{1b}[?1:7h\u{1b}[?1$p	1;1			\u{1b}[?1;2$y	
+DECRQM none	\u{1b}[$p	1;1			\u{1b}[65535;0$y	
+DECRQM ? none	\u{1b}[?$p	1;1			\u{1b}[?65535;0$y	
+DECRQM two	\u{1b}[?1;7$p	1;1			\u{1b}[?1;2$y	
+DECRQM big	\u{1b}[?99999$p	1;1			\u{1b}[?65535;0$y	
+DECRQM zeros	\u{1b}[?0007$p	1;1			\u{1b}[?7;1$y	
+DECSTR cursor pos	\u{1b}[3;4H\u{1b}[!p	3;4				
+1049 twice again	\u{1b}[2;2H\u{1b}[?1049h\u{1b}[3;3H\u{1b}[?1049h\u{1b}[?1049l	2;2				
+1049l on main	\u{1b}[2;2H\u{1b}7\u{1b}[3;3H\u{1b}[?1049l	2;2				
+1047 clears on exit	\u{1b}[?1047hab\u{1b}[?1047l\u{1b}[?47hx	1;4	1:5=  x			
+1049 enter from 47	\u{1b}[?47h\u{1b}[Hab\u{1b}[2;2H\u{1b}[?1049h	2;2	1:5=			
+1047 on exit bg	\u{1b}[?1047h\u{1b}[Hab\u{1b}[42m\u{1b}[?1047l\u{1b}[m	1;3	1:5=			
+OSC4 'rgb:1/2/3'	\u{1b}]4;1;rgb:1/2/3\u{1b}\u{5c}\u{1b}]4;1;?\u{1b}\u{5c}\u{1b}]104\u{1b}\u{5c}	1;1			\u{1b}]4;1;rgb:1111/2222/3333\u{1b}\u{5c}	
+OSC4 'rgb:12/34/56'	\u{1b}]4;1;rgb:12/34/56\u{1b}\u{5c}\u{1b}]4;1;?\u{1b}\u{5c}\u{1b}]104\u{1b}\u{5c}	1;1			\u{1b}]4;1;rgb:1212/3434/5656\u{1b}\u{5c}	
+OSC4 'rgb:123/456/789'	\u{1b}]4;1;rgb:123/456/789\u{1b}\u{5c}\u{1b}]4;1;?\u{1b}\u{5c}\u{1b}]104\u{1b}\u{5c}	1;1			\u{1b}]4;1;rgb:1212/4545/7878\u{1b}\u{5c}	
+OSC4 'rgb:1234/5678/9abc'	\u{1b}]4;1;rgb:1234/5678/9abc\u{1b}\u{5c}\u{1b}]4;1;?\u{1b}\u{5c}\u{1b}]104\u{1b}\u{5c}	1;1			\u{1b}]4;1;rgb:1212/5656/9a9a\u{1b}\u{5c}	
+OSC4 'rgb:1/22/333'	\u{1b}]4;1;rgb:1/22/333\u{1b}\u{5c}\u{1b}]4;1;?\u{1b}\u{5c}\u{1b}]104\u{1b}\u{5c}	1;1			\u{1b}]4;1;rgb:1111/2222/3333\u{1b}\u{5c}	
+OSC4 'rgb:/1/2'	\u{1b}]4;1;rgb:/1/2\u{1b}\u{5c}\u{1b}]4;1;?\u{1b}\u{5c}\u{1b}]104\u{1b}\u{5c}	1;1			\u{1b}]4;1;rgb:cdcd/0000/0000\u{1b}\u{5c}	
+OSC4 'rgb:1/2'	\u{1b}]4;1;rgb:1/2\u{1b}\u{5c}\u{1b}]4;1;?\u{1b}\u{5c}\u{1b}]104\u{1b}\u{5c}	1;1			\u{1b}]4;1;rgb:cdcd/0000/0000\u{1b}\u{5c}	
+OSC4 'rgb:12345/1/1'	\u{1b}]4;1;rgb:12345/1/1\u{1b}\u{5c}\u{1b}]4;1;?\u{1b}\u{5c}\u{1b}]104\u{1b}\u{5c}	1;1			\u{1b}]4;1;rgb:cdcd/0000/0000\u{1b}\u{5c}	
+OSC4 'RGB:1/2/3'	\u{1b}]4;1;RGB:1/2/3\u{1b}\u{5c}\u{1b}]4;1;?\u{1b}\u{5c}\u{1b}]104\u{1b}\u{5c}	1;1			\u{1b}]4;1;rgb:1111/2222/3333\u{1b}\u{5c}	
+OSC4 'Rgb:aB/Cd/eF'	\u{1b}]4;1;Rgb:aB/Cd/eF\u{1b}\u{5c}\u{1b}]4;1;?\u{1b}\u{5c}\u{1b}]104\u{1b}\u{5c}	1;1			\u{1b}]4;1;rgb:abab/cdcd/efef\u{1b}\u{5c}	
+OSC4 '#123'	\u{1b}]4;1;#123\u{1b}\u{5c}\u{1b}]4;1;?\u{1b}\u{5c}\u{1b}]104\u{1b}\u{5c}	1;1			\u{1b}]4;1;rgb:1010/2020/3030\u{1b}\u{5c}	
+OSC4 '#123456'	\u{1b}]4;1;#123456\u{1b}\u{5c}\u{1b}]4;1;?\u{1b}\u{5c}\u{1b}]104\u{1b}\u{5c}	1;1			\u{1b}]4;1;rgb:1212/3434/5656\u{1b}\u{5c}	
+OSC4 '#123456789'	\u{1b}]4;1;#123456789\u{1b}\u{5c}\u{1b}]4;1;?\u{1b}\u{5c}\u{1b}]104\u{1b}\u{5c}	1;1			\u{1b}]4;1;rgb:1212/4545/7878\u{1b}\u{5c}	
+OSC4 '#123456789abc'	\u{1b}]4;1;#123456789abc\u{1b}\u{5c}\u{1b}]4;1;?\u{1b}\u{5c}\u{1b}]104\u{1b}\u{5c}	1;1			\u{1b}]4;1;rgb:1212/5656/9a9a\u{1b}\u{5c}	
+OSC4 '#1234'	\u{1b}]4;1;#1234\u{1b}\u{5c}\u{1b}]4;1;?\u{1b}\u{5c}\u{1b}]104\u{1b}\u{5c}	1;1			\u{1b}]4;1;rgb:cdcd/0000/0000\u{1b}\u{5c}	
+OSC4 '#12345g'	\u{1b}]4;1;#12345g\u{1b}\u{5c}\u{1b}]4;1;?\u{1b}\u{5c}\u{1b}]104\u{1b}\u{5c}	1;1			\u{1b}]4;1;rgb:cdcd/0000/0000\u{1b}\u{5c}	
+OSC4 '#'	\u{1b}]4;1;#\u{1b}\u{5c}\u{1b}]4;1;?\u{1b}\u{5c}\u{1b}]104\u{1b}\u{5c}	1;1			\u{1b}]4;1;rgb:cdcd/0000/0000\u{1b}\u{5c}	
+OSC4 'rgb:'	\u{1b}]4;1;rgb:\u{1b}\u{5c}\u{1b}]4;1;?\u{1b}\u{5c}\u{1b}]104\u{1b}\u{5c}	1;1			\u{1b}]4;1;rgb:cdcd/0000/0000\u{1b}\u{5c}	
+OSC4 'red'	\u{1b}]4;1;red\u{1b}\u{5c}\u{1b}]4;1;?\u{1b}\u{5c}\u{1b}]104\u{1b}\u{5c}	1;1			\u{1b}]4;1;rgb:ffff/0000/0000\u{1b}\u{5c}	
+OSC4 ' rgb:1/2/3'	\u{1b}]4;1; rgb:1/2/3\u{1b}\u{5c}\u{1b}]4;1;?\u{1b}\u{5c}\u{1b}]104\u{1b}\u{5c}	1;1			\u{1b}]4;1;rgb:cdcd/0000/0000\u{1b}\u{5c}	
+OSC4 'rgb:1/2/3 '	\u{1b}]4;1;rgb:1/2/3 \u{1b}\u{5c}\u{1b}]4;1;?\u{1b}\u{5c}\u{1b}]104\u{1b}\u{5c}	1;1			\u{1b}]4;1;rgb:cdcd/0000/0000\u{1b}\u{5c}	
+OSC4 'rgb:g/1/1'	\u{1b}]4;1;rgb:g/1/1\u{1b}\u{5c}\u{1b}]4;1;?\u{1b}\u{5c}\u{1b}]104\u{1b}\u{5c}	1;1			\u{1b}]4;1;rgb:cdcd/0000/0000\u{1b}\u{5c}	
+OSC4 'rgb:1/2/3/4'	\u{1b}]4;1;rgb:1/2/3/4\u{1b}\u{5c}\u{1b}]4;1;?\u{1b}\u{5c}\u{1b}]104\u{1b}\u{5c}	1;1			\u{1b}]4;1;rgb:1111/2222/3333\u{1b}\u{5c}	
+OSC4 'rgba:1/2/3/4'	\u{1b}]4;1;rgba:1/2/3/4\u{1b}\u{5c}\u{1b}]4;1;?\u{1b}\u{5c}\u{1b}]104\u{1b}\u{5c}	1;1			\u{1b}]4;1;rgb:cdcd/0000/0000\u{1b}\u{5c}	
+OSC4 'rgbi:1/0/0'	\u{1b}]4;1;rgbi:1/0/0\u{1b}\u{5c}\u{1b}]4;1;?\u{1b}\u{5c}\u{1b}]104\u{1b}\u{5c}	1;1			\u{1b}]4;1;rgb:ffff/0000/0000\u{1b}\u{5c}	
+OSC4 ''	\u{1b}]4;1;\u{1b}\u{5c}\u{1b}]4;1;?\u{1b}\u{5c}\u{1b}]104\u{1b}\u{5c}	1;1			\u{1b}]4;1;rgb:cdcd/0000/0000\u{1b}\u{5c}	
+OSC4 BEL	\u{1b}]4;1;?\u{7}	1;1			\u{1b}]4;1;rgb:cdcd/0000/0000\u{7}	
+OSC4 two	\u{1b}]4;1;#111111;2;#222222\u{1b}\u{5c}\u{1b}]4;1;?;2;?\u{1b}\u{5c}\u{1b}]104\u{1b}\u{5c}	1;1			\u{1b}]4;1;rgb:1111/1111/1111\u{1b}\u{5c}\u{1b}]4;2;rgb:2222/2222/2222\u{1b}\u{5c}	
+OSC4 set and ask	\u{1b}]4;1;#111111;1;?;2;?\u{1b}\u{5c}\u{1b}]104\u{1b}\u{5c}	1;1			\u{1b}]4;1;rgb:1111/1111/1111\u{1b}\u{5c}\u{1b}]4;2;rgb:0000/cdcd/0000\u{1b}\u{5c}	
+OSC4 bad then good	\u{1b}]4;1;bad;2;#222222\u{1b}\u{5c}\u{1b}]4;2;?\u{1b}\u{5c}\u{1b}]104\u{1b}\u{5c}	1;1			\u{1b}]4;2;rgb:0000/cdcd/0000\u{1b}\u{5c}	
+OSC4 index 256	\u{1b}]4;256;?\u{1b}\u{5c}	1;1			\u{1b}]4;256;rgb:0000/0000/0000\u{1b}\u{5c}	
+OSC4 index 300	\u{1b}]4;300;?;1;?\u{1b}\u{5c}	1;1				
+OSC4 no spec	\u{1b}]4;1\u{1b}\u{5c}	1;1				
+OSC4 empty index	\u{1b}]4;;?\u{1b}\u{5c}	1;1			\u{1b}]4;0;rgb:0000/0000/0000\u{1b}\u{5c}	
+OSC4 bad index	\u{1b}]4;x;?;1;?\u{1b}\u{5c}	1;1			\u{1b}]4;0;rgb:0000/0000/0000\u{1b}\u{5c}\u{1b}]4;1;rgb:cdcd/0000/0000\u{1b}\u{5c}	
+OSC4 index 1x	\u{1b}]4;1x;?\u{1b}\u{5c}	1;1			\u{1b}]4;1;rgb:cdcd/0000/0000\u{1b}\u{5c}	
+OSC4 neg	\u{1b}]4;-1;?;1;?\u{1b}\u{5c}	1;1				
+OSC4 ask space	\u{1b}]4;1;? \u{1b}\u{5c}	1;1				
+OSC4 0001	\u{1b}]4;0001;?\u{1b}\u{5c}	1;1			\u{1b}]4;1;rgb:cdcd/0000/0000\u{1b}\u{5c}	
+OSC 104	\u{1b}]4;1;#111111;2;#222222;3;#333333\u{1b}\u{5c}\u{1b}]104\u{1b}\u{5c}\u{1b}]4;1;?;2;?;3;?\u{1b}\u{5c}\u{1b}]104\u{1b}\u{5c}	1;1			\u{1b}]4;1;rgb:cdcd/0000/0000\u{1b}\u{5c}\u{1b}]4;2;rgb:0000/cdcd/0000\u{1b}\u{5c}\u{1b}]4;3;rgb:cdcd/cdcd/0000\u{1b}\u{5c}	
+OSC 104;	\u{1b}]4;1;#111111;2;#222222;3;#333333\u{1b}\u{5c}\u{1b}]104;\u{1b}\u{5c}\u{1b}]4;1;?;2;?;3;?\u{1b}\u{5c}\u{1b}]104\u{1b}\u{5c}	1;1			\u{1b}]4;1;rgb:cdcd/0000/0000\u{1b}\u{5c}\u{1b}]4;2;rgb:0000/cdcd/0000\u{1b}\u{5c}\u{1b}]4;3;rgb:cdcd/cdcd/0000\u{1b}\u{5c}	
+OSC 104;1	\u{1b}]4;1;#111111;2;#222222;3;#333333\u{1b}\u{5c}\u{1b}]104;1\u{1b}\u{5c}\u{1b}]4;1;?;2;?;3;?\u{1b}\u{5c}\u{1b}]104\u{1b}\u{5c}	1;1			\u{1b}]4;1;rgb:cdcd/0000/0000\u{1b}\u{5c}\u{1b}]4;2;rgb:0000/cdcd/0000\u{1b}\u{5c}\u{1b}]4;3;rgb:3333/3333/3333\u{1b}\u{5c}	
+OSC 104;1;2	\u{1b}]4;1;#111111;2;#222222;3;#333333\u{1b}\u{5c}\u{1b}]104;1;2\u{1b}\u{5c}\u{1b}]4;1;?;2;?;3;?\u{1b}\u{5c}\u{1b}]104\u{1b}\u{5c}	1;1			\u{1b}]4;1;rgb:cdcd/0000/0000\u{1b}\u{5c}\u{1b}]4;2;rgb:0000/cdcd/0000\u{1b}\u{5c}\u{1b}]4;3;rgb:3333/3333/3333\u{1b}\u{5c}	
+OSC 104;x;2	\u{1b}]4;1;#111111;2;#222222;3;#333333\u{1b}\u{5c}\u{1b}]104;x;2\u{1b}\u{5c}\u{1b}]4;1;?;2;?;3;?\u{1b}\u{5c}\u{1b}]104\u{1b}\u{5c}	1;1			\u{1b}]4;1;rgb:1111/1111/1111\u{1b}\u{5c}\u{1b}]4;2;rgb:2222/2222/2222\u{1b}\u{5c}\u{1b}]4;3;rgb:3333/3333/3333\u{1b}\u{5c}	
+OSC 104;300;2	\u{1b}]4;1;#111111;2;#222222;3;#333333\u{1b}\u{5c}\u{1b}]104;300;2\u{1b}\u{5c}\u{1b}]4;1;?;2;?;3;?\u{1b}\u{5c}\u{1b}]104\u{1b}\u{5c}	1;1			\u{1b}]4;1;rgb:cdcd/0000/0000\u{1b}\u{5c}\u{1b}]4;2;rgb:0000/cdcd/0000\u{1b}\u{5c}\u{1b}]4;3;rgb:3333/3333/3333\u{1b}\u{5c}	
+OSC 104;;2	\u{1b}]4;1;#111111;2;#222222;3;#333333\u{1b}\u{5c}\u{1b}]104;;2\u{1b}\u{5c}\u{1b}]4;1;?;2;?;3;?\u{1b}\u{5c}\u{1b}]104\u{1b}\u{5c}	1;1			\u{1b}]4;1;rgb:1111/1111/1111\u{1b}\u{5c}\u{1b}]4;2;rgb:2222/2222/2222\u{1b}\u{5c}\u{1b}]4;3;rgb:3333/3333/3333\u{1b}\u{5c}	
+OSC 104;1x;2	\u{1b}]4;1;#111111;2;#222222;3;#333333\u{1b}\u{5c}\u{1b}]104;1x;2\u{1b}\u{5c}\u{1b}]4;1;?;2;?;3;?\u{1b}\u{5c}\u{1b}]104\u{1b}\u{5c}	1;1			\u{1b}]4;1;rgb:1111/1111/1111\u{1b}\u{5c}\u{1b}]4;2;rgb:2222/2222/2222\u{1b}\u{5c}\u{1b}]4;3;rgb:3333/3333/3333\u{1b}\u{5c}	
+OSC 10 default	\u{1b}]10;?\u{1b}\u{5c}\u{1b}]11;?\u{1b}\u{5c}\u{1b}]12;?\u{1b}\u{5c}	1;1			\u{1b}]10;rgb:0000/0000/0000\u{1b}\u{5c}\u{1b}]11;rgb:ffff/ffff/ffff\u{1b}\u{5c}\u{1b}]12;rgb:0000/0000/0000\u{1b}\u{5c}	
+OSC 10 set	\u{1b}]10;#123456\u{1b}\u{5c}\u{1b}]10;?\u{1b}\u{5c}\u{1b}]11;?\u{1b}\u{5c}\u{1b}]12;?\u{1b}\u{5c}\u{1b}]110\u{1b}\u{5c}\u{1b}]111\u{1b}\u{5c}\u{1b}]112\u{1b}\u{5c}	1;1			\u{1b}]10;rgb:1212/3434/5656\u{1b}\u{5c}\u{1b}]11;rgb:ffff/ffff/ffff\u{1b}\u{5c}\u{1b}]12;rgb:0000/0000/0000\u{1b}\u{5c}	
+OSC 10 three	\u{1b}]10;#111111;#222222;#333333\u{1b}\u{5c}\u{1b}]10;?\u{1b}\u{5c}\u{1b}]11;?\u{1b}\u{5c}\u{1b}]12;?\u{1b}\u{5c}\u{1b}]110\u{1b}\u{5c}\u{1b}]111\u{1b}\u{5c}\u{1b}]112\u{1b}\u{5c}	1;1			\u{1b}]10;rgb:1111/1111/1111\u{1b}\u{5c}\u{1b}]11;rgb:2222/2222/2222\u{1b}\u{5c}\u{1b}]12;rgb:3333/3333/3333\u{1b}\u{5c}	
+OSC 10 skip	\u{1b}]10;;#222222\u{1b}\u{5c}\u{1b}]10;?\u{1b}\u{5c}\u{1b}]11;?\u{1b}\u{5c}\u{1b}]12;?\u{1b}\u{5c}\u{1b}]110\u{1b}\u{5c}\u{1b}]111\u{1b}\u{5c}\u{1b}]112\u{1b}\u{5c}	1;1			\u{1b}]10;rgb:0000/0000/0000\u{1b}\u{5c}\u{1b}]11;rgb:2222/2222/2222\u{1b}\u{5c}\u{1b}]12;rgb:0000/0000/0000\u{1b}\u{5c}	
+OSC 10 ask three	\u{1b}]10;?;?;?\u{7}	1;1			\u{1b}]10;rgb:0000/0000/0000\u{7}\u{1b}]11;rgb:ffff/ffff/ffff\u{7}\u{1b}]12;rgb:0000/0000/0000\u{7}	
+OSC 11 ask two	\u{1b}]11;?;?\u{7}	1;1			\u{1b}]11;rgb:ffff/ffff/ffff\u{7}\u{1b}]12;rgb:0000/0000/0000\u{7}	
+OSC 10 bad then good	\u{1b}]10;bad;#222222\u{1b}\u{5c}\u{1b}]10;?\u{1b}\u{5c}\u{1b}]11;?\u{1b}\u{5c}\u{1b}]12;?\u{1b}\u{5c}\u{1b}]110\u{1b}\u{5c}\u{1b}]111\u{1b}\u{5c}\u{1b}]112\u{1b}\u{5c}	1;1			\u{1b}]10;rgb:0000/0000/0000\u{1b}\u{5c}\u{1b}]11;rgb:2222/2222/2222\u{1b}\u{5c}\u{1b}]12;rgb:0000/0000/0000\u{1b}\u{5c}	
+OSC 10 set ask	\u{1b}]10;#111111;?\u{1b}\u{5c}\u{1b}]110\u{1b}\u{5c}\u{1b}]111\u{1b}\u{5c}\u{1b}]112\u{1b}\u{5c}	1;1			\u{1b}]11;rgb:ffff/ffff/ffff\u{1b}\u{5c}	
+OSC 12 set	\u{1b}]12;#123456\u{1b}\u{5c}\u{1b}]10;?\u{1b}\u{5c}\u{1b}]11;?\u{1b}\u{5c}\u{1b}]12;?\u{1b}\u{5c}\u{1b}]110\u{1b}\u{5c}\u{1b}]111\u{1b}\u{5c}\u{1b}]112\u{1b}\u{5c}	1;1			\u{1b}]10;rgb:0000/0000/0000\u{1b}\u{5c}\u{1b}]11;rgb:ffff/ffff/ffff\u{1b}\u{5c}\u{1b}]12;rgb:1212/3434/5656\u{1b}\u{5c}	
+OSC 110	\u{1b}]10;#111111;#222222;#333333\u{1b}\u{5c}\u{1b}]110\u{1b}\u{5c}\u{1b}]10;?\u{1b}\u{5c}\u{1b}]11;?\u{1b}\u{5c}\u{1b}]12;?\u{1b}\u{5c}\u{1b}]110\u{1b}\u{5c}\u{1b}]111\u{1b}\u{5c}\u{1b}]112\u{1b}\u{5c}	1;1			\u{1b}]10;rgb:0000/0000/0000\u{1b}\u{5c}\u{1b}]11;rgb:2222/2222/2222\u{1b}\u{5c}\u{1b}]12;rgb:3333/3333/3333\u{1b}\u{5c}	
+OSC 110;	\u{1b}]10;#111111\u{1b}\u{5c}\u{1b}]110;\u{1b}\u{5c}\u{1b}]10;?\u{1b}\u{5c}\u{1b}]11;?\u{1b}\u{5c}\u{1b}]12;?\u{1b}\u{5c}\u{1b}]110\u{1b}\u{5c}\u{1b}]111\u{1b}\u{5c}\u{1b}]112\u{1b}\u{5c}	1;1			\u{1b}]10;rgb:0000/0000/0000\u{1b}\u{5c}\u{1b}]11;rgb:ffff/ffff/ffff\u{1b}\u{5c}\u{1b}]12;rgb:0000/0000/0000\u{1b}\u{5c}	
+OSC 110;x	\u{1b}]10;#111111\u{1b}\u{5c}\u{1b}]110;x\u{1b}\u{5c}\u{1b}]10;?\u{1b}\u{5c}\u{1b}]11;?\u{1b}\u{5c}\u{1b}]12;?\u{1b}\u{5c}\u{1b}]110\u{1b}\u{5c}\u{1b}]111\u{1b}\u{5c}\u{1b}]112\u{1b}\u{5c}	1;1			\u{1b}]10;rgb:1111/1111/1111\u{1b}\u{5c}\u{1b}]11;rgb:ffff/ffff/ffff\u{1b}\u{5c}\u{1b}]12;rgb:0000/0000/0000\u{1b}\u{5c}	
+OSC 110;11	\u{1b}]10;#111111;#222222\u{1b}\u{5c}\u{1b}]110;11\u{1b}\u{5c}\u{1b}]10;?\u{1b}\u{5c}\u{1b}]11;?\u{1b}\u{5c}\u{1b}]12;?\u{1b}\u{5c}\u{1b}]110\u{1b}\u{5c}\u{1b}]111\u{1b}\u{5c}\u{1b}]112\u{1b}\u{5c}	1;1			\u{1b}]10;rgb:1111/1111/1111\u{1b}\u{5c}\u{1b}]11;rgb:2222/2222/2222\u{1b}\u{5c}\u{1b}]12;rgb:0000/0000/0000\u{1b}\u{5c}	
+OSC 10 empty	\u{1b}]10\u{1b}\u{5c}\u{1b}]10;\u{1b}\u{5c}	1;1				
+OSC 10 reverse	\u{1b}[?5h\u{1b}]10;?\u{1b}\u{5c}\u{1b}]11;?\u{1b}\u{5c}\u{1b}]12;?\u{1b}\u{5c}\u{1b}[?5l	1;1			\u{1b}]10;rgb:ffff/ffff/ffff\u{1b}\u{5c}\u{1b}]11;rgb:0000/0000/0000\u{1b}\u{5c}\u{1b}]12;rgb:ffff/ffff/ffff\u{1b}\u{5c}	
+OSC 11 set reverse	\u{1b}[?5h\u{1b}]11;#222222\u{1b}\u{5c}\u{1b}]10;?\u{1b}\u{5c}\u{1b}]11;?\u{1b}\u{5c}\u{1b}]12;?\u{1b}\u{5c}\u{1b}[?5l\u{1b}]10;?\u{1b}\u{5c}\u{1b}]11;?\u{1b}\u{5c}\u{1b}]12;?\u{1b}\u{5c}\u{1b}]110\u{1b}\u{5c}\u{1b}]111\u{1b}\u{5c}\u{1b}]112\u{1b}\u{5c}	1;1			\u{1b}]10;rgb:ffff/ffff/ffff\u{1b}\u{5c}\u{1b}]11;rgb:2222/2222/2222\u{1b}\u{5c}\u{1b}]12;rgb:ffff/ffff/ffff\u{1b}\u{5c}\u{1b}]10;rgb:2222/2222/2222\u{1b}\u{5c}\u{1b}]11;rgb:ffff/ffff/ffff\u{1b}\u{5c}\u{1b}]12;rgb:2222/2222/2222\u{1b}\u{5c}	
+RIS colors	\u{1b}]10;#111111\u{1b}\u{5c}\u{1b}]4;1;#111111\u{1b}\u{5c}\u{1b}c\u{1b}]4;1;?\u{1b}\u{5c}\u{1b}]10;?\u{1b}\u{5c}\u{1b}]11;?\u{1b}\u{5c}\u{1b}]12;?\u{1b}\u{5c}\u{1b}]110\u{1b}\u{5c}\u{1b}]111\u{1b}\u{5c}\u{1b}]112\u{1b}\u{5c}\u{1b}]104\u{1b}\u{5c}	1;1			\u{1b}]4;1;rgb:cdcd/0000/0000\u{1b}\u{5c}\u{1b}]10;rgb:1111/1111/1111\u{1b}\u{5c}\u{1b}]11;rgb:ffff/ffff/ffff\u{1b}\u{5c}\u{1b}]12;rgb:0000/0000/0000\u{1b}\u{5c}	
+DECSTR colors	\u{1b}]10;#111111\u{1b}\u{5c}\u{1b}]4;1;#111111\u{1b}\u{5c}\u{1b}[!p\u{1b}]4;1;?\u{1b}\u{5c}\u{1b}]10;?\u{1b}\u{5c}\u{1b}]11;?\u{1b}\u{5c}\u{1b}]12;?\u{1b}\u{5c}\u{1b}]110\u{1b}\u{5c}\u{1b}]111\u{1b}\u{5c}\u{1b}]112\u{1b}\u{5c}\u{1b}]104\u{1b}\u{5c}	1;1			\u{1b}]4;1;rgb:cdcd/0000/0000\u{1b}\u{5c}\u{1b}]10;rgb:1111/1111/1111\u{1b}\u{5c}\u{1b}]11;rgb:ffff/ffff/ffff\u{1b}\u{5c}\u{1b}]12;rgb:0000/0000/0000\u{1b}\u{5c}	
+cursor follows text	\u{1b}]10;#111111\u{1b}\u{5c}\u{1b}]12;?\u{1b}\u{5c}\u{1b}]110\u{1b}\u{5c}\u{1b}]111\u{1b}\u{5c}\u{1b}]112\u{1b}\u{5c}	1;1			\u{1b}]12;rgb:0000/0000/0000\u{1b}\u{5c}	
+RIS title	\u{1b}]2;one\u{1b}\u{5c}\u{1b}c\u{1b}[21t	1;1			\u{1b}]lone\u{1b}\u{5c}	
+title empty	\u{1b}]2;one\u{1b}\u{5c}\u{1b}]2;\u{1b}\u{5c}\u{1b}[21t	1;1			\u{1b}]lxterm\u{1b}\u{5c}	
+title OSC 0	\u{1b}]0;zero\u{1b}\u{5c}\u{1b}[21t	1;1			\u{1b}]lzero\u{1b}\u{5c}	
+title OSC 1	\u{1b}]2;one\u{1b}\u{5c}\u{1b}]1;icon\u{1b}\u{5c}\u{1b}[21t	1;1			\u{1b}]lone\u{1b}\u{5c}	
+title no text	\u{1b}]2;one\u{1b}\u{5c}\u{1b}]2\u{1b}\u{5c}\u{1b}[21t	1;1			\u{1b}]lxterm\u{1b}\u{5c}	
+title semicolon	\u{1b}]2;a;b;c\u{1b}\u{5c}\u{1b}[21t	1;1			\u{1b}]la;b;c\u{1b}\u{5c}	
+title 22;0t 23;0t	\u{1b}]2;one\u{1b}\u{5c}\u{1b}[22;0t\u{1b}]2;two\u{1b}\u{5c}\u{1b}[23;0t\u{1b}[21t\u{1b}[23t\u{1b}[23t	1;1			\u{1b}]lone\u{1b}\u{5c}	
+title 22t 23t	\u{1b}]2;one\u{1b}\u{5c}\u{1b}[22t\u{1b}]2;two\u{1b}\u{5c}\u{1b}[23t\u{1b}[21t\u{1b}[23t\u{1b}[23t	1;1			\u{1b}]lone\u{1b}\u{5c}	
+title 22;2t 23;2t	\u{1b}]2;one\u{1b}\u{5c}\u{1b}[22;2t\u{1b}]2;two\u{1b}\u{5c}\u{1b}[23;2t\u{1b}[21t\u{1b}[23t\u{1b}[23t	1;1			\u{1b}]lone\u{1b}\u{5c}	
+title 22;1t 23;1t	\u{1b}]2;one\u{1b}\u{5c}\u{1b}[22;1t\u{1b}]2;two\u{1b}\u{5c}\u{1b}[23;1t\u{1b}[21t\u{1b}[23t\u{1b}[23t	1;1			\u{1b}]ltwo\u{1b}\u{5c}	
+title 22;1t 23;2t	\u{1b}]2;one\u{1b}\u{5c}\u{1b}[22;1t\u{1b}]2;two\u{1b}\u{5c}\u{1b}[23;2t\u{1b}[21t\u{1b}[23t\u{1b}[23t	1;1			\u{1b}]ltwo\u{1b}\u{5c}	
+title 22;2t 23;1t	\u{1b}]2;one\u{1b}\u{5c}\u{1b}[22;2t\u{1b}]2;two\u{1b}\u{5c}\u{1b}[23;1t\u{1b}[21t\u{1b}[23t\u{1b}[23t	1;1			\u{1b}]ltwo\u{1b}\u{5c}	
+title 22;0t 23;2t	\u{1b}]2;one\u{1b}\u{5c}\u{1b}[22;0t\u{1b}]2;two\u{1b}\u{5c}\u{1b}[23;2t\u{1b}[21t\u{1b}[23t\u{1b}[23t	1;1			\u{1b}]lone\u{1b}\u{5c}	
+title 22;0;0t 23;0;0t	\u{1b}]2;one\u{1b}\u{5c}\u{1b}[22;0;0t\u{1b}]2;two\u{1b}\u{5c}\u{1b}[23;0;0t\u{1b}[21t\u{1b}[23t\u{1b}[23t	1;1			\u{1b}]lone\u{1b}\u{5c}	
+title 22;3t 23;3t	\u{1b}]2;one\u{1b}\u{5c}\u{1b}[22;3t\u{1b}]2;two\u{1b}\u{5c}\u{1b}[23;3t\u{1b}[21t\u{1b}[23t\u{1b}[23t	1;1			\u{1b}]ltwo\u{1b}\u{5c}	
+title pop empty	\u{1b}]2;one\u{1b}\u{5c}\u{1b}[23t\u{1b}[21t	1;1			\u{1b}]lone\u{1b}\u{5c}	
+title pop twice	\u{1b}]2;a\u{1b}\u{5c}\u{1b}[22t\u{1b}]2;b\u{1b}\u{5c}\u{1b}[22t\u{1b}]2;c\u{1b}\u{5c}\u{1b}[23t\u{1b}[21t\u{1b}[23t\u{1b}[21t\u{1b}[23t\u{1b}[21t	1;1			\u{1b}]lb\u{1b}\u{5c}\u{1b}]la\u{1b}\u{5c}\u{1b}]la\u{1b}\u{5c}	
+title stack RIS	\u{1b}]2;a\u{1b}\u{5c}\u{1b}[22t\u{1b}]2;b\u{1b}\u{5c}\u{1b}c\u{1b}[23t\u{1b}[21t	1;1			\u{1b}]la\u{1b}\u{5c}	
+title OSC 8 long	\u{1b}]2;one\u{1b}\u{5c}\u{1b}]2;x\u{18}\u{1b}[21t	1;1			\u{1b}]lone\u{1b}\u{5c}	
+CPR origin	\u{1b}[?69h\u{1b}[3;9s\u{1b}[2;5r\u{1b}[?6h\u{1b}[2;3H\u{1b}[6n\u{1b}[?6n	2;3			\u{1b}[2;3R\u{1b}[?2;3;1R	
+query 0c	\u{1b}[0c	1;1			\u{1b}[?64;1;2;6;9;15;16;17;18;21;22;28c	
+query 1c	\u{1b}[1c	1;1				
+query >0c	\u{1b}[>0c	1;1			\u{1b}[>41;398;0c	
+query >1c	\u{1b}[>1c	1;1				
+query 5;6n	\u{1b}[5;6n	1;1			\u{1b}[0n	
+query 6;1n	\u{1b}[6;1n	1;1			\u{1b}[1;1R	
+query 18;1t	\u{1b}[18;1t	1;1			\u{1b}[8;24;80t	
+query ?5n	\u{1b}[?5n	1;1			\u{1b}[?0n	
+query ?15n	\u{1b}[?15n	1;1			\u{1b}[?13n	
+query ?6;1n	\u{1b}[?6;1n	1;1			\u{1b}[?1;1;1R	
+query 0n	\u{1b}[0n	1;1				
+query c	\u{1b}[c	1;1			\u{1b}[?64;1;2;6;9;15;16;17;18;21;22;28c	
+query ?c	\u{1b}[?c	1;1				
+query 14t	\u{1b}[14t	1;1			\u{1b}[4;336;560t	
+query 19t	\u{1b}[19t	1;1			\u{1b}[9;71;200t	
+query 11t	\u{1b}[11t	1;1			\u{1b}[1t	
+DECID again	\u{1b}Z	1;1			\u{1b}[?64;1;2;6;9;15;16;17;18;21;22;28c	
+DECRQSS region	\u{1b}[?69h\u{1b}[3;9s\u{1b}[2;5r\u{1b}[?6h\u{1b}[2;3H\u{1b}P$qr\u{1b}\u{5c}\u{1b}P$qs\u{1b}\u{5c}\u{1b}P$qt\u{1b}\u{5c}	2;3			\u{1b}P1$r2;5r\u{1b}\u{5c}\u{1b}P1$r3;9s\u{1b}\u{5c}\u{1b}P1$r24t\u{1b}\u{5c}	
+DECRQSS s off	\u{1b}P$qs\u{1b}\u{5c}	1;1			\u{1b}P1$r1;80s\u{1b}\u{5c}	
+DECRQSS empty	\u{1b}P$q\u{1b}\u{5c}	1;1			\u{1b}P0$r\u{1b}\u{5c}	
+DECRQSS mm	\u{1b}P$qmm\u{1b}\u{5c}	1;1			\u{1b}P0$r\u{1b}\u{5c}	
+DECRQSS space m	\u{1b}P$q m\u{1b}\u{5c}	1;1			\u{1b}P0$r\u{1b}\u{5c}	
+DECRQSS 0m	\u{1b}P$q0m\u{1b}\u{5c}	1;1			\u{1b}P0$r\u{1b}\u{5c}	
+DECRQSS q space	\u{1b}P$qq\u{1b}\u{5c}	1;1			\u{1b}P0$r\u{1b}\u{5c}	
+DECRQSS BEL	\u{1b}P$qm\u{7}\u{1b}\u{5c}	1;1			\u{1b}P0$r\u{1b}\u{5c}	
+DECRQSS bad utf8	\x1bP$q\xffm\x1b\x5c	1;1			\u{1b}P0$r\u{1b}\u{5c}	
+sgr 1;2;3;4;5;6;7;8;9	\u{1b}[1;2;3;4;5;6;7;8;9m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;1;4;5;7;8;2;3;9m\u{1b}\u{5c}	
+sgr 21	\u{1b}[21m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;21m\u{1b}\u{5c}	
+sgr 4;21	\u{1b}[4;21m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;4;21m\u{1b}\u{5c}	
+sgr 21;4	\u{1b}[21;4m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;4;21m\u{1b}\u{5c}	
+sgr 21;24	\u{1b}[21;24m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0m\u{1b}\u{5c}	
+sgr 1;2;22	\u{1b}[1;2;22m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0m\u{1b}\u{5c}	
+sgr 1;21	\u{1b}[1;21m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;1;21m\u{1b}\u{5c}	
+sgr 3;23	\u{1b}[3;23m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0m\u{1b}\u{5c}	
+sgr 5;25	\u{1b}[5;25m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0m\u{1b}\u{5c}	
+sgr 6	\u{1b}[6m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;5m\u{1b}\u{5c}	
+sgr 5;6;25	\u{1b}[5;6;25m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0m\u{1b}\u{5c}	
+sgr 7;27	\u{1b}[7;27m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0m\u{1b}\u{5c}	
+sgr 8;28	\u{1b}[8;28m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0m\u{1b}\u{5c}	
+sgr 9;29	\u{1b}[9;29m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0m\u{1b}\u{5c}	
+sgr 53	\u{1b}[53m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0m\u{1b}\u{5c}	
+sgr 53;55	\u{1b}[53;55m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0m\u{1b}\u{5c}	
+sgr 51;52;54	\u{1b}[51;52;54m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0m\u{1b}\u{5c}	
+sgr 10;11;20;26	\u{1b}[10;11;20;26m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0m\u{1b}\u{5c}	
+sgr 90;100	\u{1b}[90;100m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;90;100m\u{1b}\u{5c}	
+sgr 97;107	\u{1b}[97;107m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;97;107m\u{1b}\u{5c}	
+sgr 98	\u{1b}[98m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0m\u{1b}\u{5c}	
+sgr 38;5;7;48;5;8	\u{1b}[38;5;7;48;5;8m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;37;100m\u{1b}\u{5c}	
+sgr 38;5;15	\u{1b}[38;5;15m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;97m\u{1b}\u{5c}	
+sgr 38;5;16;48;5;255	\u{1b}[38;5;16;48;5;255m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;38:5:16;48:5:255m\u{1b}\u{5c}	
+sgr 38;5;1;39	\u{1b}[38;5;1;39m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0m\u{1b}\u{5c}	
+sgr 48;5;1;49	\u{1b}[48;5;1;49m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0m\u{1b}\u{5c}	
+sgr 4:0	\u{1b}[4:0m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0m\u{1b}\u{5c}	
+sgr 4;4:0	\u{1b}[4;4:0m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;4m\u{1b}\u{5c}	
+sgr 4:1	\u{1b}[4:1m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0m\u{1b}\u{5c}	
+sgr 4:2	\u{1b}[4:2m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0m\u{1b}\u{5c}	
+sgr 4:3	\u{1b}[4:3m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0m\u{1b}\u{5c}	
+sgr 4:9	\u{1b}[4:9m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0m\u{1b}\u{5c}	
+sgr 4:	\u{1b}[4:m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0m\u{1b}\u{5c}	
+sgr 0:1;1	\u{1b}[0:1;1m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;1m\u{1b}\u{5c}	
+sgr 1:2	\u{1b}[1:2m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0m\u{1b}\u{5c}	
+sgr 31:5	\u{1b}[31:5m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0m\u{1b}\u{5c}	
+sgr 7:1;1	\u{1b}[7:1;1m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;1m\u{1b}\u{5c}	
+sgr 38:2:1:2	\u{1b}[38:2:1:2m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0m\u{1b}\u{5c}	
+sgr 38:2::1:2:3	\u{1b}[38:2::1:2:3m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;38:2::1:2:3m\u{1b}\u{5c}	
+sgr 38:2:1:2:3:4	\u{1b}[38:2:1:2:3:4m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;38:2::2:3:4m\u{1b}\u{5c}	
+sgr 38:2:1:2:3:4:5	\u{1b}[38:2:1:2:3:4:5m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;38:2::2:3:4m\u{1b}\u{5c}	
+sgr 38:2:9:1:2:3:4:5:6	\u{1b}[38:2:9:1:2:3:4:5:6m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;38:2::1:2:3m\u{1b}\u{5c}	
+sgr 38:5	\u{1b}[38:5m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0m\u{1b}\u{5c}	
+sgr 38:5:	\u{1b}[38:5:m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;30m\u{1b}\u{5c}	
+sgr 38:5:300	\u{1b}[38:5:300m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0m\u{1b}\u{5c}	
+sgr 38:5:300;1	\u{1b}[38:5:300;1m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;1m\u{1b}\u{5c}	
+sgr 38;2;300;1;2;1	\u{1b}[38;2;300;1;2;1m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;1m\u{1b}\u{5c}	
+sgr 38;2;256;0;0	\u{1b}[38;2;256;0;0m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0m\u{1b}\u{5c}	
+sgr 38:2:300:1:2	\u{1b}[38:2:300:1:2m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0m\u{1b}\u{5c}	
+sgr 38;2;1	\u{1b}[38;2;1m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;38:2::1:0:0m\u{1b}\u{5c}	
+sgr 38	\u{1b}[38m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0m\u{1b}\u{5c}	
+sgr 38;2	\u{1b}[38;2m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;38:2::0:0:0m\u{1b}\u{5c}	
+sgr 38;5	\u{1b}[38;5m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;30m\u{1b}\u{5c}	
+sgr 38;5;	\u{1b}[38;5;m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0m\u{1b}\u{5c}	
+sgr 48:5:1;38:5:2	\u{1b}[48:5:1;38:5:2m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;32;41m\u{1b}\u{5c}	
+sgr 38:6:1;1	\u{1b}[38:6:1;1m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;1m\u{1b}\u{5c}	
+sgr 38:5:1:2;4	\u{1b}[38:5:1:2;4m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;4;31m\u{1b}\u{5c}	
+sgr 38;6;1;4	\u{1b}[38;6;1;4m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;1;4m\u{1b}\u{5c}	
+sgr 38;1;4	\u{1b}[38;1;4m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;4m\u{1b}\u{5c}	
+sgr 38:1:4;3	\u{1b}[38:1:4;3m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;3m\u{1b}\u{5c}	
+sgr 38;5;1;2	\u{1b}[38;5;1;2m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;2;31m\u{1b}\u{5c}	
+sgr 38;2;1;2;3;38;5;4	\u{1b}[38;2;1;2;3;38;5;4m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;34m\u{1b}\u{5c}	
+sgr 58:5:1;1	\u{1b}[58:5:1;1m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;1m\u{1b}\u{5c}	
+sgr 58:2::1:2:3;1	\u{1b}[58:2::1:2:3;1m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;1m\u{1b}\u{5c}	
+sgr 58;2;1;2;3;1	\u{1b}[58;2;1;2;3;1m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;1;2;3m\u{1b}\u{5c}	
+sgr 59;1	\u{1b}[59;1m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;1m\u{1b}\u{5c}	
+sgr 99;1	\u{1b}[99;1m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;1m\u{1b}\u{5c}	
+sgr 1000;1	\u{1b}[1000;1m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;1m\u{1b}\u{5c}	
+sgr 38;0;1	\u{1b}[38;0;1m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;1m\u{1b}\u{5c}	
+sgr 38;3;1;2;3;4	\u{1b}[38;3;1;2;3;4m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;1;4;2;3m\u{1b}\u{5c}	
+sgr 38;4;1;2;3;4;5	\u{1b}[38;4;1;2;3;4;5m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;1;4;5;2;3m\u{1b}\u{5c}	
+sgr 38:2	\u{1b}[38:2m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0m\u{1b}\u{5c}	
+sgr 38:	\u{1b}[38:m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0m\u{1b}\u{5c}	
+sgr 38::1	\u{1b}[38::1m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0m\u{1b}\u{5c}	
+sgr 38;;1	\u{1b}[38;;1m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;1m\u{1b}\u{5c}	
+sgr 38:5:1;38;7	\u{1b}[38:5:1;38;7m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;31m\u{1b}\u{5c}	
+sgr 7;38;2;0;0;0	\u{1b}[7;38;2;0;0;0m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;7;38:2::0:0:0m\u{1b}\u{5c}	
+sgr 38;5;1;0	\u{1b}[38;5;1;0m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0m\u{1b}\u{5c}	
+SGR 5000	\u{1b}[5000;1m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;1m\u{1b}\u{5c}	
+string then text	\u{1b}]52;c;?\u{1b}\u{5c}\u{1b}[5n	1;1			\u{1b}]52;c;\u{1b}[0n	
+1049h twice text	\u{1b}[?1049h\u{1b}[Hab\u{1b}[?1049h	1;3	1:6=			
+1047h twice text	\u{1b}[?1047h\u{1b}[Hab\u{1b}[?1047h	1;3	1:6=ab			
+1047h from 47	\u{1b}[?47h\u{1b}[Hab\u{1b}[?1047h	1;3	1:6=ab			
+1047l from 47	\u{1b}[?47h\u{1b}[Hab\u{1b}[?1047l\u{1b}[?47h	1;3	1:6=			
+1049l from 47	\u{1b}[?47h\u{1b}[Hab\u{1b}[2;2H\u{1b}[?1049l\u{1b}[?47h	1;1	1:6=ab			
+47l from 1049	\u{1b}[?1049h\u{1b}[Hab\u{1b}[?47l\u{1b}[?47h	1;3	1:6=ab			
+1049h from 1047	\u{1b}[2;2H\u{1b}[?1047h\u{1b}[Hab\u{1b}[?1049h\u{1b}[?1049l	1;1	1:6=			
+47h from 1049	\u{1b}[?1049h\u{1b}[Hab\u{1b}[?47h	1;3	1:6=ab			
+1047l on main	ab\u{1b}[?1047l	1;3	1:6=ab			
+1049l text kept	\u{1b}[?1049h\u{1b}[Hab\u{1b}[?1049l\u{1b}[?47h	1;1	1:6=ab			
+1049h saves twice	\u{1b}[2;2H\u{1b}[?1049h\u{1b}[3;3H\u{1b}[?1049h\u{1b}[?1049lx	2;3	2:6= x			
+1049 after 47 saved	\u{1b}[2;2H\u{1b}[?47h\u{1b}[3;3H\u{1b}[?1049h\u{1b}[?1049lx	1;2	2:6=|3:6=			
+1049 origin	\u{1b}[2;5r\u{1b}[?6h\u{1b}[2;2H\u{1b}[?1049h\u{1b}[?6l\u{1b}[?1049l\u{1b}[6n	2;2			\u{1b}[2;2R	
+1049 margins	\u{1b}[2;5r\u{1b}[?1049h\u{1b}[r\u{1b}[?1049l\u{1b}P$qr\u{1b}\u{5c}	1;1			\u{1b}P1$r1;24r\u{1b}\u{5c}	
+RIS on alternate	ab\u{1b}[?1049hcd\u{1b}c\u{1b}[?1049$p	1;1	1:6=		\u{1b}[?1049;2$y	
+DECSTR on alternate	ab\u{1b}[?1049hcd\u{1b}[!p\u{1b}[?1049$p	1;5	1:6=  cd		\u{1b}[?1049;1$y	
+alt SGR	\u{1b}[1;31m\u{1b}[?1049h\u{1b}[m\u{1b}[?1049l\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;1;91m\u{1b}\u{5c}	
+alt SGR 1047	\u{1b}[1;31m\u{1b}[?1047h\u{1b}[m\u{1b}[?1047l\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0m\u{1b}\u{5c}	
+RIS shape	\u{1b}[5 q\u{1b}c\u{1b}P$q q\u{1b}\u{5c}	1;1			\u{1b}P1$r2 q\u{1b}\u{5c}	
+RIS SGR	\u{1b}[1;31m\u{1b}c\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0m\u{1b}\u{5c}	
+DECSTR SGR	\u{1b}[1;31m\u{1b}[!p\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0m\u{1b}\u{5c}	
+DECSTR in alternate saved	\u{1b}[2;2H\u{1b}7\u{1b}[!p\u{1b}[5;5H\u{1b}8	1;1				
+sgr 38;5;1:4:3	\u{1b}[38;5;1:4:3m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;4;3;31m\u{1b}\u{5c}	
+sgr 38;5;1:4	\u{1b}[38;5;1:4m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;4;31m\u{1b}\u{5c}	
+sgr 38;5;1:1:3	\u{1b}[38;5;1:1:3m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;1;3;31m\u{1b}\u{5c}	
+sgr 38;2;1;;3	\u{1b}[38;2;1;;3m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0m\u{1b}\u{5c}	
+sgr 38;5;;1	\u{1b}[38;5;;1m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;1m\u{1b}\u{5c}	
+sgr 38;2;;;;1	\u{1b}[38;2;;;;1m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;1m\u{1b}\u{5c}	
+sgr 38;2;1;2;3:9;4	\u{1b}[38;2;1;2;3:9;4m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;4;9;38:2::1:2:3m\u{1b}\u{5c}	
+sgr 38;2;1;2:3:4:3	\u{1b}[38;2;1;2:3:4:3m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;4;3;38:2::1:2:3m\u{1b}\u{5c}	
+sgr 38;2:1:2:3;4	\u{1b}[38;2:1:2:3;4m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;4;38:2::1:2:3m\u{1b}\u{5c}	
+sgr 38;2:1;2;3;4	\u{1b}[38;2:1;2;3;4m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;4;2;3m\u{1b}\u{5c}	
+sgr 38;5:300;4	\u{1b}[38;5:300;4m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;4m\u{1b}\u{5c}	
+sgr 38;6:1:2;4	\u{1b}[38;6:1:2;4m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;4m\u{1b}\u{5c}	
+sgr 38;:1;4	\u{1b}[38;:1;4m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;4m\u{1b}\u{5c}	
+sgr 38:5:1;4	\u{1b}[38:5:1;4m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;4;31m\u{1b}\u{5c}	
+sgr 38;5;:1;4	\u{1b}[38;5;:1;4m\u{1b}P$qm\u{1b}\u{5c}\u{1b}[m	1;1			\u{1b}P1$r0;1;4m\u{1b}\u{5c}	
+tab 20	a\u{1b}[20hb\u{9}c\u{1b}[20l	1;10	1:6=ab|2:6=			
+RIS 12	\u{1b}[?12h\u{1b}c\u{1b}[?12$p	1;1			\u{1b}[?12;2$y	
+title 22 many	\u{1b}]2;0\u{7}\u{1b}[22t\u{1b}]2;1\u{7}\u{1b}[22t\u{1b}]2;2\u{7}\u{1b}[22t\u{1b}]2;3\u{7}\u{1b}[22t\u{1b}]2;4\u{7}\u{1b}[22t\u{1b}]2;5\u{7}\u{1b}[22t\u{1b}]2;6\u{7}\u{1b}[22t\u{1b}]2;7\u{7}\u{1b}[22t\u{1b}]2;8\u{7}\u{1b}[22t\u{1b}]2;9\u{7}\u{1b}[22t\u{1b}]2;10\u{7}\u{1b}[22t\u{1b}]2;11\u{7}\u{1b}[22t\u{1b}[23t\u{1b}[21t\u{1b}[23t\u{1b}[21t\u{1b}[23t\u{1b}[21t\u{1b}[23t\u{1b}[21t\u{1b}[23t\u{1b}[21t\u{1b}[23t\u{1b}[21t\u{1b}[23t\u{1b}[21t\u{1b}[23t\u{1b}[21t\u{1b}[23t\u{1b}[21t\u{1b}[23t\u{1b}[21t\u{1b}[23t\u{1b}[21t\u{1b}[23t\u{1b}[21t	1;1			\u{1b}]l11\u{1b}\u{5c}\u{1b}]l10\u{1b}\u{5c}\u{1b}]l10\u{1b}\u{5c}\u{1b}]l10\u{1b}\u{5c}\u{1b}]l10\u{1b}\u{5c}\u{1b}]l10\u{1b}\u{5c}\u{1b}]l10\u{1b}\u{5c}\u{1b}]l10\u{1b}\u{5c}\u{1b}]l10\u{1b}\u{5c}\u{1b}]l10\u{1b}\u{5c}\u{1b}]l10\u{1b}\u{5c}\u{1b}]l10\u{1b}\u{5c}	
+?6 margins restore	\u{1b}[2;5r\u{1b}[?6h\u{1b}[?6s\u{1b}[?6l\u{1b}[4;4H\u{1b}[?6r\u{1b}[6n	1;1			\u{1b}[1;1R	
+?69s	\u{1b}[?69h\u{1b}[3;9s\u{1b}[?69s\u{1b}[?69l\u{1b}[?69r\u{1b}P$qs\u{1b}\u{5c}	1;1			\u{1b}P1$r1;80s\u{1b}\u{5c}	
+1049h again DECSC	\u{1b}[?1049h\u{1b}[2;3H\u{1b}7\u{1b}[4;5H\u{1b}[?1049h\u{1b}8\u{1b}[6n	4;5			\u{1b}[4;5R	

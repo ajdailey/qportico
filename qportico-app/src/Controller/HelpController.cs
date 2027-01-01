@@ -59,8 +59,9 @@ internal sealed class HelpController
                 OpenFolder(_services.Location.Folder);
                 break;
             case CommandId.ReportIssue:
-                _view.CopyText(Collect().Details());
+                // The notice first: a failure to copy replaces it.
                 _view.ShowNotice(Messages.Get(UiText.NoticeIssueDetails));
+                _view.CopyText(Collect().Details(), NotCopied);
                 OpenPage(AboutInfo.IssuesPage);
                 break;
             case CommandId.CheckForUpdates:
@@ -123,7 +124,7 @@ internal sealed class HelpController
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {
             _log.LogWarning("Cannot open the debug log file: {Reason}", e.Message);
-            return Messages.Format(UiText.NoticeLogFileFailed, e.Message);
+            return Messages.Get(UiText.NoticeLogFileFailed);
         }
     }
 
@@ -146,7 +147,7 @@ internal sealed class HelpController
                 catch (Exception e) when (e is IOException or UnauthorizedAccessException)
                 {
                     _log.LogWarning("Cannot create {Folder}: {Reason}", folder, e.Message);
-                    return Messages.Format(UiText.NoticeFolderFailed, folder, e.Message);
+                    return Messages.Format(UiText.NoticeFolderFailed, folder);
                 }
             },
             (string? failure) =>
@@ -164,16 +165,18 @@ internal sealed class HelpController
 
     private void OpenPage(Uri page) => _view.OpenPage(page, () => NotOpened(page.ToString()));
 
-    private void NotOpened(string target)
-    {
-        _log.LogWarning("No application opened {Target}", target);
+    private void NotOpened(string target) =>
         _ifOpen(() => _view.ShowNotice(Messages.Format(UiText.NoticeNotOpened, target)));
-    }
+
+    private void NotCopied() =>
+        _ifOpen(() => _view.ShowNotice(Messages.Get(UiText.NoticeNotCopied)));
 
     private void Show<T>(string name, Func<CancellationToken, T> work, Action<T> done) =>
         _work.Start(name, work, result => _ifOpen(() => done(result)));
 
     /// <summary>Called on the thread that logged the warning.</summary>
     private void MarkWarning() =>
-        _services.Ui.Post(() => _ifOpen(() => _view.ShowWarningMarker(true)));
+        _services.Ui.Post("show-warning-marker", () =>
+            _ifOpen(() => _view.ShowWarningMarker(true))
+        );
 }

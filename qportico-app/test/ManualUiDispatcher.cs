@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using QPortico.App.Log;
 using QPortico.App.View;
 
 namespace QPortico.App.Tests;
@@ -10,12 +11,35 @@ internal sealed class ManualUiDispatcher : IUiDispatcher
 
     public bool IsUiThread => true;
 
-    public void Post(Action task) => _posted.Add(task);
+    public void Post(string name, Action task) => _posted.Add(() => Activity.Run(name, task));
+
+    internal UiActivity Activity { get; } = new();
 
     /// <summary>Waits for the next task and runs it.</summary>
     internal void RunNext()
     {
         Assert.True(_posted.TryTake(out var task, TestSettings.Bound), "Nothing was posted");
         task();
+    }
+
+    /// <summary>Runs the next task.</summary>
+    /// <returns>False when none waits.</returns>
+    internal bool TryRunNext()
+    {
+        if (!_posted.TryTake(out var task))
+        {
+            return false;
+        }
+        task();
+        return true;
+    }
+
+    /// <summary>Runs tasks as they come until a condition holds.</summary>
+    internal void RunUntil(Func<bool> condition)
+    {
+        while (!condition())
+        {
+            RunNext();
+        }
     }
 }

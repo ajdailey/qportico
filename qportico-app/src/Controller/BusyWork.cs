@@ -1,4 +1,3 @@
-using QPortico.App.Log;
 using QPortico.App.View;
 using QPortico.Core.Concurrency;
 
@@ -10,14 +9,8 @@ namespace QPortico.App.Controller;
 /// </summary>
 /// <param name="workers">Runs the work.</param>
 /// <param name="ui">Posts the result.</param>
-/// <param name="activity">Names the result's handling.</param>
 /// <param name="busy">The window's counter.</param>
-public sealed class BusyWork(
-    Workers workers,
-    IUiDispatcher ui,
-    UiActivity activity,
-    BusyCounter busy
-)
+public sealed class BusyWork(Workers workers, IUiDispatcher ui, BusyCounter busy)
 {
     /// <summary>Starts work. Call on the UI thread.</summary>
     /// <param name="name">Names the work in the log.</param>
@@ -40,7 +33,7 @@ public sealed class BusyWork(
             }
             finally
             {
-                ui.Post(() => Finish(name, handle));
+                ui.Post(name, () => Finish(handle));
             }
             return Task.CompletedTask;
         });
@@ -51,11 +44,11 @@ public sealed class BusyWork(
         return started;
     }
 
-    private void Finish(string name, Action handle)
+    private void Finish(Action handle)
     {
         try
         {
-            activity.Run(name, handle);
+            handle();
         }
         finally
         {

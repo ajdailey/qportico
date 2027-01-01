@@ -3,6 +3,7 @@ using QPortico.App.About;
 using QPortico.App.Command;
 using QPortico.App.Config;
 using QPortico.App.Controller;
+using QPortico.App.I18n;
 
 namespace QPortico.App.Tests.Controller;
 
@@ -76,7 +77,7 @@ public sealed class MainControllerTests : IDisposable
         _services.Ui.RunNext();
 
         Assert.False(_view.Marks[CommandId.DebugLogFile]);
-        Assert.StartsWith("Cannot open the debug log file", _view.Notice, StringComparison.Ordinal);
+        Assert.Equal(Messages.Get(UiText.NoticeLogFileFailed), _view.Notice);
     }
 
     [Theory]
@@ -89,6 +90,22 @@ public sealed class MainControllerTests : IDisposable
         Assert.Equal(Path.Combine(_services.Settings, name), _view.Folder);
         Assert.True(Directory.Exists(_view.Folder));
         Assert.Null(_view.Notice);
+    }
+
+    [Fact]
+    public void A_folder_that_cannot_be_created_gives_a_notice_without_the_systems_text()
+    {
+        Directory.CreateDirectory(_services.Settings);
+        var folder = Path.Combine(_services.Settings, "logs");
+        File.WriteAllText(folder, "a file, not a folder");
+
+        _view.Choose(CommandId.OpenLogFolder);
+        // The warning's marker and the result.
+        _services.Ui.RunNext();
+        _services.Ui.RunNext();
+
+        Assert.Null(_view.Folder);
+        Assert.Equal(Messages.Format(UiText.NoticeFolderFailed, folder), _view.Notice);
     }
 
     [Fact]
@@ -114,6 +131,16 @@ public sealed class MainControllerTests : IDisposable
     }
 
     [Fact]
+    public void An_issue_whose_details_are_not_copied_says_so()
+    {
+        _view.CannotCopy = true;
+
+        _view.Choose(CommandId.ReportIssue);
+
+        Assert.Equal(Messages.Get(UiText.NoticeNotCopied), _view.Notice);
+    }
+
+    [Fact]
     public void A_page_nothing_opens_gives_a_notice()
     {
         _view.LaunchFails = true;
@@ -128,7 +155,7 @@ public sealed class MainControllerTests : IDisposable
     public void A_result_after_the_window_closed_is_dropped()
     {
         _view.Choose(CommandId.About);
-        _view.Choose(CommandId.Exit);
+        _view.CloseNow();
         _services.Ui.RunNext();
 
         Assert.Null(_view.About);
@@ -137,7 +164,28 @@ public sealed class MainControllerTests : IDisposable
     [Fact]
     public void Every_menu_command_is_handled()
     {
-        foreach (var command in Enum.GetValues<CommandId>().Except([CommandId.Exit]))
+        // These need a session; SessionsControllerTests and PictureExportTests run them.
+        CommandId[] session =
+        [
+            CommandId.ConnectAgain,
+            CommandId.CloseTab,
+            CommandId.Copy,
+            CommandId.Paste,
+            CommandId.SelectAll,
+            CommandId.CopyPicture,
+            CommandId.SavePicture,
+            CommandId.ResetTerminal,
+            CommandId.GoToQuestion,
+            CommandId.DismissMessage,
+            CommandId.HostBanner,
+            CommandId.NextTab,
+            CommandId.PreviousTab,
+        ];
+        foreach (
+            var command in Enum.GetValues<CommandId>()
+                .Except(session)
+                .Except([CommandId.Exit, CommandId.ZoomReset])
+        )
         {
             var fresh = new FakeMainView();
             _ = new MainController(fresh, _services.App);
@@ -146,10 +194,16 @@ public sealed class MainControllerTests : IDisposable
                 fresh.Busy.Count > 0
                     || fresh.Text is not null
                     || fresh.Page is not null
+                    || fresh.Connect is not null
+                    || fresh.Notice is not null
+                    || fresh.Marks.GetValueOrDefault(command)
+                    // On at the start, so the command turns them off.
+                    || (command == CommandId.Pictures && !fresh.Marks[command])
                     || command.ToString().StartsWith("Theme", StringComparison.Ordinal),
                 $"{command} did nothing"
             );
         }
+        Assert.All(session, command => Assert.False(_view.Enabled[command]));
     }
 
     private void ChooseAndFinish(CommandId command)

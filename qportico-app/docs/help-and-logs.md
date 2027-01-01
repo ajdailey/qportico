@@ -6,13 +6,18 @@ The menu commands, background work, settings file and logs in
 ## Commands and menus
 
 `MenuTable` lists every menu once. `IMainView.CommandChosen` reports a choice,
-and `MainController` runs it, passing the Help commands to `HelpController`.
+and `MainController` runs it, passing the commands of the tabs to
+`SessionsController` and the Help commands to `HelpController`.
 `MenuTable.Menus(applicationMenu: true)` leaves out About and Exit, which macOS
 has in its application menu.
 
 | Command | Behavior |
 |---|---|
 | Theme | Applies at once and saves `ui.theme` on a worker |
+| View Colors | Changes every terminal and saves `view.colors` on a worker |
+| Zoom In, Zoom Out, Reset Zoom | Changes every terminal by a point and saves `font.zoom` on a worker |
+| Host Banner | Hides or shows the banner of the selected session. Enabled when the host sent one |
+| Exit | Closes the window; asks first while a session is open. `ShutdownHook` calls `IMainView.CloseNow`, which does not ask |
 | Show Log | Shows `RecentLog` and clears the warning marker |
 | Debug Log File | Opens or closes `LogFile` on a worker and saves `log.file`. The mark shows whether the file is open, so it stays clear after a failure |
 | Open Log Folder, Open Settings Folder | Creates the folder on a worker, then opens it |
@@ -32,6 +37,21 @@ A result that arrives after the window has closed is dropped.
   the counter is above 0.
 - Upkeep the user does not wait for, such as saving the theme, uses
   `Workers.TryStart` and shows no busy cursor.
+- `BusyCoverageTests` in the launcher's tests lists every place that starts a task
+  and what the user sees meanwhile.
+- `UiTasks` (`qportico-ui-avalonia`) starts the toolkit's tasks that belong to the UI
+  thread, such as the clipboard's. It logs a failure and calls back; a notice tells the
+  user when Copy fails.
+
+## Log lines for pictures
+
+| Line | Level | When |
+|---|---|---|
+| `Cannot copy or save a picture: <reason>` | WARN | The system refused the file. The reason is the system's message and can hold the path the user chose |
+| `Copying or saving a picture failed` | ERROR | Any other failure, such as a lack of memory, with the exception |
+
+Both can follow **Copy Picture** and **Save Picture As...**. A failure of the clipboard or the save dialog is a line
+of `UiTasks`.
 
 ## UI thread watchdog
 
@@ -40,8 +60,8 @@ not run after 100 ms logs a warning with the trail of UI operations, then the
 whole delay once it runs.
 
 - `UiActivity` keeps the trail: the operations in progress, outermost first, and
-  the last 8 finished. An operation is a chosen command, or the work whose result
-  is handled. .NET cannot read another thread's stack, so the trail stands in.
+  the last 8 names finished. An operation is a chosen command, a posted task, a
+  frame callback, a paint of the terminal, or a call of the clipboard. .NET cannot read another thread's stack, so the trail stands in.
 - `in the toolkit` means that no QPortico operation is in progress: the time goes
   to layout, painting or the system. A host under load reports such stalls too.
 - The launcher starts it once the first window has opened, when debug logging is
@@ -55,17 +75,42 @@ whole delay once it runs.
 | Key | Values | Default |
 |---|---|---|
 | `ui.theme` | `system`, `light`, `dark` | `system` |
+| `view.colors` | `follow` or the id of a scheme in `ColorSchemes` | `follow` |
+| `view.pictures` | `true`, `false`: show pictures that programs send. **View > Pictures** changes it, for open sessions too. Without it programs do not learn the size of a cell | `true` |
+| `keys.option.alt` | `true`, `false`: on macOS, the left Option key works as Alt in terminals. **View > Use Left Option as Alt** changes it, for open sessions too. Other systems ignore it | `false` |
+| `config.seen` | The notes about the computer's SSH configuration that were shown, as hashes; delete the line to see them again | Empty |
+| `config.allowed` | The lines of the SSH configuration without which QPortico connects and does not ask, as SHA-256 hashes. Not read from a file that another account can write; delete the line to be asked again | Empty |
+| `commands.allowed` | The `ProxyCommand` lines that start without a question, as SHA-256 hashes. Not read from a file that another account can write; delete the line to be asked again | Empty |
+| `font.family` | A fixed-width font, at most 128 characters; empty for the platform's | Empty |
+| `font.size` | 4 to 72 points; 0 for the platform's | `0` |
+| `font.zoom` | 4 to 72 points, set by the zoom commands in place of `font.size`; 0 for none | `0` |
 | `log.file` | `true`, `false` | `false` |
+| `tunnel.connections` | 8 to 1024: the most connections of a tunnel at a time | `256` |
+| `tunnel.socks.seconds` | 5 to 300: the time a SOCKS client has for its request | `30` |
+
+A new connection to a host takes the values read at the start of the program.
 
 `Load` and `Update` handle a bad file as follows:
 
 | Case | Result |
 |---|---|
 | Missing file | Defaults; the first change creates it |
-| Unknown value | That key's default, with a warning |
+| Unknown value, or a number out of its bounds | That key's default, with a warning |
 | Unknown key | Kept at the next save |
-| Unreadable file, a line without `=`, another version, or over 1 MiB | Defaults, with a warning; the next save first copies it to `qportico.conf.invalid` |
+| Unreadable file, a line without `=`, another version, or over 1 MiB | Defaults, with a warning; the next save first renames it to `qportico.conf.invalid` |
 | Failed save | A warning and a notice; the change applies until exit |
+
+A `font.family` that is proportional or not installed gives a notice and a warning at
+the start. The terminal then uses the platform's font, and the setting stays. Where a
+view offers fonts, it offers only those `IMainView.IsFixedWidth` accepts.
+
+`DriveCheck` asks once at the start whether the drives of the settings folder and
+`~/.ssh` store access rights, by `OsTraits.StoresAccess`. If not, it shows one notice
+and logs one warning.
+
+`SettingsSaver` saves a change of the view on a worker, in order, and combines
+the changes that wait. An unexpected exception is logged and shown like a failed
+save, and later changes are still saved.
 
 `Update` applies changes one after another under a lock, so two concurrent
 changes keep both.

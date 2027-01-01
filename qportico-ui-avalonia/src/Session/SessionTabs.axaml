@@ -1,0 +1,16 @@
+<UserControl
+  xmlns="https://github.com/avaloniaui"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  x:Class="QPortico.Ui.Session.SessionTabs"
+>
+  <DockPanel>
+    <ScrollViewer
+      DockPanel.Dock="Top"
+      HorizontalScrollBarVisibility="Auto"
+      VerticalScrollBarVisibility="Disabled"
+    >
+      <TabStrip x:Name="Strip" />
+    </ScrollViewer>
+    <Panel x:Name="Views" />
+  </DockPanel>
+</UserControl>

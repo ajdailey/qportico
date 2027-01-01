@@ -1,4 +1,5 @@
 using QPortico.App.I18n;
+using QPortico.App.Theme;
 
 namespace QPortico.App.Command;
 
@@ -7,7 +8,29 @@ public static class MenuTable
 {
     private static readonly IReadOnlyList<MenuGroup> _menus =
     [
-        new(UiText.MenuFile, [new MenuCommand(CommandId.Exit, UiText.CommandExit)]),
+        new(
+            UiText.MenuFile,
+            [
+                new MenuCommand(CommandId.Connect, UiText.CommandConnect),
+                new MenuCommand(CommandId.ConnectAgain, UiText.CommandConnectAgain),
+                new MenuSeparator(),
+                new MenuCommand(CommandId.CloseTab, UiText.CommandCloseTab),
+                new MenuCommand(CommandId.Exit, UiText.CommandExit),
+            ]
+        ),
+        new(
+            UiText.MenuEdit,
+            [
+                new MenuCommand(CommandId.Copy, UiText.CommandCopy),
+                new MenuCommand(CommandId.Paste, UiText.CommandPaste),
+                new MenuCommand(CommandId.SelectAll, UiText.CommandSelectAll),
+                new MenuSeparator(),
+                new MenuCommand(CommandId.CopyPicture, UiText.CommandCopyPicture),
+                new MenuCommand(CommandId.SavePicture, UiText.CommandSavePicture),
+                new MenuSeparator(),
+                new MenuCommand(CommandId.ResetTerminal, UiText.CommandResetTerminal),
+            ]
+        ),
         new(
             UiText.MenuView,
             [
@@ -31,6 +54,42 @@ public static class MenuTable
                         ),
                     ]
                 ),
+                new MenuGroup(
+                    UiText.MenuViewColors,
+                    [
+                        new MenuCommand(
+                            CommandId.ColorsFollowTheme,
+                            UiText.ColorsFollowTheme,
+                            MenuMark.Radio
+                        ),
+                        .. ColorSchemes.All.Select(scheme => new MenuCommand(
+                            scheme.Command,
+                            scheme.Name,
+                            MenuMark.Radio
+                        )),
+                    ]
+                ),
+                new MenuSeparator(),
+                new MenuCommand(CommandId.ZoomIn, UiText.CommandZoomIn),
+                new MenuCommand(CommandId.ZoomOut, UiText.CommandZoomOut),
+                new MenuCommand(CommandId.ZoomReset, UiText.CommandZoomReset),
+                new MenuSeparator(),
+                new MenuCommand(CommandId.Pictures, UiText.CommandPictures, MenuMark.Check),
+                new MenuCommand(
+                    CommandId.LeftOptionAsAlt,
+                    UiText.CommandLeftOptionAsAlt,
+                    MenuMark.Check
+                ),
+                new MenuCommand(CommandId.HostBanner, UiText.CommandHostBanner, MenuMark.Check),
+                new MenuCommand(CommandId.GoToQuestion, UiText.CommandGoToQuestion),
+                new MenuCommand(CommandId.DismissMessage, UiText.CommandDismissMessage),
+            ]
+        ),
+        new(
+            UiText.MenuWindow,
+            [
+                new MenuCommand(CommandId.NextTab, UiText.CommandNextTab),
+                new MenuCommand(CommandId.PreviousTab, UiText.CommandPreviousTab),
             ]
         ),
         new(
@@ -51,19 +110,31 @@ public static class MenuTable
         ),
     ];
 
+    /// <summary>The context menu of a terminal: the Edit menu.</summary>
+    public static IReadOnlyList<MenuEntry> TerminalMenu { get; } =
+        _menus.Single(menu => menu.Text == UiText.MenuEdit).Entries;
+
     /// <summary>Returns the menus of the menu bar.</summary>
     /// <param name="applicationMenu">
-    /// True where the system has an application menu, which then holds About and Exit; the menu bar
-    /// leaves them out, and a menu left empty with them.
+    /// True on macOS, whose application menu holds About and Exit; the menu bar leaves them out, and a menu
+    /// left empty with them. Elsewhere it leaves out the command for the Option key.
     /// </param>
     public static IReadOnlyList<MenuGroup> Menus(bool applicationMenu) =>
-        applicationMenu ? [.. _menus.Select(Trim).Where(menu => menu.Entries.Count > 0)] : _menus;
+        [
+            .. _menus
+                .Select(menu =>
+                    applicationMenu
+                        ? Without(menu, CommandId.About, CommandId.Exit)
+                        : Without(menu, CommandId.LeftOptionAsAlt)
+                )
+                .Where(menu => menu.Entries.Count > 0),
+        ];
 
-    private static MenuGroup Trim(MenuGroup menu)
+    private static MenuGroup Without(MenuGroup menu, params CommandId[] commands)
     {
         var entries = menu
             .Entries.Where(entry =>
-                entry is not MenuCommand { Command: CommandId.About or CommandId.Exit }
+                entry is not MenuCommand command || !commands.Contains(command.Command)
             )
             .ToList();
         while (entries.Count > 0 && entries[^1] is MenuSeparator)

@@ -1,5 +1,4 @@
 using System.Reflection;
-using System.Text.RegularExpressions;
 using ArchUnitNET.Domain;
 using ArchUnitNET.Fluent;
 using ArchUnitNET.Loader;
@@ -12,20 +11,26 @@ namespace QPortico.Launcher.Tests;
 /// <summary>The rules in <c>docs/architecture-rules.md</c>.</summary>
 public sealed class ArchitectureTests
 {
-    private const BindingFlags _declared =
-        BindingFlags.DeclaredOnly
-        | BindingFlags.Static
-        | BindingFlags.Instance
-        | BindingFlags.Public
-        | BindingFlags.NonPublic;
+    private static readonly Assembly _core = Shipped.Core;
 
-    private static readonly Assembly _core = typeof(Core.Util.Os.OsTraits).Assembly;
+    private static readonly Assembly _app = Shipped.App;
 
-    private static readonly Assembly _app = typeof(App.Cli.CommandLine).Assembly;
+    private static readonly Assembly _ui = Shipped.Ui;
 
-    private static readonly Assembly _ui = typeof(Ui.MainWindow).Assembly;
+    private static readonly Assembly _ssh = Shipped.Ssh;
 
-    private static readonly Assembly[] _shipped = [_core, _app, _ui, typeof(Program).Assembly];
+    private static readonly Assembly _terminal = Shipped.Terminal;
+
+    /// <summary>The replaceable parts.</summary>
+    private static readonly Assembly[] _parts = [_ssh, _terminal];
+
+    /// <summary>The libraries that only one part may use.</summary>
+    private static readonly (Assembly Part, string Library)[] _libraries =
+    [
+        (_ssh, "BouncyCastle.Cryptography"),
+    ];
+
+    private static readonly Assembly[] _shipped = Shipped.All;
 
     private static readonly Architecture _architecture = new ArchLoader()
         .LoadAssemblies(_shipped)
@@ -77,6 +82,79 @@ public sealed class ArchitectureTests
                 .ResideInNamespaceMatching(@"^QPortico\.App\.Controller(\.|$)")
         );
 
+    /// <summary>Another program can then take the folder as it is.</summary>
+    [Fact]
+    public void The_secret_field_stands_alone() =>
+        Check(
+            Types()
+                .That()
+                .ResideInNamespace("QPortico.Ui.Secrets")
+                .Should()
+                .NotDependOnAnyTypesThat()
+                .ResideInNamespaceMatching(
+                    @"^QPortico\.(?!(Core\.(Security|Util\.Os)|Ui\.Secrets)$)"
+                )
+        );
+
+    [Fact]
+    public void Sessions_do_not_depend_on_controllers() =>
+        Check(
+            Types()
+                .That()
+                .ResideInNamespaceMatching(@"^QPortico\.App\.Session(\.|$)")
+                .Should()
+                .NotDependOnAnyTypesThat()
+                .ResideInNamespaceMatching(@"^QPortico\.App\.Controller(\.|$)")
+        );
+
+    [Fact]
+    public void Only_the_launcher_references_a_part()
+    {
+        var parts = _parts.Select(part => part.GetName().Name).ToHashSet();
+
+        var references = _shipped
+            .Where(assembly => assembly != typeof(Program).Assembly)
+            .SelectMany(assembly => References(assembly).Where(parts.Contains));
+
+        Assert.Empty(references);
+    }
+
+    [Fact]
+    public void A_part_references_no_other_module_than_core()
+    {
+        var references = _parts.SelectMany(part =>
+            References(part)
+                .Where(name => name.StartsWith("QPortico.", StringComparison.Ordinal))
+                .Where(name => name != "QPortico.Core")
+        );
+
+        Assert.Empty(references);
+    }
+
+    [Fact]
+    public void A_library_is_referenced_only_by_its_part()
+    {
+        foreach (var (part, library) in _libraries)
+        {
+            // The part itself is checked too, so a renamed library does not disable the rule.
+            Assert.Equal([part], _shipped.Where(each => References(each).Contains(library)));
+        }
+    }
+
+    [Fact]
+    public void A_part_shows_no_library_type()
+    {
+        var shown = _libraries.SelectMany(entry =>
+            entry
+                .Part.GetExportedTypes()
+                .SelectMany(type => Signature(type).Select(used => (type, used)))
+                .Where(pair => pair.used.Assembly.GetName().Name == entry.Library)
+                .Select(pair => $"{pair.type} shows {pair.used}")
+        );
+
+        Assert.Empty(shown);
+    }
+
     [Fact]
     public void Only_the_os_seam_reads_the_operating_system() =>
         Check(
@@ -106,35 +184,12 @@ public sealed class ArchitectureTests
         );
 
     [Fact]
-    public void Only_the_workers_start_background_work() =>
-        CheckCalls(
-            @"^System\.(Threading\.(Tasks\.Task::Run|Tasks\.TaskFactory::StartNew|Thread::Start|ThreadPool::)|Timers\.)",
-            typeof(Core.Concurrency.Workers)
-        );
-
-    [Fact]
-    public void Nothing_blocks_on_a_task_but_the_exit() =>
-        CheckCalls(
-            @"^System\.(Threading\.Tasks\.Task(`1)?(<.*>)?::(Wait|WaitAll|WaitAny|get_Result)|Threading\.Thread::Sleep|Runtime\.CompilerServices\.TaskAwaiter(`1)?(<.*>)?::GetResult)",
-            typeof(Program).Assembly.GetType("QPortico.Launcher.Gui")!,
-            typeof(Core.Util.Os.WindowsTraits)
-        );
-
-    [Fact]
-    public void Files_are_moved_and_deleted_through_the_os_seam() =>
-        CheckCalls(
-            @"^System\.IO\.(File::(Move|Delete|Replace)|FileInfo::(MoveTo|Delete|Replace)|Directory(Info)?::(Move|MoveTo|Delete)|FileSystemInfo::Delete)$",
-            typeof(Core.Util.Os.UnixTraits),
-            typeof(Core.Util.Os.WindowsTraits)
-        );
-
-    [Fact]
     public void Native_calls_stay_in_platform_namespaces()
     {
         var outside = _shipped
             .SelectMany(assembly => assembly.GetTypes())
             .Where(type => !IsPlatformNamespace(type.Namespace))
-            .SelectMany(type => type.GetMethods(_declared))
+            .SelectMany(type => type.GetMethods(Shipped.Declared))
             .Where(method => method.Attributes.HasFlag(MethodAttributes.PinvokeImpl))
             .Select(method => $"{method.DeclaringType}.{method.Name}");
 
@@ -155,36 +210,37 @@ public sealed class ArchitectureTests
             name == "QPortico.Core.Util.Os" || name.EndsWith(".Platform", StringComparison.Ordinal)
         );
 
-    /// <summary>
-    /// Reads the calls from the compiled code, where an <c>await</c> is a state machine that calls
-    /// <c>GetResult</c> itself; those methods are skipped.
-    /// </summary>
-    private static void CheckCalls(string forbidden, params System.Type[] allowed)
-    {
-        var calls = _shipped.SelectMany(assembly =>
-        {
-            using var module = Mono.Cecil.ModuleDefinition.ReadModule(assembly.Location);
-            return module
-                .GetTypes()
-                .Where(type => allowed.All(owner => owner.FullName != Owner(type)))
-                .SelectMany(type => type.Methods)
-                .Where(method => method.HasBody && method.Name != "MoveNext")
-                .SelectMany(method =>
-                    method
-                        .Body.Instructions.Select(instruction => instruction.Operand)
-                        .OfType<Mono.Cecil.MethodReference>()
-                        .Select(call => $"{call.DeclaringType.FullName}::{call.Name}")
-                        .Where(call => Regex.IsMatch(call, forbidden))
-                        .Select(call => $"{method.FullName} calls {call}")
-                )
-                .ToList();
-        });
+    private static IEnumerable<string> References(Assembly assembly) =>
+        assembly.GetReferencedAssemblies().Select(reference => reference.Name!);
 
-        Assert.Empty(calls);
+    /// <summary>The types a caller of a public type sees, type arguments included.</summary>
+    private static IEnumerable<System.Type> Signature(System.Type type)
+    {
+        const BindingFlags all =
+            BindingFlags.Static
+            | BindingFlags.Instance
+            | BindingFlags.Public
+            | BindingFlags.NonPublic;
+        var methods = type.GetMembers(all)
+            .OfType<MethodBase>()
+            .Where(method => method.IsPublic || method.IsFamily || method.IsFamilyOrAssembly);
+        var fields = type.GetFields(all)
+            .Where(field => field.IsPublic || field.IsFamily || field.IsFamilyOrAssembly);
+        return type.GetInterfaces()
+            .Append(type.BaseType)
+            .Concat(
+                methods.SelectMany(method => method.GetParameters()).Select(p => p.ParameterType)
+            )
+            .Concat(methods.OfType<MethodInfo>().Select(method => method.ReturnType))
+            .Concat(fields.Select(field => field.FieldType))
+            .OfType<System.Type>()
+            .SelectMany(Parts);
     }
 
-    private static string Owner(Mono.Cecil.TypeDefinition type) =>
-        type.DeclaringType is null ? type.FullName : Owner(type.DeclaringType);
+    private static IEnumerable<System.Type> Parts(System.Type type) =>
+        type.HasElementType
+            ? Parts(type.GetElementType()!)
+            : type.GetGenericArguments().SelectMany(Parts).Append(type);
 
     private static void Check(IArchRule rule) => rule.Check(_architecture);
 }

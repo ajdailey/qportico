@@ -1,90 +1,60 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
+using Avalonia.Headless;
 using Avalonia.Headless.XUnit;
-using Avalonia.Interactivity;
+using Avalonia.Input;
+using Avalonia.Media.Imaging;
+using Avalonia.Platform;
 using Avalonia.Styling;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
 using QPortico.App.Command;
-using QPortico.App.Config;
-using QPortico.App.Controller;
 using QPortico.App.Log;
-using QPortico.Core.Concurrency;
-using QPortico.Core.Config;
-using QPortico.Core.Logging;
 using QPortico.Core.Util.Os;
-using QPortico.Ui.Platform;
 
 namespace QPortico.Ui.Tests;
 
 public sealed class MainWindowTests : IDisposable
 {
-    private readonly string _folder = Directory.CreateTempSubdirectory("qportico-ui-").FullName;
-    private readonly RecentLog _recent = new();
-    private readonly LogHub _logs;
-    private readonly Workers _workers;
-    private readonly MainWindow _window;
+    private readonly WindowFixture _fixture = new();
 
-    public MainWindowTests()
-    {
-        var file = new LogFile(Path.Combine(_folder, "logs"), OsTraits.Current);
-        _logs = new LogHub(TextWriter.Null, LogLevel.Warning, _recent, file);
-        _workers = new Workers(_logs.CreateLogger<Workers>());
-        _window = new MainWindow(new LinuxTraits());
-        _ = new MainController(
-            _window,
-            new AppServices(
-                _workers,
-                new AvaloniaUiDispatcher(),
-                new UiActivity(),
-                new SettingsLocation(_folder, SettingsMode.Requested),
-                new SettingsStore(_folder, OsTraits.Current, _logs.CreateLogger<SettingsStore>()),
-                _recent,
-                file,
-                _logs,
-                OsTraits.Current
-            )
-        );
-        _window.Show();
-    }
+    private MainWindow Window => _fixture.Window;
 
-    public void Dispose()
-    {
-        _window.Close();
-        Task.Run(() => _workers.CloseAsync(TestSettings.Bound)).GetAwaiter().GetResult();
-        _workers.Dispose();
-        _logs.Dispose();
-        Directory.Delete(_folder, recursive: true);
-        Application.Current!.RequestedThemeVariant = ThemeVariant.Default;
-    }
+    public void Dispose() => _fixture.Dispose();
 
     [AvaloniaFact]
-    public void The_window_opens_with_its_menus_and_empty_text()
+    public void TheWindow_opens_with_its_menus_and_empty_text()
     {
-        var menu = Assert.IsType<Menu>(_window.FindControl<Decorator>("MenuHost")!.Child);
+        var menu = Assert.IsType<Menu>(Window.FindControl<Decorator>("MenuHost")!.Child);
 
-        Assert.Equal("QPortico", _window.Title);
+        Assert.Equal("QPortico", Window.Title);
         Assert.Equal(
-            ["_File", "_View", "_Help"],
+            ["_File", "_Edit", "_View", "_Window", "_Help"],
             menu.Items.Cast<MenuItem>().Select(item => item.Header)
         );
-        Assert.Equal("No session is open.", _window.FindControl<TextBlock>("EmptyText")!.Text);
+        Assert.Equal("No session is open.", Window.FindControl<TextBlock>("EmptyText")!.Text);
     }
 
     [AvaloniaFact]
     public async Task About_opens_a_dialog_with_details_and_licenses()
     {
-        Choose(CommandId.About);
-        await Until(() => _window.OwnedWindows.Count == 1);
+        _fixture.Choose(CommandId.About);
+        await Wait.Until(() => Window.OwnedWindows.Count == 1);
 
-        var dialog = Assert.IsType<AboutDialog>(_window.OwnedWindows[0]);
+        var dialog = Assert.IsType<AboutDialog>(Window.OwnedWindows[0]);
         Assert.StartsWith("QPortico ", dialog.FindControl<TextBlock>("NameText")!.Text);
         Assert.Contains(
             "Avalonia 12.",
             dialog.FindControl<SelectableTextBlock>("DetailsText")!.Text
         );
-        Click(dialog.FindControl<Button>("LicensesButton")!);
+        dialog.UpdateLayout();
+        AccessKeys.CheckControls(dialog);
+        WindowFixture.Click(dialog.FindControl<Button>("LicensesButton")!);
 
         var licenses = Assert.IsType<TextWindow>(Assert.Single(dialog.OwnedWindows));
+        licenses.UpdateLayout();
+        AccessKeys.CheckControls(licenses);
         Assert.Contains("Apache License", licenses.FindControl<TextBox>("Body")!.Text);
         licenses.Close();
         dialog.Close();
@@ -94,9 +64,9 @@ public sealed class MainWindowTests : IDisposable
     public void Exit_closes_the_window()
     {
         var closed = false;
-        _window.Closed += (_, _) => closed = true;
+        Window.Closed += (_, _) => closed = true;
 
-        Choose(CommandId.Exit);
+        _fixture.Choose(CommandId.Exit);
 
         Assert.True(closed);
     }
@@ -104,54 +74,54 @@ public sealed class MainWindowTests : IDisposable
     [AvaloniaFact]
     public void A_theme_changes_the_application_and_moves_the_mark()
     {
-        Choose(CommandId.ThemeDark);
+        _fixture.Choose(CommandId.ThemeDark);
 
         Assert.Equal(ThemeVariant.Dark, Application.Current!.ActualThemeVariant);
-        Assert.True(Item(CommandId.ThemeDark).IsChecked);
-        Assert.False(Item(CommandId.ThemeSystem).IsChecked);
+        Assert.True(_fixture.Item(CommandId.ThemeDark).IsChecked);
+        Assert.False(_fixture.Item(CommandId.ThemeSystem).IsChecked);
     }
 
     [AvaloniaFact]
     public async Task Debug_log_file_keeps_its_mark_and_names_the_file()
     {
-        Choose(CommandId.DebugLogFile);
-        await Until(() => _window.FindControl<TextBlock>("NoticeText")!.Text is not null);
+        _fixture.Choose(CommandId.DebugLogFile);
+        await Wait.Until(() => Window.FindControl<TextBlock>("NoticeText")!.Text is not null);
 
-        Assert.True(Item(CommandId.DebugLogFile).IsChecked);
-        Assert.Contains("qportico.log", _window.FindControl<TextBlock>("NoticeText")!.Text);
+        Assert.True(_fixture.Item(CommandId.DebugLogFile).IsChecked);
+        Assert.Contains("qportico.log", Window.FindControl<TextBlock>("NoticeText")!.Text);
     }
 
     [AvaloniaFact]
     public async Task A_warning_shows_a_link_that_opens_the_log()
     {
-        var link = _window.FindControl<HyperlinkButton>("WarningLink")!;
+        var link = Window.FindControl<HyperlinkButton>("WarningLink")!;
         Assert.False(link.IsVisible);
 
-        _logs.CreateLogger("Test").LogWarning("odd");
-        await Until(() => link.IsVisible);
-        Click(link);
+        _fixture.Logs.CreateLogger("Test").LogWarning("odd");
+        await Wait.Until(() => link.IsVisible);
+        WindowFixture.Click(link);
 
-        var log = Assert.IsType<TextWindow>(Assert.Single(_window.OwnedWindows));
+        var log = Assert.IsType<TextWindow>(Assert.Single(Window.OwnedWindows));
         Assert.EndsWith("odd", log.FindControl<TextBox>("Body")!.Text);
         Assert.False(link.IsVisible);
         log.Close();
     }
 
     [AvaloniaFact]
-    public void The_busy_cursor_covers_owned_windows_and_ones_opened_meanwhile()
+    public void The_busy_cursor_covers_ownedWindows_and_ones_opened_meanwhile()
     {
-        _window.ShowText("first", "", atEnd: false);
-        _window.SetBusy(true);
-        _window.ShowText("second", "", atEnd: false);
+        Window.ShowText("first", "", atEnd: false);
+        Window.SetBusy(true);
+        Window.ShowText("second", "", atEnd: false);
 
-        Assert.NotNull(_window.Cursor);
-        Assert.All(_window.OwnedWindows, owned => Assert.Same(_window.Cursor, owned.Cursor));
+        Assert.NotNull(Window.Cursor);
+        Assert.All(Window.OwnedWindows, owned => Assert.Same(Window.Cursor, owned.Cursor));
 
-        _window.SetBusy(false);
+        Window.SetBusy(false);
 
-        Assert.Null(_window.Cursor);
-        Assert.All(_window.OwnedWindows, owned => Assert.Null(owned.Cursor));
-        foreach (var owned in _window.OwnedWindows.ToList())
+        Assert.Null(Window.Cursor);
+        Assert.All(Window.OwnedWindows, owned => Assert.Null(owned.Cursor));
+        foreach (var owned in Window.OwnedWindows.ToList())
         {
             owned.Close();
         }
@@ -160,32 +130,96 @@ public sealed class MainWindowTests : IDisposable
     [AvaloniaFact]
     public void On_macOS_the_menus_are_native_and_About_is_in_the_application_menu()
     {
-        var window = new MainWindow(new MacTraits());
+        var window = new MainWindow(new MacTraits(), new UiActivity(), NullLoggerFactory.Instance);
 
         Assert.Null(window.FindControl<Decorator>("MenuHost")!.Child);
-        Assert.Equal(["View", "Help"], Labels(NativeMenu.GetMenu(window)!));
+        Assert.Equal(
+            ["File", "Edit", "View", "Window", "Help"],
+            Labels(NativeMenu.GetMenu(window)!)
+        );
         Assert.Equal(["About QPortico"], Labels(NativeMenu.GetMenu(Application.Current!)!));
+        var zoom = NativeMenu
+            .GetMenu(window)!
+            .Items.OfType<NativeMenuItem>()
+            .SelectMany(item => item.Menu!.Items.OfType<NativeMenuItem>())
+            .Single(item => item.Header == "Zoom In");
+        Assert.Equal(new KeyGesture(Key.OemPlus, KeyModifiers.Meta), zoom.Gesture);
+    }
+
+    /// <summary>
+    /// Windows takes the size it needs, 20 and 40 pixels at a scale of 125 %. X11 gets one picture, the largest the file has, and the
+    /// window manager scales it.
+    /// </summary>
+    [AvaloniaFact]
+    public void The_icon_file_has_every_small_size_and_loads_as_its_largest_picture()
+    {
+        var file = new Uri("avares://QPortico.Ui.Avalonia/icons/qportico.ico");
+        using var stream = AssetLoader.Open(file);
+        using var reader = new BinaryReader(stream);
+        reader.ReadInt32();
+        var sizes = new int[reader.ReadInt16()];
+        for (var index = 0; index < sizes.Length; index++)
+        {
+            // 0 stands for 256. An entry has 16 bytes, the width first.
+            sizes[index] = reader.ReadByte() is var width and not 0 ? width : 256;
+            reader.ReadBytes(15);
+        }
+        using var again = AssetLoader.Open(file);
+        using var picture = new Bitmap(again);
+
+        Assert.Equal([16, 20, 24, 32, 40, 48, 64, 128, 256], sizes);
+        Assert.Equal(new PixelSize(256, 256), picture.PixelSize);
+    }
+
+    [AvaloniaFact]
+    public void The_built_menus_have_access_keys_and_the_shortcuts_of_the_table()
+    {
+        var keymap = Keymap.Defaults(mac: false);
+        var menu = Assert.IsType<Menu>(Window.FindControl<Decorator>("MenuHost")!.Child);
+
+        AccessKeys.Check(menu.Items.OfType<MenuItem>());
+        Assert.Equal("Ctrl+=", _fixture.Item(CommandId.ZoomIn).Keys);
+        Assert.Equal("Ctrl+Shift+C", _fixture.Item(CommandId.Copy).Keys);
+        foreach (var command in keymap.Bindings.Select(binding => binding.Command))
+        {
+            Assert.Equal(keymap.MenuText(command), _fixture.Item(command).Keys);
+        }
+    }
+
+    [AvaloniaFact]
+    public async Task On_macOS_Option_shows_no_access_keys_and_Cmd_runs_the_shortcuts()
+    {
+        using var mac = new WindowFixture(new MacTraits());
+        var (shell, _) = await mac.Open();
+        mac.Window.KeyPressQwerty(PhysicalKey.AltLeft, RawInputModifiers.None);
+        mac.Window.KeyReleaseQwerty(PhysicalKey.AltLeft, RawInputModifiers.None);
+
+        Assert.False(mac.Window.GetValue(AccessText.ShowAccessKeyProperty));
+        Assert.True(mac.Terminal.IsFocused);
+        mac.Window.KeyPressQwerty(PhysicalKey.W, RawInputModifiers.Meta);
+        Assert.Null(mac.Window.SelectedSession);
+        Assert.Equal("", shell.Input);
+    }
+
+    [AvaloniaFact]
+    public async Task On_macOS_the_View_menu_has_the_setting_of_the_left_Option_key()
+    {
+        using var mac = new WindowFixture(new MacTraits());
+        var item = NativeMenu
+            .GetMenu(mac.Window)!
+            .Items.OfType<NativeMenuItem>()
+            .SelectMany(menu => menu.Menu!.Items.OfType<NativeMenuItem>())
+            .Single(item => item.Header == "Use Left Option as Alt");
+        await mac.Open();
+        Assert.False(item.IsChecked);
+        Assert.False(mac.Terminal.LeftOptionAsAlt);
+
+        ((INativeMenuItemExporterEventsImplBridge)item).RaiseClicked();
+
+        Assert.True(item.IsChecked);
+        Assert.True(mac.Terminal.LeftOptionAsAlt);
     }
 
     private static IEnumerable<string?> Labels(NativeMenu menu) =>
         menu.Items.OfType<NativeMenuItem>().Select(item => item.Header);
-
-    private static async Task Until(Func<bool> condition)
-    {
-        var end = DateTime.UtcNow + TestSettings.Bound;
-        while (!condition())
-        {
-            Assert.True(DateTime.UtcNow < end, "The window did not change in time");
-            await Task.Delay(10);
-        }
-    }
-
-    private static void Click(Button button) =>
-        button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-
-    private MenuItem Item(CommandId command) =>
-        Assert.IsType<WindowMenuBar>(_window.MenuBar).Item(command);
-
-    private void Choose(CommandId command) =>
-        Item(command).RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
 }

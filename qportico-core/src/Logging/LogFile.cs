@@ -1,4 +1,5 @@
 using System.Text;
+using QPortico.Core.IO;
 using QPortico.Core.Util.Os;
 
 namespace QPortico.Core.Logging;
@@ -51,7 +52,7 @@ public sealed class LogFile(string folder, OsTraits os, long maxBytes = LogFile.
             }
             catch (IOException) when (File.Exists(path))
             {
-                path = Path.Combine(folder, $"qportico-{Environment.ProcessId}.log");
+                path = SafePath.Child(folder, $"qportico-{Environment.ProcessId}.log", os);
                 _stream = OpenAppend(path);
             }
             _path = path;
@@ -90,8 +91,12 @@ public sealed class LogFile(string folder, OsTraits os, long maxBytes = LogFile.
                 }
                 _stream.Write(bytes);
             }
-            catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+            catch (Exception e)
+                when (e is IOException or UnauthorizedAccessException or ArgumentOutOfRangeException
+                )
             {
+                // Logging it would come back here. The last kind is what .NET throws when the system limits
+                // the size of a file.
                 Close();
             }
         }
@@ -115,18 +120,17 @@ public sealed class LogFile(string folder, OsTraits os, long maxBytes = LogFile.
         _stream = OpenAppend(_path!);
     }
 
+    /// <summary>A link out of the folder is refused: the log would write to a file somebody else has chosen.</summary>
     private FileStream OpenAppend(string path) =>
-        new(
-            path,
-            os.OwnerOnly(
-                new FileStreamOptions
-                {
-                    Mode = FileMode.Append,
-                    Access = FileAccess.Write,
-                    Share = os.SingleWriter,
-                    BufferSize = 0,
-                }
-            )
+        os.OpenOwnerOnly(
+            SafePath.Child(folder, Path.GetFileName(path), os),
+            new FileStreamOptions
+            {
+                Mode = FileMode.Append,
+                Access = FileAccess.Write,
+                Share = os.SingleWriter,
+                BufferSize = 0,
+            }
         );
 
     private void Prune()
@@ -140,7 +144,7 @@ public sealed class LogFile(string folder, OsTraits os, long maxBytes = LogFile.
             try
             {
                 // An open that shares nothing fails while a process writes the file.
-                new FileStream(path, FileMode.Open, FileAccess.ReadWrite, FileShare.None).Dispose();
+                os.OpenExisting(path, FileAccess.ReadWrite, FileShare.None).Dispose();
                 os.DeleteFile(path, TimeSpan.Zero);
             }
             catch (Exception e) when (e is IOException or UnauthorizedAccessException)

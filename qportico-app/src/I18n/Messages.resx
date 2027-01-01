@@ -34,24 +34,32 @@
     <value>No session is open.</value>
   </data>
   <data name="CliUsage" xml:space="preserve">
-    <value>Usage: qportico [options]
+    <value>Usage: qportico [options] [destination]
+
+Destination: [user@]host[:port], for example user@host.example or
+user@[2001:db8::1]:2222, opens a session. What you leave out comes from
+~/.ssh/config; without it, your user name on this computer and port 22.
 
 Options:
   -h, --help            Show this help and exit
   -v, --version         Show the version and exit
   -d, --debug &lt;level&gt;   Log to standard error at this level: error, warn, info,
-                        debug or trace, or 1 (info) to 3 (trace)
+                        debug or trace, or 1 (info) to 3 (trace).
+                        The default is warn
   -l, --log             Write the debug log file for this run
       --settings &lt;dir&gt;  Keep the settings in this folder</value>
   </data>
   <data name="CliUnknownOption" xml:space="preserve">
-    <value>Unknown option: {0}</value>
+    <value>Unknown option: {0}
+For the options, run: qportico --help</value>
   </data>
   <data name="CliMissingValue" xml:space="preserve">
-    <value>Option {0} needs a value</value>
+    <value>Option {0} needs a value
+For the options, run: qportico --help</value>
   </data>
   <data name="CliUnexpectedArgument" xml:space="preserve">
-    <value>Unexpected argument: {0}</value>
+    <value>Unexpected argument: {0}
+For the options, run: qportico --help</value>
   </data>
   <data name="MenuView" xml:space="preserve">
     <value>_View</value>
@@ -95,6 +103,9 @@ Options:
   <data name="CommandAbout" xml:space="preserve">
     <value>_About QPortico</value>
   </data>
+  <data name="MacQuit" xml:space="preserve">
+    <value>Quit QPortico</value>
+  </data>
   <data name="AboutCopyright" xml:space="preserve">
     <value>Copyright 2026 Adam Dailey</value>
   </data>
@@ -135,7 +146,7 @@ Options:
     <value>No log lines yet.</value>
   </data>
   <data name="StatusWarnings" xml:space="preserve">
-    <value>Warnings</value>
+    <value>Wa_rnings</value>
   </data>
   <data name="StatusWarningsTip" xml:space="preserve">
     <value>New warnings in the log; click to show it</value>
@@ -159,21 +170,922 @@ Options:
     <value>Debug log file closed</value>
   </data>
   <data name="NoticeLogFileFailed" xml:space="preserve">
-    <value>Cannot open the debug log file: {0}</value>
+    <value>Cannot open the debug log file. For the reason, see Help &gt; Show Log.</value>
   </data>
   <data name="NoticeFolderFailed" xml:space="preserve">
-    <value>Cannot open {0}: {1}</value>
+    <value>Cannot open {0}. For the reason, see Help &gt; Show Log.</value>
   </data>
   <data name="NoticeNotOpened" xml:space="preserve">
-    <value>No application opened {0}</value>
+    <value>No application opened {0}. Open it yourself in a browser or file manager.</value>
   </data>
   <data name="NoticeIssueDetails" xml:space="preserve">
-    <value>Version and system details copied for the issue report</value>
+    <value>Version and system details copied, with the path of your settings folder. Remove what others must not see, then paste them into the issue.</value>
   </data>
   <data name="NoticeNotSaved" xml:space="preserve">
-    <value>Cannot save the settings; Show Log has the reason</value>
+    <value>Cannot save the settings. The change applies until QPortico closes. For the reason, see Help &gt; Show Log.</value>
+  </data>
+  <data name="NoticeNotCopied" xml:space="preserve">
+    <value>Cannot copy to the clipboard. For the reason, see Help &gt; Show Log.</value>
   </data>
   <data name="CliBadLevel" xml:space="preserve">
-    <value>Unknown log level: {0}</value>
+    <value>Unknown log level: {0}
+Use error, warn, info, debug or trace, or 1 (info), 2 (debug) or 3 (trace).
+For the options, run: qportico --help</value>
+  </data>
+  <data name="MenuEdit" xml:space="preserve">
+    <value>_Edit</value>
+  </data>
+  <data name="MenuWindow" xml:space="preserve">
+    <value>_Window</value>
+  </data>
+  <data name="MenuViewColors" xml:space="preserve">
+    <value>View _Colors</value>
+  </data>
+  <data name="CommandConnect" xml:space="preserve">
+    <value>_Connect...</value>
+  </data>
+  <data name="CommandConnectAgain" xml:space="preserve">
+    <value>Connect _Again</value>
+  </data>
+  <data name="CommandCloseTab" xml:space="preserve">
+    <value>C_lose Tab</value>
+  </data>
+  <data name="CommandCopy" xml:space="preserve">
+    <value>_Copy</value>
+  </data>
+  <data name="CommandPaste" xml:space="preserve">
+    <value>_Paste</value>
+  </data>
+  <data name="CommandSelectAll" xml:space="preserve">
+    <value>Select _All</value>
+  </data>
+  <data name="CommandZoomIn" xml:space="preserve">
+    <value>Zoom _In</value>
+  </data>
+  <data name="CommandZoomOut" xml:space="preserve">
+    <value>Zoom _Out</value>
+  </data>
+  <data name="CommandZoomReset" xml:space="preserve">
+    <value>Reset _Zoom</value>
+  </data>
+  <data name="CommandGoToQuestion" xml:space="preserve">
+    <value>Go to _Question</value>
+  </data>
+  <data name="CommandDismissMessage" xml:space="preserve">
+    <value>Dismiss _Message</value>
+  </data>
+  <data name="CommandHostBanner" xml:space="preserve">
+    <value>_Host Banner</value>
+  </data>
+  <data name="CommandPictures" xml:space="preserve">
+    <value>_Pictures</value>
+  </data>
+  <data name="CommandLeftOptionAsAlt" xml:space="preserve">
+    <value>Use _Left Option as Alt</value>
+  </data>
+  <data name="CommandNextTab" xml:space="preserve">
+    <value>_Next Tab</value>
+  </data>
+  <data name="CommandPreviousTab" xml:space="preserve">
+    <value>_Previous Tab</value>
+  </data>
+  <data name="ColorsFollowTheme" xml:space="preserve">
+    <value>_Follow theme</value>
+  </data>
+  <data name="ColorsLight" xml:space="preserve">
+    <value>_Light</value>
+  </data>
+  <data name="ColorsDark" xml:space="preserve">
+    <value>_Dark</value>
+  </data>
+  <data name="ColorsSandstone" xml:space="preserve">
+    <value>_Sandstone</value>
+  </data>
+  <data name="ColorsNightwater" xml:space="preserve">
+    <value>_Nightwater</value>
+  </data>
+  <data name="ColorsGardenLight" xml:space="preserve">
+    <value>_Garden Light</value>
+  </data>
+  <data name="ColorsGardenDark" xml:space="preserve">
+    <value>Garden Dar_k</value>
+  </data>
+  <data name="ColorsLegalPad" xml:space="preserve">
+    <value>L_egal Pad</value>
+  </data>
+  <data name="ColorsPaper" xml:space="preserve">
+    <value>_Paper</value>
+  </data>
+  <data name="ColorsMidnight" xml:space="preserve">
+    <value>_Midnight</value>
+  </data>
+  <data name="ColorsPhosphor" xml:space="preserve">
+    <value>P_hosphor</value>
+  </data>
+  <data name="ColorsGraphite" xml:space="preserve">
+    <value>G_raphite</value>
+  </data>
+  <data name="CliBadDestination" xml:space="preserve">
+    <value>Not a host to connect to: {0}
+Use [user@]host[:port], for example user@host.example:2222
+For the options, run: qportico --help</value>
+  </data>
+  <data name="WindowTitle" xml:space="preserve">
+    <value>{0} - QPortico</value>
+  </data>
+  <data name="ButtonCancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="ButtonConnect" xml:space="preserve">
+    <value>_Connect</value>
+  </data>
+  <data name="ButtonConnectOnce" xml:space="preserve">
+    <value>Connect _Once</value>
+  </data>
+  <data name="ButtonConnectAgain" xml:space="preserve">
+    <value>Connect _Again</value>
+  </data>
+  <data name="ButtonCloseTab" xml:space="preserve">
+    <value>Close _Tab</value>
+  </data>
+  <data name="ButtonCloseWindow" xml:space="preserve">
+    <value>Close _Window</value>
+  </data>
+  <data name="ButtonDismiss" xml:space="preserve">
+    <value>_Dismiss</value>
+  </data>
+  <data name="ButtonAllowQuestions" xml:space="preserve">
+    <value>Allow Questions Again</value>
+  </data>
+  <data name="ButtonShowOutput" xml:space="preserve">
+    <value>_Show Output</value>
+  </data>
+  <data name="ButtonLogIn" xml:space="preserve">
+    <value>_Log In</value>
+  </data>
+  <data name="ButtonPaste" xml:space="preserve">
+    <value>_Paste</value>
+  </data>
+  <data name="ButtonSkipKey" xml:space="preserve">
+    <value>_Skip Key</value>
+  </data>
+  <data name="ButtonTrust" xml:space="preserve">
+    <value>_Trust and Connect</value>
+  </data>
+  <data name="ConnectTitle" xml:space="preserve">
+    <value>Connect</value>
+  </data>
+  <data name="ConnectHost" xml:space="preserve">
+    <value>_Host:</value>
+  </data>
+  <data name="ConnectUser" xml:space="preserve">
+    <value>_User:</value>
+  </data>
+  <data name="ConnectHint" xml:space="preserve">
+    <value>Without a user or port, ~/.ssh/config decides, or your user name on this computer and port 22.</value>
+  </data>
+  <data name="ConnectPort" xml:space="preserve">
+    <value>_Port:</value>
+  </data>
+  <data name="ConnectBadHost" xml:space="preserve">
+    <value>Enter a host, for example host.example or user@host.example:2222.</value>
+  </data>
+  <data name="ConnectBadUser" xml:space="preserve">
+    <value>The user name has a control character, such as a tab. Delete the name and type it again.</value>
+  </data>
+  <data name="ConnectBadPort" xml:space="preserve">
+    <value>Enter a port from 1 to 65535.</value>
+  </data>
+  <data name="CloseWindowTitle" xml:space="preserve">
+    <value>Close QPortico</value>
+  </data>
+  <data name="CloseWindowText" xml:space="preserve">
+    <value>Sessions still open: {0}. Closing the window ends them.</value>
+  </data>
+  <data name="SessionConnecting" xml:space="preserve">
+    <value>Connecting to {0}...</value>
+  </data>
+  <data name="SessionEnded" xml:space="preserve">
+    <value>The session has ended. Press Enter to connect again.</value>
+  </data>
+  <data name="SessionEndedStatus" xml:space="preserve">
+    <value>The session has ended with status {0}. Press Enter to connect again.</value>
+  </data>
+  <data name="SessionEndedSignal" xml:space="preserve">
+    <value>The session was ended by signal {0}. Press Enter to connect again.</value>
+  </data>
+  <data name="SessionLost" xml:space="preserve">
+    <value>The connection was lost. Press Enter to connect again.</value>
+  </data>
+  <data name="SessionJumpHostLost" xml:space="preserve">
+    <value>The connection to the jump host {0} was lost, and the one to {1} with it. Press Enter to connect again.</value>
+  </data>
+  <data name="SessionCanceled" xml:space="preserve">
+    <value>Not connected. Press Enter to connect again.</value>
+  </data>
+  <data name="SessionBroken" xml:space="preserve">
+    <value>The terminal stopped after an error. Close this tab and connect again. For the reason, see Help &gt; Show Log.</value>
+  </data>
+  <data name="SessionClassical" xml:space="preserve">
+    <value>This connection is not protected against future quantum computers: the host agreed only to {0}. Someone who records it now could decrypt it later. Ask the administrator of the host to update the SSH server.</value>
+  </data>
+  <data name="SessionReadableKeyFile" xml:space="preserve">
+    <value>Other accounts on this computer can read your private key. Change the permissions of the file so that only you can read it, or make a new key:
+{0}</value>
+  </data>
+  <data name="SessionHostNotRemembered" xml:space="preserve">
+    <value>The key of this host was not remembered, so QPortico asks about it again next time. Check that you can write to the file below. For the reason, see Help &gt; Show Log.
+{0}</value>
+  </data>
+  <data name="SessionHostNotRememberedNoFile" xml:space="preserve">
+    <value>The key of this host was not remembered, so QPortico asks about it again next time. Your SSH configuration has UserKnownHostsFile none for this host. To remember the key, remove that line or name a file in it.</value>
+  </data>
+  <data name="SessionHostKeyReplaced" xml:space="preserve">
+    <value>The key of this host has CHANGED. QPortico connected because a certificate authority from your known hosts vouches for the new key:
+{0} {1}
+The line with the old key is still in your known-hosts file, usually ~/.ssh/known_hosts. If the change is right, remove it, and QPortico connects without this message.</value>
+  </data>
+  <data name="SessionWeak" xml:space="preserve">
+    <value>This connection uses weak algorithms: {0}. Someone on the network could have a better chance to read or change it. Ask the administrator of the host to update the SSH server or its key.</value>
+  </data>
+  <data name="SessionClassicalWeak" xml:space="preserve">
+    <value>This connection is not protected against future quantum computers: the host agreed only to {0}. It also uses weak algorithms: {1}. Someone on the network could have a better chance to read or change it. Ask the administrator of the host to update the SSH server or its key.</value>
+  </data>
+  <data name="WeakHostKeySize" xml:space="preserve">
+    <value>RSA host key with only {0} bits</value>
+  </data>
+  <data name="SessionJumpClassical" xml:space="preserve">
+    <value>The connection to the jump host {0} is not protected against future quantum computers: the host agreed only to {1}. Someone who records it now could decrypt your login there later, and see where you connect to. Ask the administrator of the jump host to update the SSH server.</value>
+  </data>
+  <data name="SessionJumpWeak" xml:space="preserve">
+    <value>The connection to the jump host {0} uses weak algorithms: {1}. Your login there and the names of the hosts behind it are less safe. Ask the administrator of the jump host to update the SSH server or its key.</value>
+  </data>
+  <data name="SessionJumpClassicalWeak" xml:space="preserve">
+    <value>The connection to the jump host {0} is not protected against future quantum computers: the host agreed only to {1}. It also uses weak algorithms: {2}. Your login there and the names of the hosts behind it are less safe. Ask the administrator of the jump host to update the SSH server or its key.</value>
+  </data>
+  <data name="SessionJumpKeyReplaced" xml:space="preserve">
+    <value>The key of the jump host {2} has CHANGED. QPortico connected because a certificate authority from your known hosts vouches for the new key:
+{0} {1}
+The line with the old key is still in your known-hosts file, usually ~/.ssh/known_hosts. If the change is right, remove it, and QPortico connects without this message.</value>
+  </data>
+  <data name="SessionRevocationIgnored" xml:space="preserve">
+    <value>Line {0} of this file revokes a key of a type that QPortico does not know, so it has no effect. Correct the line if the type is misspelled:
+{1}</value>
+  </data>
+  <data name="SessionMarkerIgnored" xml:space="preserve">
+    <value>Line {0} of this file begins with a marker that QPortico does not know, so it has no effect. Correct the line if it was meant to revoke a key with @revoked:
+{1}</value>
+  </data>
+  <data name="SessionPictureArriving" xml:space="preserve">
+    <value>A picture is arriving. No other output shows until it is complete. To drop it and see the output that follows, select Show Output.</value>
+  </data>
+  <data name="SessionAgentPaused" xml:space="preserve">
+    <value>Requests of this host for signatures by your SSH agent are refused for {0} minutes, because you did not allow the last ones. To be asked again now, select Allow Questions Again.</value>
+  </data>
+  <data name="SessionOutputHidden" xml:space="preserve">
+    <value>The program sent the start of a control sequence without its end, which hides the output. To see the output that follows, select Show Output.</value>
+  </data>
+  <data name="SessionTunnels" xml:space="preserve">
+    <value>Tunnels of your SSH configuration:
+{0}</value>
+  </data>
+  <data name="SessionTunnelsForOthers" xml:space="preserve">
+    <value>WARNING: other computers can use these tunnels of your SSH configuration, and reach through them what they lead to. To limit a tunnel, remove the address before the port in its line:
+{0}</value>
+  </data>
+  <data name="SessionTunnelsFailed" xml:space="preserve">
+    <value>These tunnels of your SSH configuration did not open. For the reason, see Help &gt; Show Log.
+{0}</value>
+  </data>
+  <data name="TunnelLocal" xml:space="preserve">
+    <value>{0} on this computer, to {1} from the host</value>
+  </data>
+  <data name="TunnelRemote" xml:space="preserve">
+    <value>{0} on the host, to {1} from this computer</value>
+  </data>
+  <data name="TunnelDynamic" xml:space="preserve">
+    <value>{0} on this computer, a SOCKS proxy over the host</value>
+  </data>
+  <data name="ListMore" xml:space="preserve">
+    <value>... and {0} more. See Help &gt; Show Log.</value>
+  </data>
+  <data name="SessionConfigNotes" xml:space="preserve">
+    <value>QPortico does not use these lines of your SSH configuration:
+{0}</value>
+  </data>
+  <data name="ConfigPlace" xml:space="preserve">
+    <value>{0}, line {1}</value>
+  </data>
+  <data name="ConfigNoteNotUsed" xml:space="preserve">
+    <value>{0}: {1} is not supported</value>
+  </data>
+  <data name="ConfigNoteUnknown" xml:space="preserve">
+    <value>{0}: {1} is not known</value>
+  </data>
+  <data name="ConfigNoteCommand" xml:space="preserve">
+    <value>{0}: Match with exec never applies, because QPortico does not run the command</value>
+  </data>
+  <data name="ConfigNoteVersion" xml:space="preserve">
+    <value>{0}: Match with version never applies</value>
+  </data>
+  <data name="ConfigNoteUnusable" xml:space="preserve">
+    <value>{0}: {1} needs something that QPortico does not have, such as a variable that is not set</value>
+  </data>
+  <data name="ConfigDamaged" xml:space="preserve">
+    <value>QPortico did not connect to {0}, because it cannot use a line of your SSH configuration. Correct the line. For the reason, see Help &gt; Show Log.
+{1}</value>
+  </data>
+  <data name="ConfigUnreadable" xml:space="preserve">
+    <value>QPortico did not connect to {0}, because it cannot read a file or folder of your SSH configuration. Check its permissions, and that a file is plain text in UTF-8. For the reason, see Help &gt; Show Log.
+{1}</value>
+  </data>
+  <data name="ConfigForeignOwner" xml:space="preserve">
+    <value>QPortico did not connect to {0}, because this file of your SSH configuration belongs to another account. Whoever owns it could send you to another host. Replace it with a file of your own, or ask the administrator of this computer:
+{1}</value>
+  </data>
+  <data name="ConfigOtherWriters" xml:space="preserve">
+    <value>QPortico did not connect to {0}, because other accounts can change this file of your SSH configuration and could send you to another host. Change its permissions so that only you can write it:
+{1}</value>
+  </data>
+  <data name="ConfigTooMuch" xml:space="preserve">
+    <value>QPortico did not connect to {0}, because your SSH configuration is too large or too deeply nested. Shorten it, or remove Include lines. For the reason, see Help &gt; Show Log.
+{1}</value>
+  </data>
+  <data name="ConfigRefused" xml:space="preserve">
+    <value>QPortico did not connect to {0}, because your SSH configuration refuses it ({1}). It says: {2}</value>
+  </data>
+  <data name="ConfigNotAllowed" xml:space="preserve">
+    <value>QPortico did not connect to {0}, because you chose not to connect without these lines of your SSH configuration:
+{1}
+Correct a misspelled keyword. For the other lines, write the settings of this host in a Host block at the top of the file. Then connect again.</value>
+  </data>
+  <data name="CommandNeedsShell" xml:space="preserve">
+    <value>QPortico did not connect to {0}. The ProxyCommand for it has a sign for a shell, such as | or $, and QPortico starts programs without one. Remove the sign or, on Linux and macOS, put the command between the quotation marks of sh -c '...':
+{1}</value>
+  </data>
+  <data name="CommandUnfinished" xml:space="preserve">
+    <value>QPortico did not connect to {0}. The ProxyCommand for it has a quotation mark without a second one, or a backslash at the end. Correct the line:
+{1}</value>
+  </data>
+  <data name="CommandDamaged" xml:space="preserve">
+    <value>QPortico did not connect to {0}. The ProxyCommand for it has a control character or an unknown % sign. Write %% for a percent sign:
+{1}</value>
+  </data>
+  <data name="CommandNoProgram" xml:space="preserve">
+    <value>QPortico did not connect to {0}. The ProxyCommand for it must start with the name of a program, without a % value:
+{1}</value>
+  </data>
+  <data name="CommandUnsafeValue" xml:space="preserve">
+    <value>QPortico did not connect to {0}. The host or user name is not safe in its ProxyCommand. Use a name of the letters A to Z, digits, dots, hyphens and underscores that starts with a letter or digit, or write the name into the line in place of %h, %n or %r:
+{1}</value>
+  </data>
+  <data name="CommandTooLong" xml:space="preserve">
+    <value>QPortico did not connect to {0}. The ProxyCommand for it is longer than 4,096 characters, with its values. Put the command into a script, and start the script in the line:
+{1}</value>
+  </data>
+  <data name="CommandNotFound" xml:space="preserve">
+    <value>QPortico did not connect to {0}. The program of its ProxyCommand was not found. Install it, or write its full path:
+{1}</value>
+  </data>
+  <data name="CommandBatchFile" xml:space="preserve">
+    <value>QPortico did not connect to {0}. Its ProxyCommand starts a .bat or .cmd file, which cannot get its arguments safely. Name an .exe file instead:
+{1}</value>
+  </data>
+  <data name="ProtectionHybrid" xml:space="preserve">
+    <value>Post-quantum protection: {0}</value>
+  </data>
+  <data name="ProtectionClassical" xml:space="preserve">
+    <value>No post-quantum protection: {0}</value>
+  </data>
+  <data name="ProtectionCertificate" xml:space="preserve">
+    <value>{0}. Host certificate by {1}: {2}</value>
+  </data>
+  <data name="FailureUnreachable" xml:space="preserve">
+    <value>Cannot reach {0}. Check the name, the port and the network.</value>
+  </data>
+  <data name="FailureProxyUnreachable" xml:space="preserve">
+    <value>Cannot reach the proxy {0}. Check its name, its port and the network.</value>
+  </data>
+  <data name="FailureProxyTimedOut" xml:space="preserve">
+    <value>The proxy {0} did not answer within {1} s. Check its kind and its port.</value>
+  </data>
+  <data name="FailureProxyRefused" xml:space="preserve">
+    <value>The proxy {0} did not connect to {1}. {2}</value>
+  </data>
+  <data name="FailureProxyNotUnderstood" xml:space="preserve">
+    <value>{0} does not answer as a proxy of this kind. Check the kind and the port of the proxy.</value>
+  </data>
+  <data name="FailureProxyCertificate" xml:space="preserve">
+    <value>QPortico cannot accept the certificate of the proxy {0}. It did not connect and sent no password.</value>
+  </data>
+  <data name="ProxyCertificateAuthority" xml:space="preserve">
+    <value>No authority this computer trusts has issued it. If your company has an authority of its own, its certificate has to be among the trusted ones of this computer; ask the administrator.</value>
+  </data>
+  <data name="ProxyCertificateName" xml:space="preserve">
+    <value>It is not for the name you entered: no subjectAltName in it matches. Someone may be posing as the proxy. Ask its administrator, and enter another name only if the administrator gives it to you.</value>
+  </data>
+  <data name="ProxyCertificateNoName" xml:space="preserve">
+    <value>It does not name the proxy in the field subjectAltName, where QPortico needs the name. Ask the administrator of the proxy for a new certificate.</value>
+  </data>
+  <data name="ProxyCertificateTime" xml:space="preserve">
+    <value>It has expired or is not valid yet. Check the clock of this computer. If the clock is right, ask the administrator of the proxy for a new certificate.</value>
+  </data>
+  <data name="ProxyCertificateOther" xml:space="preserve">
+    <value>The system found another fault in it. Ask the administrator of the proxy. For the reason, see Help &gt; Show Log.</value>
+  </data>
+  <data name="ProxyCertificateMore" xml:space="preserve">
+    <value>More is wrong with it. The system does not say what. Ask the administrator of the proxy.</value>
+  </data>
+  <data name="AskProxyPasswordTlsHint" xml:space="preserve">
+    <value>The connection to the proxy is encrypted, and this computer accepts its certificate. The proxy gets the password itself.</value>
+  </data>
+  <data name="AskProxyPasswordTlsDigestHint" xml:space="preserve">
+    <value>The connection to the proxy is encrypted, and this computer accepts its certificate. The proxy gets only a digest of the password, but can use it to guess a weak password.</value>
+  </data>
+  <data name="FailureProxyPassword" xml:space="preserve">
+    <value>The password for the proxy {0} is empty or too long. This kind of proxy allows at most {1} bytes. QPortico did not send it. Connect again and enter another one.</value>
+  </data>
+  <data name="FailureProxyNotProven" xml:space="preserve">
+    <value>The proxy {0} could not prove that it knows your password. It may be a false one, so QPortico did not connect. Ask the administrator of the proxy before you try again.</value>
+  </data>
+  <data name="FailureProxyLoginRefused" xml:space="preserve">
+    <value>The proxy {0} did not accept the login. Check the user name and password for the proxy.</value>
+  </data>
+  <data name="FailureProxyNoUser" xml:space="preserve">
+    <value>The proxy {0} wants a login. Enter a user name for the proxy, then connect again.</value>
+  </data>
+  <data name="FailureProxyOtherLogins" xml:space="preserve">
+    <value>The proxy {0} takes only logins that QPortico does not have: {1}. Ask its administrator for a login with a user name and password (Digest or Basic).</value>
+  </data>
+  <data name="FailureProxyOtherLogin" xml:space="preserve">
+    <value>The proxy {0} takes only a login that QPortico does not have. Ask its administrator for a login with a user name and password.</value>
+  </data>
+  <data name="ProxyNoAnswer" xml:space="preserve">
+    <value>It closed the connection without an answer. Check the kind and the port of the proxy. If they are right, ask its administrator.</value>
+  </data>
+  <data name="ProxyAnswer" xml:space="preserve">
+    <value>Its answer: {0}</value>
+  </data>
+  <data name="ProxyNotAllowed" xml:space="preserve">
+    <value>Its rules do not allow this host or port. Ask its administrator to allow it.</value>
+  </data>
+  <data name="ProxyHostUnreachable" xml:space="preserve">
+    <value>It cannot reach the host. Check the name of the host.</value>
+  </data>
+  <data name="ProxyHostRefused" xml:space="preserve">
+    <value>Nothing answers there. Check the port of the host.</value>
+  </data>
+  <data name="AskProxyPasswordTitle" xml:space="preserve">
+    <value>Password for the proxy {0}</value>
+  </data>
+  <data name="AskProxyPasswordText" xml:space="preserve">
+    <value>The proxy {0} asks for the password of the user {1}. This is not the password of the SSH host.</value>
+  </data>
+  <data name="AskProxyPasswordHint" xml:space="preserve">
+    <value>The password goes to the proxy without encryption. Anyone on the network between you and the proxy can read it.</value>
+  </data>
+  <data name="AskProxyPasswordDigestHint" xml:space="preserve">
+    <value>The password itself does not go over the network, only a digest of it. The connection to the proxy is not encrypted: anyone between you and the proxy can read the digest and use it to guess a weak password.</value>
+  </data>
+  <data name="AskProxyPasswordNoDigest" xml:space="preserve">
+    <value>Before, the proxy asked for a digest of the password only. Now it wants the password itself. Someone on the network can cause this. If you do not expect it, cancel and ask the administrator.</value>
+  </data>
+  <data name="AskProxyPasswordTlsNoDigest" xml:space="preserve">
+    <value>Before, the proxy asked for a digest of the password only. Now it wants the password itself. If you do not expect it, cancel and ask the administrator.</value>
+  </data>
+  <data name="AskProxyPasswordBesideDigest" xml:space="preserve">
+    <value>The proxy also takes a digest of the password, but offers it in a form that QPortico cannot use. So it gets the password itself. Someone on the network can cause this. If you do not expect it, cancel and ask the administrator.</value>
+  </data>
+  <data name="AskProxyPasswordTlsBesideDigest" xml:space="preserve">
+    <value>The proxy also takes a digest of the password, but offers it in a form that QPortico cannot use. So it gets the password itself. If you do not want that, cancel and ask the administrator.</value>
+  </data>
+  <data name="AskProxyPasswordOtherDigest" xml:space="preserve">
+    <value>Before, the proxy asked for another kind of digest of the password. Someone on the network can cause this change, and some kinds make it easier to guess the password. If you do not expect it, cancel and ask the administrator.</value>
+  </data>
+  <data name="AskProxyPasswordTlsOtherDigest" xml:space="preserve">
+    <value>Before, the proxy asked for another kind of digest of the password. If you do not expect it, cancel and ask the administrator.</value>
+  </data>
+  <data name="AskProxyPasswordField" xml:space="preserve">
+    <value>Proxy _password:</value>
+  </data>
+  <data name="AskProxyPasswordAgain" xml:space="preserve">
+    <value>The proxy did not accept that password.</value>
+  </data>
+  <data name="FailureTimedOut" xml:space="preserve">
+    <value>{0} did not answer in time. Check the name, the port and the network, then try again.</value>
+  </data>
+  <data name="FailureTimedOutAfter" xml:space="preserve">
+    <value>{0} did not answer within {1} s. Check the name, the port and the network, then try again.</value>
+  </data>
+  <data name="FailureHostNotTrusted" xml:space="preserve">
+    <value>Not connected: you did not trust the key of {0}.</value>
+  </data>
+  <data name="FailureHostKeyChanged" xml:space="preserve">
+    <value>The key of {0} has CHANGED, so QPortico did not connect. Someone may be intercepting the connection, or the host was set up again. It now shows this {1} key:
+{2}
+Compare it with the host's administrator. If it is right, remove the old key from your known-hosts file, usually ~/.ssh/known_hosts, and connect again.</value>
+  </data>
+  <data name="FailureNotCertified" xml:space="preserve">
+    <value>Your known hosts also name a certificate authority for this host, but it did not vouch for the new key.</value>
+  </data>
+  <data name="FailureHostKeyRevoked" xml:space="preserve">
+    <value>The key of {0} is marked as revoked in your known hosts, so QPortico did not connect. Do not use this host until its administrator has explained it. It shows this {1} key:
+{2}</value>
+  </data>
+  <data name="FailureAuthorityRevoked" xml:space="preserve">
+    <value>The certificate authority that vouches for {0} is marked as revoked in your known hosts, so QPortico did not connect. Do not use this host until its administrator has explained it. The authority has this {1} key:
+{2}</value>
+  </data>
+  <data name="FailureKnownHostsUnreadable" xml:space="preserve">
+    <value>QPortico cannot read the known-hosts file {1}, so it cannot check the key of {0} and did not connect. Correct the file or its permissions, then connect again. For the reason, see Help &gt; Show Log.</value>
+  </data>
+  <data name="FailureHostKeyUnknown" xml:space="preserve">
+    <value>The key of {0} is not known, and your SSH configuration has StrictHostKeyChecking yes, so QPortico did not connect. It shows this {1} key:
+{2}
+Compare it with the host's administrator. If it is right, add it to your known-hosts file, usually ~/.ssh/known_hosts, or remove StrictHostKeyChecking yes, and QPortico asks you about the key.</value>
+  </data>
+  <data name="FailureRevokedKeysUnreadable" xml:space="preserve">
+    <value>QPortico cannot use the file of revoked keys {1}, so it cannot check the key of {0} and did not connect. The file must exist and have one public key on each line; a binary revocation list is not supported. For the reason, see Help &gt; Show Log.</value>
+  </data>
+  <data name="FailureUnsupportedVersion" xml:space="preserve">
+    <value>{0} offers no version of SSH that QPortico supports. Ask its administrator to update the SSH server. It names itself: {1}</value>
+  </data>
+  <data name="FailureNoCommonAlgorithm" xml:space="preserve">
+    <value>{0} and QPortico share no encryption method. The host's SSH server or its key may be too old. Ask its administrator to update them.</value>
+  </data>
+  <data name="FailureProtectionTooWeak" xml:space="preserve">
+    <value>{0} offers no post-quantum key exchange, which this connection requires. Ask its administrator to update the SSH server.</value>
+  </data>
+  <data name="FailureLoginRefused" xml:space="preserve">
+    <value>{0} did not accept the login. Check the user name, and the key or password.</value>
+  </data>
+  <data name="FailureKerberosSkipped" xml:space="preserve">
+    <value>Kerberos was not used, because the connection goes through a proxy or a jump host. The settings of the host can allow it; the name of the host can then be seen on the local network.</value>
+  </data>
+  <data name="FailureRequestRefused" xml:space="preserve">
+    <value>{0} accepted the login but did not start a terminal session. Ask its administrator whether your account may use one.</value>
+  </data>
+  <data name="FailureJumpRefused" xml:space="preserve">
+    <value>The jump host {0} did not connect to the next host on the route to {1}. It cannot reach that host, or it does not allow such connections. Check the name and port of the next host, or ask the administrator of the jump host.</value>
+  </data>
+  <data name="FailureJumpLoop" xml:space="preserve">
+    <value>The route to {0} has {1} twice. Correct ProxyJump in your SSH configuration. Under Host * it also applies to the jump host.</value>
+  </data>
+  <data name="FailureJumpTooMany" xml:space="preserve">
+    <value>The route to {0} has too many hosts. QPortico connects over at most {1}, the destination included. Shorten the route in ProxyJump.</value>
+  </data>
+  <data name="FailureConnectionLost" xml:space="preserve">
+    <value>The connection to {0} ended during the login. Try again. If it happens again, ask the administrator of the host.</value>
+  </data>
+  <data name="FailureOther" xml:space="preserve">
+    <value>Connecting to {0} failed. For the reason, see Help &gt; Show Log.</value>
+  </data>
+  <data name="AskHostKeyTitle" xml:space="preserve">
+    <value>Unknown host</value>
+  </data>
+  <data name="AskHostKeyText" xml:space="preserve">
+    <value>You have not connected to {0} before. It shows this {1} key:</value>
+  </data>
+  <data name="AskHostKeyAuthorityText" xml:space="preserve">
+    <value>Your known hosts name a certificate authority for every host, but it did not vouch for {0}, which is not known by its key either. It shows this {1} key:</value>
+  </data>
+  <data name="AskHostKeyHint" xml:space="preserve">
+    <value>Trust it only if the host's administrator confirms this fingerprint. Trust and Connect remembers it in your known-hosts file, usually ~/.ssh/known_hosts. Connect Once does not, and QPortico asks again next time.</value>
+  </data>
+  <data name="HostKeyAlias" xml:space="preserve">
+    <value>Your SSH configuration has the HostKeyAlias {0} for this host. Every host with this alias uses this key.</value>
+  </data>
+  <data name="AskOtherKeyTitle" xml:space="preserve">
+    <value>WARNING: this host shows an unexpected key</value>
+  </data>
+  <data name="AskOtherKeyText" xml:space="preserve">
+    <value>{0} does not show the key you know. Someone may be intercepting the connection, or the host was set up again.</value>
+  </data>
+  <data name="AskOtherKeyQuote" xml:space="preserve">
+    <value>Shown now:
+{0}
+Known:
+{1}</value>
+  </data>
+  <data name="AskNoCertificateText" xml:space="preserve">
+    <value>Your known hosts name a certificate authority for {0}, but it shows only a key without a certificate.</value>
+  </data>
+  <data name="AskCertificateAuthorityText" xml:space="preserve">
+    <value>Your known hosts name a certificate authority for {0}, but its certificate is not from that authority, or is signed in a way QPortico does not accept.</value>
+  </data>
+  <data name="AskCertificateNameText" xml:space="preserve">
+    <value>{0} shows a certificate that is for other host names.</value>
+  </data>
+  <data name="AskCertificateTimeText" xml:space="preserve">
+    <value>{0} shows a certificate that is not valid at this time. It may have expired, or this computer's clock is wrong.</value>
+  </data>
+  <data name="AskCertificateConditionText" xml:space="preserve">
+    <value>{0} shows a certificate with a condition that QPortico does not support, so it does not count.</value>
+  </data>
+  <data name="AskCertificatePortText" xml:space="preserve">
+    <value>Your known hosts name a certificate authority for this host on another port. It does not count for {0}.</value>
+  </data>
+  <data name="AskCertificateText" xml:space="preserve">
+    <value>Someone may be intercepting the connection, or the host was set up again. It shows this key:</value>
+  </data>
+  <data name="AskUnreadableKeyText" xml:space="preserve">
+    <value>Your known hosts have a line for {0}, but its key cannot be read, so nothing shows whether this is the same host. Someone may be intercepting the connection. It shows this key:</value>
+  </data>
+  <data name="AskUnreadableLineText" xml:space="preserve">
+    <value>Your known hosts also have a line for {0} whose key cannot be read.</value>
+  </data>
+  <data name="AskOtherKeyHint" xml:space="preserve">
+    <value>Do not connect unless the host's administrator confirms the fingerprint shown now. Trust and Connect remembers it in your known-hosts file, usually ~/.ssh/known_hosts, beside what is there. Connect Once does not.</value>
+  </data>
+  <data name="AskAgentTitle" xml:space="preserve">
+    <value>{0} asks for a signature by your SSH agent</value>
+  </data>
+  <data name="AskAgentLoginText" xml:space="preserve">
+    <value>A program on {0} wants to log in as {1} to another host with your key. That host has this {2} key: {3}</value>
+  </data>
+  <data name="AskAgentLoginClaimedText" xml:space="preserve">
+    <value>A program on {0} wants to log in as {1} to another host with your key. It says that the host has this {2} key: {3}. That is not certain: the signature can log in to any host that accepts your key.</value>
+  </data>
+  <data name="AskAgentLoginAnywhereText" xml:space="preserve">
+    <value>A program on {0} wants to log in as {1} to another host with your key. It does not say which host: the signature can log in to any host that accepts your key.</value>
+  </data>
+  <data name="AskAgentDataText" xml:space="preserve">
+    <value>A program on {0} wants to sign data of the kind {1} in your name. QPortico cannot show the data.</value>
+  </data>
+  <data name="AskAgentUnknownText" xml:space="preserve">
+    <value>WARNING: a program on {0} wants to sign UNKNOWN DATA in your name. The signature can be good for anything your key can do. Refuse it unless you know exactly why it is needed.</value>
+  </data>
+  <data name="AskAgentBehind" xml:space="preserve">
+    <value>a host behind {0}</value>
+  </data>
+  <data name="AskAgentBehindText" xml:space="preserve">
+    <value>{0} says that your agent was passed on to a host with this {1} key: {2}.</value>
+  </data>
+  <data name="AskAgentBehindSeveral" xml:space="preserve">
+    <value>Your agent was passed on over several hosts, and the request can come from each of them. {0} names the key of the first one. Each further key is only what the host before it says:</value>
+  </data>
+  <data name="AskAgentNew" xml:space="preserve">
+    <value>THIS IS A NEW QUESTION. The one before it ended without your answer. Read this one from the start: it can ask for something else.</value>
+  </data>
+  <data name="AskAgentCertificate" xml:space="preserve">
+    <value>Certificate {0} for {1}</value>
+  </data>
+  <data name="AskAgentCertificateNobody" xml:space="preserve">
+    <value>Certificate {0}, which names no user</value>
+  </data>
+  <data name="AskAgentKey" xml:space="preserve">
+    <value>Your key:</value>
+  </data>
+  <data name="AskAgentHint" xml:space="preserve">
+    <value>Allow it only if you have just started something on this host that needs your key. Every administrator of the host can ask this. To answer with the keyboard, press {0} first.</value>
+  </data>
+  <data name="AskAgentBehindHint" xml:space="preserve">
+    <value>Allow it only if you have just started something on a host behind {1} that needs your key. Every administrator of {1} and of each host behind it can ask this. To answer with the keyboard, press {0} first.</value>
+  </data>
+  <data name="ButtonAllowOnce" xml:space="preserve">
+    <value>Allow Once</value>
+  </data>
+  <data name="ButtonRefuse" xml:space="preserve">
+    <value>Refuse</value>
+  </data>
+  <data name="AskHostKeyReplaced" xml:space="preserve">
+    <value>The key of this host has CHANGED. A certificate authority from your known hosts vouches for the new key:
+{0} {1}</value>
+  </data>
+  <data name="AskPassphraseAlsoFor" xml:space="preserve">
+    <value>QPortico also logs in to {0} with this key, and does not ask again.</value>
+  </data>
+  <data name="JumpHostRole" xml:space="preserve">
+    <value>{0} is a jump host on the route to {1}.</value>
+  </data>
+  <data name="BannerJumpHost" xml:space="preserve">
+    <value>From the jump host {0}:</value>
+  </data>
+  <data name="BannerDestination" xml:space="preserve">
+    <value>From the destination:</value>
+  </data>
+  <data name="AskPasswordTitle" xml:space="preserve">
+    <value>Password for {0}</value>
+  </data>
+  <data name="AskPasswordField" xml:space="preserve">
+    <value>_Password:</value>
+  </data>
+  <data name="AskPasswordAgain" xml:space="preserve">
+    <value>The host did not accept that password.</value>
+  </data>
+  <data name="AskNewPasswordTitle" xml:space="preserve">
+    <value>New password for {0}</value>
+  </data>
+  <data name="AskNewPasswordText" xml:space="preserve">
+    <value>The host demands a new password.</value>
+  </data>
+  <data name="AskNewPasswordAgain" xml:space="preserve">
+    <value>The host did not accept that new password.</value>
+  </data>
+  <data name="AskNewPasswordDiffers" xml:space="preserve">
+    <value>The two passwords are not the same.</value>
+  </data>
+  <data name="AskNewPasswordField" xml:space="preserve">
+    <value>_New password:</value>
+  </data>
+  <data name="AskNewPasswordRepeat" xml:space="preserve">
+    <value>_Repeat it:</value>
+  </data>
+  <data name="AskPassphraseTitle" xml:space="preserve">
+    <value>Passphrase</value>
+  </data>
+  <data name="AskPassphraseText" xml:space="preserve">
+    <value>The key {0} is protected by a passphrase.</value>
+  </data>
+  <data name="AskPassphraseField" xml:space="preserve">
+    <value>_Passphrase:</value>
+  </data>
+  <data name="AskPassphraseAgain" xml:space="preserve">
+    <value>That passphrase does not open the key.</value>
+  </data>
+  <data name="AskHostTitle" xml:space="preserve">
+    <value>Login to {0}</value>
+  </data>
+  <data name="AskHostMark" xml:space="preserve">
+    <value>Text from the host:</value>
+  </data>
+  <data name="AskHostFields" xml:space="preserve">
+    <value>{0} asks what follows, not QPortico. A host never needs the passphrase of a key: do not enter one here.</value>
+  </data>
+  <data name="AskPasteTitle" xml:space="preserve">
+    <value>Paste text with line ends?</value>
+  </data>
+  <data name="AskPasteText" xml:space="preserve">
+    <value>The program in the terminal takes pasted text as typed, so each line end acts as Enter. Lines: {0}.</value>
+  </data>
+  <data name="SecretShow" xml:space="preserve">
+    <value>Show what is typed</value>
+  </data>
+  <data name="SecretPaste" xml:space="preserve">
+    <value>Paste</value>
+  </data>
+  <data name="SecretShown" xml:space="preserve">
+    <value>The text shows on the screen.</value>
+  </data>
+  <data name="SecretCapsLock" xml:space="preserve">
+    <value>Caps Lock is on.</value>
+  </data>
+  <data name="SecretTooLong" xml:space="preserve">
+    <value>Not entered: the field takes at most {0} characters.</value>
+  </data>
+  <data name="SecretSeveralLines" xml:space="preserve">
+    <value>Not pasted: the text has several lines. Copy only the line that you need.</value>
+  </data>
+  <data name="SecretControlCharacter" xml:space="preserve">
+    <value>Not entered: the text has a control character, such as a tab. Enter it without that character.</value>
+  </data>
+  <data name="SecretInvisible" xml:space="preserve">
+    <value>This password contains characters you can't see.</value>
+  </data>
+  <data name="SecretClipboardFailed" xml:space="preserve">
+    <value>Not pasted: the clipboard could not be read. Copy the text again.</value>
+  </data>
+  <data name="TerminalName" xml:space="preserve">
+    <value>Terminal, {0}</value>
+  </data>
+  <data name="CommandCopyPicture" xml:space="preserve">
+    <value>Copy P_icture</value>
+  </data>
+  <data name="CommandSavePicture" xml:space="preserve">
+    <value>_Save Picture As...</value>
+  </data>
+  <data name="CommandResetTerminal" xml:space="preserve">
+    <value>_Reset Terminal</value>
+  </data>
+  <data name="SavePictureTitle" xml:space="preserve">
+    <value>Save Picture As</value>
+  </data>
+  <data name="PictureFileType" xml:space="preserve">
+    <value>PNG picture</value>
+  </data>
+  <data name="PictureFileName" xml:space="preserve">
+    <value>picture-{0}.png</value>
+  </data>
+  <data name="PictureCopying" xml:space="preserve">
+    <value>Copying a picture to the clipboard</value>
+  </data>
+  <data name="PictureSaving" xml:space="preserve">
+    <value>Saving a picture</value>
+  </data>
+  <data name="NoticePictureSaved" xml:space="preserve">
+    <value>Picture saved as {0}</value>
+  </data>
+  <data name="NoticePictureNotSaved" xml:space="preserve">
+    <value>Canceled; the picture was not saved</value>
+  </data>
+  <data name="NoticePictureNotCopied" xml:space="preserve">
+    <value>Canceled; the picture was not copied</value>
+  </data>
+  <data name="NoticePictureBusy" xml:space="preserve">
+    <value>Another picture is still being copied or saved. Try again when it is done.</value>
+  </data>
+  <data name="NoticePictureDriveFull" xml:space="preserve">
+    <value>Cannot save the picture: the drive is full. Free some space, or choose another drive.</value>
+  </data>
+  <data name="NoticePictureNotAllowed" xml:space="preserve">
+    <value>Cannot save the picture: you may not write there, or another program uses the file. Choose another folder or name.</value>
+  </data>
+  <data name="NoticePictureNoFolder" xml:space="preserve">
+    <value>Cannot save the picture: the folder does not exist. Choose another one.</value>
+  </data>
+  <data name="NoticePictureFailed" xml:space="preserve">
+    <value>Cannot save the picture. For the reason, see Help &gt; Show Log.</value>
+  </data>
+  <data name="PictureName" xml:space="preserve">
+    <value>Picture</value>
+  </data>
+  <data name="ScrollBarName" xml:space="preserve">
+    <value>Scrollback</value>
+  </data>
+  <data name="CloseTabName" xml:space="preserve">
+    <value>Close {0}</value>
+  </data>
+  <data name="StartFailedTitle" xml:space="preserve">
+    <value>QPortico cannot start</value>
+  </data>
+  <data name="StartNoHome" xml:space="preserve">
+    <value>QPortico cannot start: your home folder is missing, or its path is not a full one. Correct it in your account or in the variable HOME (Windows: USERPROFILE), then start QPortico again.</value>
+  </data>
+  <data name="StartBadSettings" xml:space="preserve">
+    <value>QPortico cannot start: the value of --settings is not a usable folder. Name a folder that exists or can be created.</value>
+  </data>
+  <data name="StartNoDisplay" xml:space="preserve">
+    <value>QPortico cannot start: it cannot reach a graphical display. Start it in a desktop session, or connect with X11 forwarding (ssh -X). If you are in a desktop session, set the variable DISPLAY to its display, for example :0.</value>
+  </data>
+  <data name="NoticeNoAccessRights" xml:space="preserve">
+    <value>Other accounts may be able to read the files in {0}. To protect them, move them to another drive. For the settings folder, use --settings.</value>
+  </data>
+  <data name="NoticeFontRefused" xml:space="preserve">
+    <value>The font {0} is not installed or not fixed-width, so the terminal uses its default font. To change it, close QPortico and edit font.family in qportico.conf.</value>
+  </data>
+  <data name="NoticeFontSize" xml:space="preserve">
+    <value>Font size {0} pt</value>
+  </data>
+  <data name="AskProgramTitle" xml:space="preserve">
+    <value>Start this program?</value>
+  </data>
+  <data name="AskProgramText" xml:space="preserve">
+    <value>Your SSH configuration reaches {0} with a program on this computer. It runs with all your rights. The line is in:
+{1}</value>
+  </data>
+  <data name="AskProgramLine" xml:space="preserve">
+    <value>The line as written:</value>
+  </data>
+  <data name="AskProgramStart" xml:space="preserve">
+    <value>What starts:</value>
+  </data>
+  <data name="AskProgramHint" xml:space="preserve">
+    <value>Allow it only if you know this line. Allow Always counts for every host that uses the line, until the line or the path of its program changes.</value>
+  </data>
+  <data name="ButtonProgramOnce" xml:space="preserve">
+    <value>Allow _Once</value>
+  </data>
+  <data name="ButtonProgramRefuse" xml:space="preserve">
+    <value>_Refuse</value>
+  </data>
+  <data name="ButtonProgramAlways" xml:space="preserve">
+    <value>Allow _Always</value>
+  </data>
+  <data name="AskRouteTitle" xml:space="preserve">
+    <value>Connect without these lines?</value>
+  </data>
+  <data name="AskRouteText" xml:space="preserve">
+    <value>QPortico cannot follow the lines below of your SSH configuration. They could set another host, port or user, a jump host or a ProxyCommand. Without them, QPortico connects to {0}.</value>
+  </data>
+  <data name="AskRouteHint" xml:space="preserve">
+    <value>If one of the lines is meant for this host, stop: your password could go to another computer than you expect. Connect Anyway counts for every host with these lines, until a file of your SSH configuration changes.</value>
+  </data>
+  <data name="ButtonRouteAnyway" xml:space="preserve">
+    <value>Connect _Anyway</value>
+  </data>
+  <data name="ButtonRouteStop" xml:space="preserve">
+    <value>_Do Not Connect</value>
+  </data>
+  <data name="FailureProgramNotAllowed" xml:space="preserve">
+    <value>You did not allow the program that connects to {0}, so it was not started. To use it, connect again and select Allow Once or Allow Always.</value>
+  </data>
+  <data name="FailureProgramNotStarted" xml:space="preserve">
+    <value>The program that connects to {0} could not start. For the reason, see Help &gt; Show Log.</value>
+  </data>
+  <data name="FailureProgramEnded" xml:space="preserve">
+    <value>The program that connects to {0} has ended ({1}), and the connection with it. If this happens again, check the ProxyCommand of the host.</value>
+  </data>
+  <data name="ProgramStatus" xml:space="preserve">
+    <value>exit code {0}</value>
+  </data>
+  <data name="ProgramSignal" xml:space="preserve">
+    <value>signal {0}</value>
+  </data>
+  <data name="ProgramExitUnknown" xml:space="preserve">
+    <value>exit code unknown</value>
+  </data>
+  <data name="ProgramErrors" xml:space="preserve">
+    <value>The program wrote this:
+{0}</value>
   </data>
 </root>

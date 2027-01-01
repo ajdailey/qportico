@@ -5,7 +5,13 @@
   </PropertyGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="QPortico.Ui.Avalonia.Tests" />
+    <InternalsVisibleTo Include="QPortico.Launcher.Tests" />
     <AvaloniaResource Include="icons/*.png" />
+    <!-- Windows picks from its sizes; elsewhere the toolkit takes the largest. -->
+    <AvaloniaResource
+      Include="../../qportico-dist/src/icons/qportico.ico"
+      Link="icons/qportico.ico"
+    />
     <PackageReference Include="Avalonia" />
     <PackageReference Include="Avalonia.Themes.Fluent" />
     <ProjectReference Include="../../qportico-app/src/QPortico.App.csproj" />

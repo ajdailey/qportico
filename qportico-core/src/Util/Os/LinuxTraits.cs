@@ -4,6 +4,19 @@ namespace QPortico.Core.Util.Os;
 public sealed class LinuxTraits : UnixTraits
 {
     /// <inheritdoc/>
+    public override bool HasPrimarySelection => true;
+
+    /// <inheritdoc/>
+    public override string PngClipboardType => "image/png";
+
+    /// <inheritdoc/>
+    public override bool SaveDialogAddsExtension => false;
+
+    /// <inheritdoc/>
+    public override IReadOnlyList<string> TerminalFonts { get; } =
+    ["DejaVu Sans Mono", "Liberation Mono", "Noto Sans Mono", "Ubuntu Mono", "monospace"];
+
+    /// <inheritdoc/>
     public override string UserSettings(Func<string, string?> environment, string home)
     {
         var xdg = environment("XDG_CONFIG_HOME");

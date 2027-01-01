@@ -1,11 +1,19 @@
 <Application
   xmlns="https://github.com/avaloniaui"
   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:ui="using:QPortico.Ui"
   x:Class="QPortico.Ui.QPorticoApplication"
   Name="QPortico"
   RequestedThemeVariant="Default"
 >
   <Application.Styles>
     <FluentTheme />
+    <!-- The toolkit gives a screen reader the content with the mark of the access key. -->
+    <Style Selector=":is(Button)">
+      <Setter
+        Property="AutomationProperties.Name"
+        Value="{Binding $self.Content, Converter={x:Static ui:AccessKeyName.OfContent}}"
+      />
+    </Style>
   </Application.Styles>
 </Application>

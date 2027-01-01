@@ -1,7 +1,7 @@
 using Microsoft.Extensions.Logging;
 using QPortico.App.Config;
-using QPortico.App.Controller;
-using QPortico.App.Log;
+using QPortico.App.Connection;
+using QPortico.App.Tests.Session;
 using QPortico.Core.Concurrency;
 using QPortico.Core.Config;
 using QPortico.Core.Logging;
@@ -15,24 +15,42 @@ internal sealed class Services : IDisposable
     private readonly TemporaryFolder _folder = new();
     private readonly LogHub _logs;
 
-    internal Services()
+    /// <summary>Creates the services.</summary>
+    /// <param name="os">What the controllers see; the running system by default.</param>
+    internal Services(OsTraits? os = null)
     {
         var recent = new RecentLog();
         var file = new LogFile(_folder.File("settings", "logs"), OsTraits.Current);
         _logs = new LogHub(TextWriter.Null, LogLevel.Warning, recent, file);
         Settings = _folder.File("settings");
+        Config = new MockConfigFiles(Home);
         App = new AppServices(
+#pragma warning disable CA2000 // Dispose of this class disposes the workers.
             new Workers(_logs.CreateLogger<Workers>()),
+#pragma warning restore CA2000
             Ui,
-            new UiActivity(),
+            Ui.Activity,
             new SettingsLocation(Settings, SettingsMode.Requested),
             new SettingsStore(Settings, OsTraits.Current, _logs.CreateLogger<SettingsStore>()),
             recent,
             file,
             _logs,
-            OsTraits.Current
+            new SessionServices(Ssh, Terminals, Home, "me", new Dictionary<string, string>())
+            {
+                ComputerFolder = MockConfigFiles.Computer,
+                ConfigFiles = _ => Config,
+            },
+            os ?? OsTraits.Current
         );
     }
+
+    internal FakeSsh Ssh { get; } = new();
+
+    internal MockConfigFiles Config { get; }
+
+    internal FakeTerminals Terminals { get; } = new();
+
+    internal string Home => _folder.File("home");
 
     internal ManualUiDispatcher Ui { get; } = new();
 

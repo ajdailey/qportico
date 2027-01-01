@@ -1,0 +1,20 @@
+/* The oldest devices: a prime of 1024 bits, 3DES in CBC mode and SHA-1. */
+#define DROPBEAR_DH_GROUP1 1
+#define DROPBEAR_DH_GROUP1_CLIENTONLY 0
+#define DROPBEAR_DH_GROUP14_SHA1 0
+#define DROPBEAR_DH_GROUP14_SHA256 0
+#define DROPBEAR_DH_GROUP16 0
+#define DROPBEAR_CURVE25519 0
+#define DROPBEAR_ECDH 0
+#define DROPBEAR_AES128 0
+#define DROPBEAR_AES256 0
+#define DROPBEAR_3DES 1
+#define DROPBEAR_TWOFISH128 0
+#define DROPBEAR_TWOFISH256 0
+#define DROPBEAR_ENABLE_CBC_MODE 1
+/* It does not build without. 3DES then has a second name, which we do not offer. */
+#define DROPBEAR_ENABLE_CTR_MODE 1
+#define DROPBEAR_SHA1_HMAC 1
+#define DROPBEAR_SHA1_96_HMAC 0
+#define DROPBEAR_SHA2_256_HMAC 0
+#define DROPBEAR_SHA2_512_HMAC 0

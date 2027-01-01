@@ -13,6 +13,7 @@ public interface IUiDispatcher
     /// Runs a task on the UI thread after the current event; callable from any thread. The task is
     /// dropped once the UI has shut down.
     /// </summary>
+    /// <param name="name">Names the task in the trail of the UI thread's watchdog.</param>
     /// <param name="task">The task.</param>
-    void Post(Action task);
+    void Post(string name, Action task);
 }

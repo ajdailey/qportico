@@ -1,8 +1,9 @@
 <Window
   xmlns="https://github.com/avaloniaui"
   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:session="using:QPortico.Ui.Session"
   x:Class="QPortico.Ui.MainWindow"
-  Icon="avares://QPortico.Ui.Avalonia/icons/qportico-256.png"
+  Icon="avares://QPortico.Ui.Avalonia/icons/qportico.ico"
   Width="1024"
   Height="768"
   MinWidth="480"
@@ -17,6 +18,13 @@
       Padding="8,4"
     >
       <DockPanel MinHeight="20">
+        <TextBlock
+          x:Name="ProtectionText"
+          DockPanel.Dock="Right"
+          IsVisible="False"
+          VerticalAlignment="Center"
+          Margin="12,0,0,0"
+        />
         <HyperlinkButton
           x:Name="WarningLink"
           DockPanel.Dock="Right"
@@ -30,11 +38,14 @@
         />
       </DockPanel>
     </Border>
-    <TextBlock
-      x:Name="EmptyText"
-      HorizontalAlignment="Center"
-      VerticalAlignment="Center"
-      Opacity="0.7"
-    />
+    <Panel>
+      <TextBlock
+        x:Name="EmptyText"
+        HorizontalAlignment="Center"
+        VerticalAlignment="Center"
+        Opacity="0.7"
+      />
+      <session:SessionTabs x:Name="Tabs" IsVisible="False" />
+    </Panel>
   </DockPanel>
 </Window>

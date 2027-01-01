@@ -11,17 +11,23 @@
 [![License](https://img.shields.io/github/license/ajdailey/qportico)](LICENSE)
 
 QPortico is a free, open-source terminal and remote connection manager for
-Windows, macOS and Linux. It is in early development: the program opens its
-main window and does not connect to a host yet.
+Windows, macOS and Linux. It is in early development: it opens SSH sessions in
+tabs and does not save connections yet.
 
-QPortico needs no account and has no telemetry. It makes no network calls on
-its own.
+- Prefers post-quantum key exchange, shows what protects each session, and warns
+  when a host offers none.
+- Shares accepted host keys with OpenSSH in `~/.ssh/known_hosts`. A changed key
+  stops the connection.
+- Needs no account and has no telemetry. It connects only where you tell it to.
 
 ## Command line
 
 ```text
-qportico [options]
+qportico [options] [[user@]host[:port]]
 ```
+
+A destination, for example `user@host.example:2222`, opens a session. Without a
+user it is your user name on this computer; without a port, 22.
 
 | Option | Effect |
 |---|---|
@@ -62,12 +68,15 @@ Each bundle carries the .NET runtime, so it needs no installed .NET.
 
 | Path | Contents |
 |---|---|
-| `qportico-core/` | Settings folder rules, operating system seam, background workers, logs, key exchange classification; no Avalonia |
-| `qportico-app/` | Command line, commands, settings, controllers, view contracts, user-facing text; no Avalonia |
-| `qportico-ui-avalonia/` | Avalonia views and the UI thread dispatcher |
-| `qportico-launcher/` | Entry point, composition, architecture tests |
+| `qportico-core/` | Settings folder rules, operating system seam, background workers, logs, key exchange classification, the interfaces of the SSH and terminal modules; no Avalonia |
+| `qportico-app/` | Command line, commands and shortcuts, settings, color schemes, sessions, controllers, view contracts, user-facing text; no Avalonia |
+| `qportico-ssh/` | SSH connections: login, host keys, shells, commands, tunnels |
+| `qportico-terminal/` | The terminal emulator |
+| `qportico-ui-avalonia/` | Avalonia views, the terminal control and the UI thread dispatcher |
+| `qportico-launcher/` | Entry point, composition, architecture tests, tests against a real SSH server |
 | `qportico-dist/` | Application icon sources |
 | `docker/`, `compose.yaml`, `scripts/` | The gate, bundles and the container build |
+| `.semgrep/` | Rules for code no compiler warning finds, with their test cases |
 | `.github/` | The `ci` and `codeql` workflows, the scripts their steps run, Dependabot configuration |
 | `tools/icons.sh` | Renders the application icon from `qportico-dist/src/icons/*.svg` |
 
@@ -75,7 +84,7 @@ Each bundle carries the .NET runtime, so it needs no installed .NET.
 
 | Document | Covers |
 |---|---|
-| [`docs/user-guide.md`](docs/user-guide.md) | Options, themes, settings folder, logs, reporting an issue |
+| [`docs/user-guide.md`](docs/user-guide.md) | Connecting, tabs, the terminal, shortcuts, options, themes, settings folder, logs, reporting an issue |
 | `<module>/README.md` | The module's contents and contracts |
 | [`qportico-launcher/docs/architecture-rules.md`](qportico-launcher/docs/architecture-rules.md) | The architecture rules and their reasons |
 | [`docs/building.md`](docs/building.md) | Build commands, formatting, coverage, bundles, container build |

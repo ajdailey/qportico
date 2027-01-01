@@ -17,6 +17,9 @@ Every run covers all six targets. Start one by hand:
 gh workflow run ci.yml --ref main
 ```
 
+The Linux jobs install the pinned Semgrep and run the
+[Semgrep rules](building.md#semgrep-rules); the other jobs skip them.
+
 A new run on the same ref cancels the one in progress.
 
 | Target | Runner |

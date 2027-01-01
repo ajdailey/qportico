@@ -20,6 +20,20 @@ public sealed class UiActivityTests
     }
 
     [Fact]
+    public void A_flood_of_frames_and_the_probe_leave_the_command_before_them()
+    {
+        _activity.Run("Paste", () => { });
+        for (var i = 0; i < 3 * UiActivity.Recent; i++)
+        {
+            _activity.Run("frame", () => { });
+            _activity.Run("paint", () => { });
+            _activity.Run(UiActivity.Probe, () => { });
+        }
+
+        Assert.Equal("in the toolkit; before it paint, frame, Paste", _activity.Trail());
+    }
+
+    [Fact]
     public void The_last_finished_operations_show_newest_first_also_after_a_failure()
     {
         for (var i = 0; i < UiActivity.Recent; i++)

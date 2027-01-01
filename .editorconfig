@@ -33,6 +33,11 @@ dotnet_diagnostic.CA1873.severity = none
 # Only a library called from another synchronization context needs ConfigureAwait.
 dotnet_diagnostic.CA2007.severity = none
 
+# Whoever loads a stored password has to look at the result: after a refusal the field holds
+# another text.
+dotnet_diagnostic.CA1806.severity = warning
+dotnet_code_quality.CA1806.additional_use_results_methods = M:QPortico.Ui.Secrets.SecretField.Load(System.ReadOnlySpan{System.Char})
+
 # Private fields are _camelCase.
 dotnet_naming_rule.private_fields.symbols = private_fields
 dotnet_naming_rule.private_fields.style = underscore_camel
@@ -41,6 +46,12 @@ dotnet_naming_symbols.private_fields.applicable_kinds = field
 dotnet_naming_symbols.private_fields.applicable_accessibilities = private
 dotnet_naming_style.underscore_camel.required_prefix = _
 dotnet_naming_style.underscore_camel.capitalization = camel_case
+
+[qportico-*/test/**.cs]
+# The search for a key or certificate written in the code follows three calls by default, which
+# takes over ten minutes on the lists of test vectors.
+dotnet_code_quality.CA5390.max_interprocedural_method_call_chain = 1
+dotnet_code_quality.CA5403.max_interprocedural_method_call_chain = 1
 
 # Fixtures are byte-exact.
 [**/test/data/**]

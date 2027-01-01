@@ -1,0 +1,45 @@
+<Window
+  xmlns="https://github.com/avaloniaui"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  x:Class="QPortico.Ui.Dialogs.ConnectDialog"
+  Icon="avares://QPortico.Ui.Avalonia/icons/qportico.ico"
+  Width="420"
+  SizeToContent="Height"
+  CanResize="False"
+  ShowInTaskbar="False"
+  WindowStartupLocation="CenterOwner"
+>
+  <StackPanel Margin="20" Spacing="10">
+    <Grid
+      ColumnDefinitions="Auto,*"
+      RowDefinitions="Auto,Auto,Auto"
+      RowSpacing="10"
+      ColumnSpacing="12"
+    >
+      <Label x:Name="HostLabel" Target="HostBox" VerticalAlignment="Center" />
+      <TextBox x:Name="HostBox" Grid.Column="1" />
+      <Label x:Name="UserLabel" Grid.Row="1" Target="UserBox" VerticalAlignment="Center" />
+      <TextBox x:Name="UserBox" Grid.Row="1" Grid.Column="1" />
+      <Label x:Name="PortLabel" Grid.Row="2" Target="PortBox" VerticalAlignment="Center" />
+      <TextBox
+        x:Name="PortBox"
+        Grid.Row="2"
+        Grid.Column="1"
+        Width="100"
+        HorizontalAlignment="Left"
+      />
+    </Grid>
+    <TextBlock x:Name="HintText" TextWrapping="Wrap" />
+    <TextBlock
+      x:Name="ErrorText"
+      IsVisible="False"
+      TextWrapping="Wrap"
+      Foreground="{DynamicResource SystemControlErrorTextForegroundBrush}"
+      AutomationProperties.LiveSetting="Assertive"
+    />
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8" Margin="0,8,0,0">
+      <Button x:Name="ConnectButton" IsDefault="True" Classes="accent" />
+      <Button x:Name="CancelButton" IsCancel="True" />
+    </StackPanel>
+  </StackPanel>
+</Window>

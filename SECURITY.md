@@ -19,3 +19,16 @@ is published as an advisory after a fix is available.
 ## Supported versions
 
 QPortico has no release yet. Fixes go to the `main` branch.
+
+## Known limits
+
+QPortico does not protect you in these cases. They need no report.
+
+| Limit | What you can do |
+|---|---|
+| Programs that run under your account can read your keys and settings, and what you type | Run only programs that you trust |
+| Nothing proves the key of a host the first time you connect | Compare the fingerprint with the administrator |
+| Text in the terminal can imitate a question for a password | Look for the panel over the terminal: QPortico asks only there |
+| Every account on your computer can use an open tunnel | Close the session when you do not need the tunnel |
+
+For other limits, see [Protect your sessions](docs/user-guide.md#protect-your-sessions) in the user guide.

@@ -1,6 +1,7 @@
-using QPortico.App.About;
+using Microsoft.Extensions.Logging;
 using QPortico.App.Command;
 using QPortico.App.Config;
+using QPortico.App.Connection;
 using QPortico.App.I18n;
 using QPortico.App.View;
 
@@ -12,39 +13,65 @@ public sealed class MainController
     private readonly IMainView _view;
     private readonly AppServices _services;
     private readonly HelpController _help;
+    private readonly SessionsController _sessions;
+    private readonly SettingsSaver _saver;
+    private bool _asking;
     private bool _closed;
 
     /// <summary>Connects the controller to its view and applies the saved settings.</summary>
     /// <param name="view">The main window.</param>
     /// <param name="services">The shared services.</param>
     public MainController(IMainView view, AppServices services)
+        : this(view, services, TimeProvider.System) { }
+
+    /// <summary>Takes the clock of the work on pictures and of the questions, for tests.</summary>
+    internal MainController(IMainView view, AppServices services, TimeProvider clock)
     {
         _view = view;
         _services = services;
         var work = new BusyWork(
             services.Workers,
             services.Ui,
-            services.Activity,
             new BusyCounter(busy => IfOpen(() => view.SetBusy(busy)))
         );
         _help = new HelpController(view, services, work, IfOpen);
-        view.SetTitle(AppInfo.Name);
+        _saver = new SettingsSaver(
+            services.Workers,
+            services.Ui,
+            services.Settings,
+            services.Logs.CreateLogger<SettingsSaver>(),
+            () => IfOpen(() => view.ShowNotice(Messages.Get(UiText.NoticeNotSaved)))
+        );
         view.SetTheme(services.Settings.Current.Theme);
+        _sessions = new SessionsController(
+            view,
+            services,
+            _saver,
+            new PictureExport(view, services, work, IfOpen, clock),
+            clock
+        );
+        new DriveCheck(services, text => IfOpen(() => view.ShowNotice(text))).Start();
         view.CommandChosen += command =>
             services.Activity.Run(command.ToString(), () => Execute(command));
+        view.CloseRequested += RequestClose;
         view.Closed += (_, _) =>
         {
             _closed = true;
+            _sessions.CloseAll();
             _help.Detach();
         };
     }
+
+    /// <summary>Opens a session in a new tab.</summary>
+    /// <param name="destination">Where to connect.</param>
+    public void Open(Destination destination) => _sessions.Open(destination);
 
     private void Execute(CommandId command)
     {
         switch (command)
         {
             case CommandId.Exit:
-                _view.Close();
+                RequestClose();
                 break;
             case CommandId.ThemeSystem:
                 ChangeTheme(ThemeMode.System);
@@ -56,7 +83,10 @@ public sealed class MainController
                 ChangeTheme(ThemeMode.Dark);
                 break;
             default:
-                _help.Execute(command);
+                if (!_sessions.Execute(command))
+                {
+                    _help.Execute(command);
+                }
                 break;
         }
     }
@@ -64,16 +94,29 @@ public sealed class MainController
     private void ChangeTheme(ThemeMode mode)
     {
         _view.SetTheme(mode);
-        // Upkeep the user does not wait for, so no busy cursor.
-        _services.Workers.TryStart("save-theme", _ =>
+        _saver.Save(settings => settings with { Theme = mode });
+    }
+
+    /// <summary>Closes the window, after a question while sessions are open.</summary>
+    private void RequestClose()
+    {
+        if (_asking)
         {
-            if (!_services.Settings.Update(settings => settings with { Theme = mode }))
+            return;
+        }
+        if (_sessions.LiveCount == 0)
+        {
+            _view.CloseNow();
+            return;
+        }
+        _asking = true;
+        _view.AskClose(Messages.Format(UiText.CloseWindowText, _sessions.LiveCount), close =>
+        {
+            _asking = false;
+            if (close)
             {
-                _services.Ui.Post(() =>
-                    IfOpen(() => _view.ShowNotice(Messages.Get(UiText.NoticeNotSaved)))
-                );
+                _view.CloseNow();
             }
-            return Task.CompletedTask;
         });
     }
 

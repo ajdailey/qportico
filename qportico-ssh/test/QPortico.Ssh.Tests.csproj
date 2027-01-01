@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../src/QPortico.Ssh.csproj" />
+    <!-- The SSH server of the contract tests. -->
+    <PackageReference Include="Microsoft.DevTunnels.Ssh" />
+    <PackageReference Include="Microsoft.DevTunnels.Ssh.Keys" />
+    <PackageReference Include="Microsoft.DevTunnels.Ssh.Tcp" />
+    <None Update="data/**" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

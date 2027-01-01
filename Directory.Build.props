@@ -16,6 +16,8 @@
 
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <AnalysisLevelSecurity>latest-all</AnalysisLevelSecurity>
+    <AnalysisLevelReliability>latest-all</AnalysisLevelReliability>
     <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <PublishDocumentationFile>false</PublishDocumentationFile>
@@ -45,5 +47,13 @@
     <PackageReference Include="xunit.runner.visualstudio" />
     <PackageReference Include="coverlet.collector" />
     <Using Include="Xunit" />
+    <Using Include="QPortico.Testing" />
+  </ItemGroup>
+  <!-- Shared by every test project; no test project references another. -->
+  <ItemGroup Condition="$(MSBuildProjectName.EndsWith('.Tests')) And '$(MSBuildProjectName)' != 'QPortico.Core.Tests'">
+    <Compile
+      Include="$(MSBuildThisFileDirectory)qportico-core/test/Support/*.cs"
+      LinkBase="Support"
+    />
   </ItemGroup>
 </Project>

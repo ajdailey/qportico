@@ -10,10 +10,11 @@ program="$bundle/qportico"
 
 "$program" --version | grep -E '^QPortico [0-9]+\.[0-9]+\.[0-9]+'
 
-log=$(mktemp)
-"$program" --settings "$(mktemp -d)" >"$log" 2>&1 &
+work=$(mktemp -d)
+log="$work/log"
+"$program" --settings "$work/settings" >"$log" 2>&1 &
 pid=$!
-trap 'kill "$pid" 2>/dev/null || true' EXIT
+trap 'kill "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true; rm -rf "$work"' EXIT
 
 fail() {
     echo "check-bundle: $1" >&2

@@ -4,6 +4,7 @@
     <NeutralLanguage>en</NeutralLanguage>
   </PropertyGroup>
   <ItemGroup>
+    <InternalsVisibleTo Include="QPortico.App.Tests" />
     <EmbeddedResource Include="../../LICENSE" LogicalName="LICENSE" />
     <EmbeddedResource Include="../../NOTICE" LogicalName="NOTICE" />
     <ProjectReference Include="../../qportico-core/src/QPortico.Core.csproj" />

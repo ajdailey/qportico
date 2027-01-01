@@ -40,7 +40,7 @@ public sealed class EventLoopWatchdog(
         {
             var ran = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
             var posted = Stopwatch.GetTimestamp();
-            ui.Post(ran.SetResult);
+            ui.Post(UiActivity.Probe, ran.SetResult);
             await Task.WhenAny(ran.Task, Task.Delay(bound, stop));
             stop.ThrowIfCancellationRequested();
             if (!ran.Task.IsCompleted)

@@ -26,4 +26,6 @@ desktop.ini
 !/docs/user-guide.md
 !/qportico-app/docs/help-and-logs.md
 !/qportico-*/README.md
+!/qportico-*/TESTING.md
 !/qportico-launcher/docs/architecture-rules.md
+!/qportico-ui-avalonia/src/Secrets/README.md

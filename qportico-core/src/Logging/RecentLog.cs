@@ -26,13 +26,19 @@ public sealed class RecentLog
             {
                 _lines.Dequeue();
             }
-            _lines.Enqueue(line.Length > MaxLength ? line[..MaxLength] : line);
+            _lines.Enqueue(Cut(line));
         }
         if (warning)
         {
             Warned?.Invoke();
         }
     }
+
+    /// <summary>Cuts a record, but not within a character of two units.</summary>
+    private static string Cut(string line) =>
+        line.Length <= MaxLength ? line
+        : char.IsHighSurrogate(line[MaxLength - 1]) ? line[..(MaxLength - 1)]
+        : line[..MaxLength];
 
     /// <summary>Returns the records, oldest first.</summary>
     public IReadOnlyList<string> Snapshot()

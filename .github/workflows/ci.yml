@@ -16,7 +16,9 @@ concurrency:
 
 env:
   DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+  AVALONIA_TELEMETRY_OPTOUT: "1"
   DOTNET_NOLOGO: "1"
+  QPORTICO_TEST_ALL_ADDRESSES: "1"
 
 jobs:
   # The gate on each target's native runner, then the target's bundle, started
@@ -50,6 +52,11 @@ jobs:
       - name: Xvfb and X11 libraries
         if: runner.os == 'Linux'
         run: .github/scripts/linux-display-deps.sh
+      - name: Semgrep
+        if: runner.os == 'Linux'
+        run: |
+          scripts/install-tools.sh "$RUNNER_TEMP/tools/bin"
+          echo "$RUNNER_TEMP/tools/bin" >>"$GITHUB_PATH"
       - name: Check
         env:
           COVERAGE: ${{ matrix.target == 'linux-x86_64' && '1' || '0' }}

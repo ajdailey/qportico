@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <EmbeddedResource Include="data/extended-keys.txt" LogicalName="extended-keys.txt" />
+    <EmbeddedResource Include="data/kitty-keys.txt" LogicalName="kitty-keys.txt" />
+    <EmbeddedResource Include="data/screen-cases.txt" LogicalName="screen-cases.txt" />
+    <EmbeddedResource Include="data/disc-chafa.six" LogicalName="disc-chafa.six" />
+    <EmbeddedResource Include="data/disc-img2sixel.six" LogicalName="disc-img2sixel.six" />
+    <ProjectReference Include="../src/QPortico.Terminal.csproj" />
+  </ItemGroup>
+</Project>

@@ -9,12 +9,18 @@ namespace QPortico.App.Log;
 /// </summary>
 public sealed class UiActivity
 {
-    /// <summary>The number of finished operations kept.</summary>
+    /// <summary>
+    /// The number of finished operations kept, each name once: a flood of frames does not push out
+    /// the command before it.
+    /// </summary>
     public const int Recent = 8;
+
+    /// <summary>The watchdog's own operation, which the finished ones leave out.</summary>
+    internal const string Probe = "ui-watchdog";
 
     private readonly Lock _lock = new();
     private readonly List<(string Name, long Start)> _open = [];
-    private readonly Queue<string> _recent = [];
+    private readonly List<string> _recent = [];
 
     /// <summary>Runs an operation under a name; operations can nest.</summary>
     /// <param name="name">The operation, as the log names it.</param>
@@ -34,13 +40,21 @@ public sealed class UiActivity
             lock (_lock)
             {
                 _open.RemoveAt(_open.Count - 1);
-                if (_recent.Count == Recent)
+                if (name != Probe)
                 {
-                    _recent.Dequeue();
+                    Finished(name);
                 }
-                _recent.Enqueue(name);
             }
         }
+    }
+
+    private void Finished(string name)
+    {
+        if (!_recent.Remove(name) && _recent.Count == Recent)
+        {
+            _recent.RemoveAt(0);
+        }
+        _recent.Add(name);
     }
 
     /// <summary>
@@ -59,7 +73,7 @@ public sealed class UiActivity
                         + $"({(long)Stopwatch.GetElapsedTime(_open[^1].Start).TotalMilliseconds} ms)";
             return _recent.Count == 0
                 ? open
-                : $"{open}; before it {string.Join(", ", _recent.Reverse())}";
+                : $"{open}; before it {string.Join(", ", _recent.AsEnumerable().Reverse())}";
         }
     }
 }

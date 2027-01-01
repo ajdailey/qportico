@@ -1,4 +1,6 @@
+using System.Globalization;
 using Microsoft.Extensions.Logging;
+using QPortico.App.Theme;
 using QPortico.Core.IO;
 using QPortico.Core.Util.Os;
 
@@ -19,17 +21,23 @@ public sealed class SettingsStore(string folder, OsTraits os, ILogger log)
     private const string _version = "1";
     private const long _maxBytes = 1024 * 1024;
 
+    /// <summary>The most characters of a refused value in the log.</summary>
+    private const int _loggedValue = 100;
+
     private readonly Lock _lock = new();
     private readonly string _path = Path.Combine(folder, FileName);
     private SortedDictionary<string, string> _values = new(StringComparer.Ordinal);
     private bool _keepInvalid;
+
+    /// <summary>Whether nobody else could have written what was read.</summary>
+    private bool _isOwn;
 
     /// <summary>The settings as last loaded or changed.</summary>
     public Settings Current { get; private set; } = new();
 
     /// <summary>
     /// Reads the file. A missing file gives the defaults. So does one that cannot be read, which
-    /// the next save first copies to <c>qportico.conf.invalid</c>.
+    /// the next save first renames to <c>qportico.conf.invalid</c>.
     /// </summary>
     public Settings Load()
     {
@@ -55,8 +63,35 @@ public sealed class SettingsStore(string folder, OsTraits os, ILogger log)
             }
             Current = new Settings(
                 Choose("ui.theme", ThemeMode.System, Enum.GetValues<ThemeMode>()),
-                Choose("log.file", false, true, false)
-            );
+                Choose("log.file", false, true, false),
+                Choose(
+                    "view.colors",
+                    ColorSchemes.FollowTheme,
+                    [ColorSchemes.FollowTheme, .. ColorSchemes.All.Select(scheme => scheme.Id)]
+                ),
+                new FontSettings(ReadFamily(), ReadPoints("font.size"), ReadPoints("font.zoom"))
+            )
+            {
+                Pictures = Choose("view.pictures", true, true, false),
+                LeftOptionAsAlt = Choose("keys.option.alt", false, true, false),
+                Seen = ReadSeen(),
+                AllowedRoutes = ReadAllowed("config.allowed", RouteHashes.Parse),
+                AllowedCommands = ReadAllowed("commands.allowed", CommandHashes.Parse),
+                Tunnel = new TunnelSettings(
+                    ReadNumber(
+                        "tunnel.connections",
+                        TunnelSettings.DefaultConnections,
+                        TunnelSettings.FewestConnections,
+                        TunnelSettings.MostConnections
+                    ),
+                    ReadNumber(
+                        "tunnel.socks.seconds",
+                        TunnelSettings.DefaultSocksSeconds,
+                        TunnelSettings.FewestSocksSeconds,
+                        TunnelSettings.MostSocksSeconds
+                    )
+                ),
+            };
             return Current;
         }
     }
@@ -72,12 +107,22 @@ public sealed class SettingsStore(string folder, OsTraits os, ILogger log)
             _values["version"] = _version;
             _values["ui.theme"] = Text(Current.Theme);
             _values["log.file"] = Text(Current.DebugLogFile);
+            _values["view.colors"] = Current.Colors;
+            _values["view.pictures"] = Text(Current.Pictures);
+            _values["keys.option.alt"] = Text(Current.LeftOptionAsAlt);
+            _values["config.seen"] = Current.Seen.ToString();
+            _values["config.allowed"] = Current.AllowedRoutes.ToString();
+            _values["commands.allowed"] = Current.AllowedCommands.ToString();
+            _values["font.family"] = Current.Font.Family ?? "";
+            _values["font.size"] = Text(Current.Font.Size);
+            _values["font.zoom"] = Text(Current.Font.Zoom);
+            _values["tunnel.connections"] = Text(Current.Tunnel.Connections);
+            _values["tunnel.socks.seconds"] = Text(Current.Tunnel.SocksSeconds);
             try
             {
                 if (_keepInvalid)
                 {
-                    File.Copy(_path, _path + ".invalid", overwrite: true);
-                    _keepInvalid = false;
+                    KeepInvalid();
                 }
                 var lines = _values.Select(entry => $"{entry.Key}={entry.Value}\n");
                 AtomicFile.Write(_path, string.Concat(lines), os);
@@ -91,17 +136,28 @@ public sealed class SettingsStore(string folder, OsTraits os, ILogger log)
         }
     }
 
+    private void KeepInvalid()
+    {
+        try
+        {
+            os.MoveFile(_path, _path + ".invalid", OsTraits.Patience);
+        }
+        catch (Exception e) when (e is FileNotFoundException or DirectoryNotFoundException)
+        {
+            // The user deleted it, so there is nothing to keep.
+        }
+        _keepInvalid = false;
+    }
+
     private static string Text<T>(T value)
-        where T : notnull => value.ToString()!.ToLowerInvariant();
+        where T : notnull =>
+        Convert.ToString(value, CultureInfo.InvariantCulture)!.ToLowerInvariant();
 
     private SortedDictionary<string, string> Read()
     {
-        if (new FileInfo(_path).Length > _maxBytes)
-        {
-            throw new InvalidDataException("the file is over 1 MiB");
-        }
+        var text = ReadText();
         var values = new SortedDictionary<string, string>(StringComparer.Ordinal);
-        foreach (var line in File.ReadLines(_path).Select(line => line.Trim()))
+        foreach (var line in text.Split('\n').Select(line => line.Trim()))
         {
             if (line.Length == 0 || line[0] == '#')
             {
@@ -119,6 +175,34 @@ public sealed class SettingsStore(string folder, OsTraits os, ILogger log)
             : throw new InvalidDataException("the version is not " + _version);
     }
 
+    private string ReadText()
+    {
+        using var file = os.OpenExisting(_path, FileAccess.Read, FileShare.Read);
+        _isOwn = IsOwn(file);
+        // One byte more than the file says, so a device or a growing file ends the read too.
+        var bytes = new byte[Math.Min(file.Length, _maxBytes) + 1];
+        var length = file.ReadAtLeast(bytes, bytes.Length, throwOnEndOfStream: false);
+        if (length == bytes.Length)
+        {
+            throw new InvalidDataException("the file is over 1 MiB or changes during the read");
+        }
+        using var reader = new StreamReader(new MemoryStream(bytes, 0, length));
+        return reader.ReadToEnd();
+    }
+
+    private bool IsOwn(FileStream file)
+    {
+        try
+        {
+            return os.WritersOf(file) == OtherWriters.None;
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            log.LogWarning("Cannot tell who can write {File}: {Reason}", _path, e.Message);
+            return false;
+        }
+    }
+
     private T Choose<T>(string key, T fallback, params T[] choices)
         where T : notnull
     {
@@ -133,7 +217,77 @@ public sealed class SettingsStore(string folder, OsTraits os, ILogger log)
                 return choice;
             }
         }
-        log.LogWarning("Ignoring {Key}={Value} in {File}", key, text, _path);
+        Ignore(key, text);
         return fallback;
     }
+
+    private int ReadPoints(string key) =>
+        Choose(
+            key,
+            0,
+            [
+                0,
+                .. Enumerable.Range(
+                    FontSettings.Smallest,
+                    FontSettings.Largest - FontSettings.Smallest + 1
+                ),
+            ]
+        );
+
+    private int ReadNumber(string key, int fallback, int least, int most) =>
+        Choose(key, fallback, [.. Enumerable.Range(least, most - least + 1)]);
+
+    private SeenHashes ReadSeen()
+    {
+        const string key = "config.seen";
+        var text = _values.GetValueOrDefault(key, "");
+        if (SeenHashes.Parse(text) is { } seen)
+        {
+            return seen;
+        }
+        Ignore(key, text);
+        return default;
+    }
+
+    /// <summary>
+    /// Reads what starts or connects without a question. Takes nothing from a file that another account can write: it
+    /// could allow a command or a route of its own.
+    /// </summary>
+    private T ReadAllowed<T>(string key, Func<string, T?> parse)
+        where T : struct
+    {
+        var text = _values.GetValueOrDefault(key, "");
+        if (text.Length > 0 && !_isOwn)
+        {
+            log.LogWarning("Ignoring {Key} in {File}: other accounts can write it", key, _path);
+            return default;
+        }
+        if (parse(text) is { } allowed)
+        {
+            return allowed;
+        }
+        Ignore(key, "...");
+        return default;
+    }
+
+    private string? ReadFamily()
+    {
+        const string key = "font.family";
+        var family = _values.GetValueOrDefault(key, "");
+        // The toolkit reads a font from the address before a #.
+        if (family.Length > FontSettings.FamilyLength || family.Contains('#'))
+        {
+            Ignore(key, family);
+            family = "";
+        }
+        return family.Length == 0 ? null : family;
+    }
+
+    private void Ignore(string key, string value) =>
+        log.LogWarning(
+            "Ignoring {Key}={Value} in {File}",
+            key,
+            value.Length > _loggedValue ? value[.._loggedValue] : value,
+            _path
+        );
 }

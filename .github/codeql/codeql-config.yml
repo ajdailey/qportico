@@ -3,6 +3,8 @@ name: QPortico CodeQL
 queries:
   - uses: security-extended
 
-# Test code is not shipped.
+# Test code is not shipped, and the test cases of the Semgrep rules are planted
+# defects.
 paths-ignore:
+  - ".semgrep/**"
   - "qportico-*/test/**"

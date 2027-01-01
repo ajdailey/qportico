@@ -1,5 +1,4 @@
 using Avalonia.Controls;
-using Avalonia.Input.Platform;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
 using Avalonia.Styling;
@@ -17,26 +16,39 @@ public sealed partial class AboutDialog : Window
     /// <summary>Creates the dialog; the caller shows it.</summary>
     /// <param name="about">What it shows.</param>
     /// <param name="licenses">The text behind the Licenses button.</param>
-    public AboutDialog(AboutInfo about, string licenses)
+    /// <param name="copy">Puts text on the clipboard.</param>
+    /// <param name="open">Opens a page in the browser.</param>
+    /// <param name="tasks">Runs the window of the licenses.</param>
+    internal AboutDialog(
+        AboutInfo about,
+        string licenses,
+        Action<string> copy,
+        Action<Uri> open,
+        UiTasks tasks
+    )
         : this()
     {
         Title = Messages.Get(UiText.AboutTitle);
         NameText.Text = Messages.Format(UiText.DetailsVersion, about.Version);
         SummaryText.Text = Messages.Get(UiText.AboutSummary);
         ProjectLink.Content = AboutInfo.ProjectPage.ToString();
-        ProjectLink.NavigateUri = AboutInfo.ProjectPage;
+        // Not through NavigateUri: that opens the page without a word when it fails.
+        ProjectLink.Click += (_, _) => open(AboutInfo.ProjectPage);
         CopyrightText.Text = Messages.Get(UiText.AboutCopyright);
         LicenseText.Text = Messages.Get(UiText.AboutLicense);
         DetailsText.Text = about.Details();
         LicensesButton.Content = Messages.Get(UiText.ButtonLicenses);
         LicensesButton.Click += (_, _) =>
-            _ = new TextWindow(
-                Messages.Get(UiText.LicensesTitle),
-                licenses,
-                atEnd: false
-            ).ShowDialog(this);
+            tasks.Start("dialog", () =>
+                new TextWindow(
+                    Messages.Get(UiText.LicensesTitle),
+                    licenses,
+                    atEnd: false,
+                    copy
+                ).ShowDialog(this)
+            );
         CopyButton.Content = Messages.Get(UiText.ButtonCopyDetails);
-        CopyButton.Click += (_, _) => _ = Clipboard?.SetTextAsync(about.Details());
+        CopyButton.Click += (_, _) => copy(about.Details());
         OkButton.Content = Messages.Get(UiText.ButtonOk);
         OkButton.Click += (_, _) => Close();
         ActualThemeVariantChanged += (_, _) => ShowLogo();

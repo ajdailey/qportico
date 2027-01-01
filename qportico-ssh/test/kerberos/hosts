@@ -1,0 +1,5 @@
+127.0.0.1 localhost
+127.0.0.1 host.mock.test
+127.0.0.1 real.mock.test alias.mock.test
+127.0.0.1 wrong.mock.test
+127.0.0.1 none.mock.test

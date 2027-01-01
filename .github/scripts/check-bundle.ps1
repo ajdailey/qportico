@@ -23,4 +23,6 @@ try {
 }
 finally {
     if (-not $process.HasExited) { $process.Kill() }
+    $process.WaitForExit()
+    if (Test-Path $settings) { Remove-Item $settings -Recurse -Force }
 }

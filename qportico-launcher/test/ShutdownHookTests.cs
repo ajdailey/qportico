@@ -5,8 +5,6 @@ namespace QPortico.Launcher.Tests;
 
 public sealed class ShutdownHookTests : IDisposable
 {
-    private static readonly TimeSpan _wait = TimeSpan.FromSeconds(30);
-
     private readonly Workers _workers = new(NullLogger.Instance);
     private readonly TaskCompletionSource<int> _exit = new();
     private int _quits;
@@ -16,11 +14,11 @@ public sealed class ShutdownHookTests : IDisposable
     [Fact]
     public async Task A_window_that_closes_ends_the_wait_without_a_forced_exit()
     {
-        using var hook = Create(_wait);
+        using var hook = Create(TestSettings.Bound);
 
         hook.Request("SIGTERM");
         hook.Request("SIGTERM");
-        Assert.Empty(await _workers.CloseAsync(_wait));
+        Assert.Empty(await _workers.CloseAsync(TestSettings.Bound));
 
         Assert.Equal(1, _quits);
         Assert.False(_exit.Task.IsCompleted);
@@ -33,11 +31,8 @@ public sealed class ShutdownHookTests : IDisposable
 
         hook.Request("SIGTERM");
 
-        Assert.Equal(
-            ShutdownHook.ForcedStatus,
-            await _exit.Task.WaitAsync(_wait, TestContext.Current.CancellationToken)
-        );
-        Assert.Empty(await _workers.CloseAsync(_wait));
+        Assert.Equal(ShutdownHook.ForcedStatus, await _exit.Task.Bounded());
+        Assert.Empty(await _workers.CloseAsync(TestSettings.Bound));
     }
 
     private ShutdownHook Create(TimeSpan bound) =>

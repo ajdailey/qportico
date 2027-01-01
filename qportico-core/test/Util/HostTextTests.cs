@@ -1,0 +1,107 @@
+using System.Globalization;
+using System.Text;
+using QPortico.Core.Util;
+
+namespace QPortico.Core.Tests.Util;
+
+public sealed class HostTextTests
+{
+    [Theory]
+    [InlineData("a\u001b[31mb\u0007", "a[31mb")]
+    [InlineData("user\u202egnp.exe", "usergnp.exe")]
+    [InlineData("\u2066x\u2069\u200f\u200b", "x")]
+    [InlineData("a\ud800b", "ab")]
+    [InlineData("one\r\ntwo\tthree", "one two three")]
+    [InlineData("\u6587\u5b57", "\u6587\u5b57")]
+    [InlineData("a\u3164\u2800\u115f\u1160\uffa0\u034f\u17b4\u17b5b", "ab")]
+    [InlineData("a\ufe00\ufe0f\U000e0100\U000e01ef\u180b\u180d\u180fb", "ab")]
+    public void Unsafe_characters_go_from_a_text_for_a_window(string text, string expected) =>
+        Assert.Equal(expected, HostText.Clean(text, new(100)));
+
+    /// <summary>
+    /// None stays, those that join letters or emoji included: a text loses its look at most, and two
+    /// names that differ cannot look the same.
+    /// </summary>
+    [Fact]
+    public void No_format_character_stays()
+    {
+        var found = new HashSet<int>();
+        for (var i = 0; i <= 0x10FFFF; i++)
+        {
+            if (
+                Rune.TryCreate(i, out var rune)
+                && Rune.GetUnicodeCategory(rune) == UnicodeCategory.Format
+            )
+            {
+                found.Add(i);
+                Assert.Equal("ab", HostText.Clean($"a{rune}b", new(100)));
+                Assert.Equal("a_b", HostText.Clean($"a{rune}b", new(100, Replacement: '_')));
+            }
+        }
+        // So that an older table of the system does not make this test say nothing.
+        int[] known = [0xAD, 0x61C, 0x200B, 0x200C, 0x200D, 0x2060, 0x2064, 0xFEFF, 0xFFF9, 0xFFFB];
+        Assert.Subset(found, known.ToHashSet());
+    }
+
+    [Fact]
+    public void Lines_stay_on_request_without_runs_of_blank_ones() =>
+        Assert.Equal("a\n\nb", HostText.Clean("\n\na  \r\n\n\n\n\nb\n", new(100, Lines: true)));
+
+    [Fact]
+    public void A_long_text_is_cut_between_characters_and_marked()
+    {
+        Assert.Equal("abc...", HostText.Clean("abcdef", new(3)));
+        Assert.Equal("ab...", HostText.Clean("ab\U0001F600cd", new(3)));
+    }
+
+    /// <summary>What our own SSH client and the log need: nothing goes without a trace.</summary>
+    [Theory]
+    [InlineData("a\tb\r\nc", true, "a\tb\nc")]
+    [InlineData("a\rb\r\r\n", true, "a_b_\n")]
+    [InlineData("a\tb\r\nc", false, "a_b__c")]
+    [InlineData("\u001b[2J\u009b\u0085\u2028\u2029", true, "_[2J____")]
+    [InlineData("\u202eevil\u202c\u2066\u200e\u061c", true, "_evil____")]
+    [InlineData("\udb40\udc41 \U0001F600", true, "_ \U0001F600")]
+    [InlineData("  a  ", false, "  a  ")]
+    [InlineData("\u2764\ufe0f\U000e0100", false, "\u2764__")]
+    [InlineData("\u2764\ufe0f\U000e0100", true, "\u2764\ufe0f\U000e0100")]
+    public void A_replacement_takes_the_place_of_each_unsafe_character(
+        string text,
+        bool lines,
+        string expected
+    ) => Assert.Equal(expected, HostText.Clean(text, new(100, lines, '_')));
+
+    [Theory]
+    [InlineData("", "\"\"")]
+    [InlineData("a b", "\"a b\"")]
+    [InlineData("a\" b", "\"a\\\" b\"")]
+    [InlineData("a\\\" b\\", "\"a\\\\\\\" b\\\\\"")]
+    public void A_quoted_text_cannot_end_its_quotation(string text, string expected) =>
+        Assert.Equal(expected, HostText.Quote(text));
+
+    /// <summary>Built here, because an attribute stores UTF-8, which has no half pairs.</summary>
+    [Fact]
+    public void Half_a_surrogate_pair_is_replaced() =>
+        Assert.Equal("a_b_", HostText.Clean("a" + '\ud83d' + "b" + '\ude00', new(9, false, '_')));
+
+    [Fact]
+    public void A_text_with_replacements_is_cut_between_characters_without_a_mark()
+    {
+        Assert.Equal("ab", HostText.Clean("ab\U0001F600", new(3, Replacement: '_')));
+        Assert.Equal("ab\U0001F600", HostText.Clean("ab\U0001F600c", new(4, Replacement: '_')));
+        Assert.Equal("", HostText.Clean("abc", new(0, Replacement: '_')));
+    }
+
+    [Theory]
+    [InlineData("ssh -W [a]:22 'b c'", "ssh -W [a]:22 'b c'")]
+    [InlineData("\u00e9\u4e2d\ud83d\ude00", "\u00e9\u4e2d\ud83d\ude00")]
+    [InlineData("a\u202eb", "a<U+202E>b")]
+    [InlineData("a\tb\u00a0c\u3000", "a<U+0009>b<U+00A0>c<U+3000>")]
+    [InlineData("a\u200bb\u2800\u3164", "a<U+200B>b<U+2800><U+3164>")]
+    [InlineData("a\nb\u001b[2J", "a<U+000A>b<U+001B>[2J")]
+    [InlineData("a\u05d0\ud83a\udd00", "a<U+05D0><U+1E900>")]
+    [InlineData("a\ufe0f", "a<U+FE0F>")]
+    [InlineData("  a  ", "  a  ")]
+    public void Reveal_leaves_nothing_out(string text, string shown) =>
+        Assert.Equal(shown, HostText.Reveal(text));
+}

@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>QPortico.Ssh</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="QPortico.Ssh.Tests" />
+    <PackageReference Include="BouncyCastle.Cryptography" />
+    <ProjectReference Include="../../qportico-core/src/QPortico.Core.csproj" />
+  </ItemGroup>
+</Project>

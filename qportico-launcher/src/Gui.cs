@@ -1,14 +1,19 @@
 using Avalonia;
 using Microsoft.Extensions.Logging;
+using QPortico.App;
 using QPortico.App.About;
 using QPortico.App.Cli;
 using QPortico.App.Config;
+using QPortico.App.Connection;
 using QPortico.App.Controller;
+using QPortico.App.I18n;
 using QPortico.App.Log;
 using QPortico.Core.Concurrency;
 using QPortico.Core.Config;
 using QPortico.Core.Logging;
 using QPortico.Core.Util.Os;
+using QPortico.Ssh;
+using QPortico.Terminal.Engine;
 using QPortico.Ui;
 
 namespace QPortico.Launcher;
@@ -22,13 +27,30 @@ internal static class Gui
     internal static int Run(CommandLine commandLine)
     {
         var os = OsTraits.Current;
-        var location = SettingsLocation.Resolve(
-            commandLine.Settings,
-            AppContext.BaseDirectory,
-            os,
-            Environment.GetEnvironmentVariable,
-            Environment.GetFolderPath(Environment.SpecialFolder.UserProfile)
-        );
+        os.SurviveSizeLimit();
+        os.RepeatHeldKeys();
+        var home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+        if (!Path.IsPathFullyQualified(home))
+        {
+            // .NET gives an empty path for a folder that does not exist. The known hosts and keys
+            // are there, so another settings folder does not help.
+            return Fail(UiText.StartNoHome);
+        }
+        SettingsLocation location;
+        try
+        {
+            location = SettingsLocation.Resolve(
+                commandLine.Settings,
+                AppContext.BaseDirectory,
+                os,
+                Environment.GetEnvironmentVariable,
+                home
+            );
+        }
+        catch (IOException) when (commandLine.Settings is not null)
+        {
+            return Fail(UiText.StartBadSettings);
+        }
         var recent = new RecentLog();
         var file = new LogFile(Path.Combine(location.Folder, "logs"), os);
         using var logs = new LogHub(Console.Error, commandLine.Level, recent, file);
@@ -52,22 +74,65 @@ internal static class Gui
             OsTraits.Description
         );
         using var workers = new Workers(logs.CreateLogger<Workers>());
+        var activity = new UiActivity();
         var services = new AppServices(
             workers,
-            new AvaloniaUiDispatcher(),
-            new UiActivity(),
+            new AvaloniaUiDispatcher(activity),
+            activity,
             location,
             settings,
             recent,
             file,
             logs,
+            new SessionServices(
+                new SshConnector(logs.CreateLogger<SshConnector>(), workers),
+                new EngineEmulatorFactory(),
+                home,
+                Environment.UserName,
+                LocalComputer.Environment(os)
+            )
+            {
+                ComputerFolder = os.ComputerSshFolder,
+                MachineName = Environment.MachineName,
+                UserNumber = os.UserNumber,
+                Addresses = LocalComputer.Addresses,
+            },
             os
         );
         ShutdownHook? hook = null;
-        var status = AppBuilder
-            .Configure(() => new QPorticoApplication(() => ComposeMainWindow(services, out hook)))
-            .UsePlatformDetect()
-            .StartWithClassicDesktopLifetime([]);
+        int status;
+        using (
+            var keyboard = os.SecureKeyboard.Start(reason =>
+                log.LogWarning(
+                    "Other programs can read typed passwords, as secure entry failed: {Reason}",
+                    reason
+                )
+            )
+        )
+        {
+            try
+            {
+                status = AppBuilder
+                    .Configure(() =>
+                        new QPorticoApplication(
+                            () => ComposeMainWindow(services, commandLine.Destination, out hook),
+                            keyboard
+                        )
+                    )
+                    .UsePlatformDetect()
+                    .StartWithClassicDesktopLifetime([]);
+            }
+            catch (Exception e) when (StartFailure.IsMissingDisplay(e))
+            {
+                // Below the default level: the user gets the message and no stack trace.
+                log.LogInformation(e, "No display");
+                return StartFailure.Report(
+                    Messages.Get(UiText.StartNoDisplay),
+                    Console.Error,
+                    window: null
+                );
+            }
+        }
         // The UI loop has ended, so blocking this thread holds nothing up; CloseAsync never
         // resumes on it.
         var left = workers.CloseAsync(Workers.CloseBound).GetAwaiter().GetResult();
@@ -78,6 +143,9 @@ internal static class Gui
         hook?.Dispose();
         return status;
     }
+
+    private static int Fail(UiText reason) =>
+        StartFailure.Report(Messages.Get(reason), Console.Error, StartFailure.ShowWindow);
 
     private static void OpenLogFile(LogFile file, ILogger log)
     {
@@ -91,20 +159,31 @@ internal static class Gui
         }
     }
 
-    private static MainWindow ComposeMainWindow(AppServices services, out ShutdownHook hook)
+    private static MainWindow ComposeMainWindow(
+        AppServices services,
+        Destination? destination,
+        out ShutdownHook hook
+    )
     {
         var failures = new UiFailures(
             services.Logs.CreateLogger<UiFailures>(),
             TimeProvider.System
         );
         AvaloniaUiDispatcher.OnFailure(failures.Continue);
-        var window = new MainWindow(services.Os);
-        _ = new MainController(window, services);
+        var window = new MainWindow(services.Os, services.Activity, services.Logs);
+        var controller = new MainController(window, services);
         // Creating and first showing the window is slow and not a stall to report.
-        window.Opened += (_, _) => StartWatchdog(services);
+        window.Opened += (_, _) =>
+        {
+            StartWatchdog(services);
+            if (destination is not null)
+            {
+                controller.Open(destination);
+            }
+        };
         hook = new ShutdownHook(
             services.Workers,
-            () => services.Ui.Post(window.Close),
+            () => services.Ui.Post("shutdown", window.CloseNow),
             Environment.Exit,
             services.Logs.CreateLogger<ShutdownHook>(),
             ShutdownHook.Bound

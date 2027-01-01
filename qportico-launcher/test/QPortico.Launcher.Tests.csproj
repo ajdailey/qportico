@@ -1,7 +1,27 @@
 <Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- MouseClicks sets the time of a click, which only the toolkit's private API can. -->
+    <AvaloniaAccessUnstablePrivateApis>true</AvaloniaAccessUnstablePrivateApis>
+    <!-- PinRuleSamples breaks the rule on "fixed". -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <NoWarn>$(NoWarn);AVA3001</NoWarn>
+  </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="Avalonia.HarfBuzz" />
+    <PackageReference Include="Avalonia.Headless.XUnit" />
+    <PackageReference Include="Avalonia.Skia" />
     <PackageReference Include="TngTech.ArchUnitNET" />
     <PackageReference Include="TngTech.ArchUnitNET.xUnitV3" />
+    <!-- The acceptance tests: the window without a display, and the system's SSH server. -->
+    <Compile
+      Include="../../qportico-ui-avalonia/test/HeadlessApplication.cs"
+      LinkBase="Acceptance"
+    />
+    <Compile Include="../../qportico-ui-avalonia/test/MouseClicks.cs" LinkBase="Acceptance" />
+    <Compile Include="../../qportico-ssh/test/Fixture/Extensions.cs" LinkBase="Acceptance" />
+    <Compile Include="../../qportico-ssh/test/OpenSsh/NeutralShell.cs" LinkBase="Acceptance" />
+    <Compile Include="../../qportico-ssh/test/OpenSsh/OpenSshHost.cs" LinkBase="Acceptance" />
+    <Compile Include="../../qportico-ssh/test/OpenSsh/Tool.cs" LinkBase="Acceptance" />
     <ProjectReference Include="../src/QPortico.Launcher.csproj" />
   </ItemGroup>
 </Project>

@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>QPortico.Terminal</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="QPortico.Terminal.Tests" />
+    <InternalsVisibleTo Include="QPortico.Ui.Avalonia.Tests" />
+    <ProjectReference Include="../../qportico-core/src/QPortico.Core.csproj" />
+  </ItemGroup>
+</Project>

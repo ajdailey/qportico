@@ -27,6 +27,16 @@ public sealed class RecentLogTests
     }
 
     [Fact]
+    public void A_cut_leaves_no_half_of_a_character()
+    {
+        var recent = new RecentLog();
+        var text = new string('x', RecentLog.MaxLength - 1);
+        recent.Add(text + "\U0001f600", warning: false);
+
+        Assert.Equal(text, recent.Snapshot()[0]);
+    }
+
+    [Fact]
     public void Only_a_warning_raises_the_event()
     {
         var recent = new RecentLog();

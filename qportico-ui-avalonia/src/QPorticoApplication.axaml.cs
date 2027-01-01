@@ -2,6 +2,8 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
+using QPortico.Core.Util.Os;
+using QPortico.Ui.Platform;
 
 namespace QPortico.Ui;
 
@@ -15,14 +17,35 @@ public sealed partial class QPorticoApplication : Application
 
     /// <summary>Creates the application.</summary>
     /// <param name="mainWindow">Composes the main window, once the toolkit is ready.</param>
-    public QPorticoApplication(Func<Window> mainWindow) => _mainWindow = mainWindow;
+    /// <param name="keyboard">
+    /// Shows that typed passwords are kept from other programs. The caller ends it after the UI loop.
+    /// </param>
+    public QPorticoApplication(Func<Window> mainWindow, SecureKeyboardUse keyboard)
+    {
+        ArgumentNullException.ThrowIfNull(keyboard);
+        _mainWindow = mainWindow;
+    }
+
+    /// <summary>The platform's values.</summary>
+    internal OsTraits Os { get; init; } = OsTraits.Current;
 
     /// <inheritdoc/>
-    public override void Initialize() => AvaloniaXamlLoader.Load(this);
+    public override void Initialize()
+    {
+        AvaloniaXamlLoader.Load(this);
+        if (Os.HasApplicationMenu)
+        {
+            MacApplicationMenu.Create(this);
+        }
+    }
 
     /// <inheritdoc/>
     public override void OnFrameworkInitializationCompleted()
     {
+        if (Os.HasApplicationMenu)
+        {
+            MacApplicationMenu.NameQuit(this);
+        }
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
             desktop.MainWindow = _mainWindow?.Invoke();

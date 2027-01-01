@@ -10,12 +10,7 @@ public sealed class BusyWorkTests : IDisposable
     private readonly BusyWork _work;
 
     public BusyWorkTests() =>
-        _work = new BusyWork(
-            _services.App.Workers,
-            _services.Ui,
-            _services.App.Activity,
-            new BusyCounter(_busy.Add)
-        );
+        _work = new BusyWork(_services.App.Workers, _services.Ui, new BusyCounter(_busy.Add));
 
     public void Dispose() => _services.Dispose();
 

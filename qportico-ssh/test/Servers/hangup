@@ -1,0 +1,5 @@
+#!/bin/sh
+# Has the server end the connection this command runs on, without a goodbye. serve.sh does it, because the server's
+# process can belong to another account.
+echo "$PPID" > /run/hangup
+exec sleep 1000

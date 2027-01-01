@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # The gate CI and the container run: locked restore, CSharpier formatting, no
-# user-facing text in the views, a build with analyzer and style warnings as
-# errors, and every test, the architecture rules included. COVERAGE=1 also
-# writes dist/coverage/.
+# user-facing text in the views, the Semgrep rules on Linux, a build with
+# analyzer and style warnings as errors, and every test, the architecture rules
+# included. COVERAGE=1 also writes dist/coverage/.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 umask 022
-export DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1
+export DOTNET_CLI_TELEMETRY_OPTOUT=1 AVALONIA_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1
 
 fail() {
     echo "check: $1" >&2
@@ -23,18 +23,20 @@ dotnet restore QPortico.slnx --locked-mode
 dotnet tool restore
 dotnet csharpier check . || fail "not formatted; run dotnet csharpier format ."
 scripts/check-text.sh
+scripts/check-semgrep.sh
 dotnet build QPortico.slnx --no-restore -c Release
 if [ "${COVERAGE:-0}" != 1 ]; then
     dotnet test QPortico.slnx --no-build -c Release
     exit 0
 fi
-# Coverage adds its own code to the assemblies, so the architecture rules read
-# the build first, as it ships.
+# Coverage adds its own code to the assemblies, so the architecture rules and
+# the rules on compiled code (*Rules) read the build first, as it ships. A filter
+# ignores case, so it names the project: a test of another one can have "rules" in its name.
 dotnet test qportico-launcher/test/QPortico.Launcher.Tests.csproj --no-build -c Release \
-    --filter "FullyQualifiedName~ArchitectureTests"
+    --filter "FullyQualifiedName~ArchitectureTests|FullyQualifiedName~Rules"
 rm -rf dist/coverage
 dotnet test QPortico.slnx --no-build -c Release \
-    --filter "FullyQualifiedName!~ArchitectureTests" \
+    --filter "FullyQualifiedName!~Launcher.Tests|(FullyQualifiedName!~ArchitectureTests&FullyQualifiedName!~Rules)" \
     --collect "XPlat Code Coverage" --results-directory dist/coverage/raw
 dotnet reportgenerator "-reports:dist/coverage/raw/*/coverage.cobertura.xml" \
     -targetdir:dist/coverage "-reporttypes:Html;Cobertura" \

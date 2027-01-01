@@ -1,9 +1,18 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <RootNamespace>QPortico.Ui.Tests</RootNamespace>
+    <!-- MouseClicks sets the time of a click, which only the toolkit's private API can. -->
+    <AvaloniaAccessUnstablePrivateApis>true</AvaloniaAccessUnstablePrivateApis>
+    <NoWarn>$(NoWarn);AVA3001</NoWarn>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="Avalonia.HarfBuzz" />
     <PackageReference Include="Avalonia.Headless.XUnit" />
+    <PackageReference Include="Avalonia.Skia" />
+    <Using Include="QPortico.App.Tests" />
+    <Compile Include="../../qportico-app/test/Session/Fake*.cs" LinkBase="App" />
     <ProjectReference Include="../src/QPortico.Ui.Avalonia.csproj" />
+    <!-- The pictures of our own engine, painted. -->
+    <ProjectReference Include="../../qportico-terminal/src/QPortico.Terminal.csproj" />
   </ItemGroup>
 </Project>

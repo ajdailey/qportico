@@ -9,6 +9,8 @@
   <ItemGroup>
     <InternalsVisibleTo Include="QPortico.Launcher.Tests" />
     <PackageReference Include="Avalonia.Desktop" />
+    <ProjectReference Include="../../qportico-ssh/src/QPortico.Ssh.csproj" />
+    <ProjectReference Include="../../qportico-terminal/src/QPortico.Terminal.csproj" />
     <ProjectReference Include="../../qportico-ui-avalonia/src/QPortico.Ui.Avalonia.csproj" />
   </ItemGroup>
 </Project>
