@@ -1021,7 +1021,7 @@ Known:
     <value>Other accounts may be able to read the files in {0}. To protect them, move them to another drive. For the settings folder, use --settings.</value>
   </data>
   <data name="NoticeFontRefused" xml:space="preserve">
-    <value>The font {0} is not installed or not fixed-width, so the terminal uses its default font. To change it, close QPortico and edit font.family in qportico.conf.</value>
+    <value>The font {0} is not installed or not fixed-width, so the terminal uses its default font. To change it, open the preferences.</value>
   </data>
   <data name="NoticeFontSize" xml:space="preserve">
     <value>Font size {0} pt</value>
@@ -1087,5 +1087,71 @@ Known:
   <data name="ProgramErrors" xml:space="preserve">
     <value>The program wrote this:
 {0}</value>
+  </data>
+  <data name="MacMinimize" xml:space="preserve">
+    <value>Minimize</value>
+  </data>
+  <data name="MacZoom" xml:space="preserve">
+    <value>Zoom</value>
+  </data>
+  <data name="MacAllToFront" xml:space="preserve">
+    <value>Bring All to Front</value>
+  </data>
+  <data name="CommandPreferences" xml:space="preserve">
+    <value>_Preferences...</value>
+  </data>
+  <data name="PreferencesTitle" xml:space="preserve">
+    <value>Preferences</value>
+  </data>
+  <data name="PreferencesTheme" xml:space="preserve">
+    <value>_Theme</value>
+  </data>
+  <data name="PreferencesColors" xml:space="preserve">
+    <value>Terminal _colors</value>
+  </data>
+  <data name="PreferencesFont" xml:space="preserve">
+    <value>_Font</value>
+  </data>
+  <data name="PreferencesFontDefault" xml:space="preserve">
+    <value>The default font</value>
+  </data>
+  <data name="PreferencesSize" xml:space="preserve">
+    <value>Font _size</value>
+  </data>
+  <data name="PreferencesDefaultSize" xml:space="preserve">
+    <value>Default ({0} points)</value>
+  </data>
+  <data name="PreferencesPoints" xml:space="preserve">
+    <value>{0} points</value>
+  </data>
+  <data name="PreferencesPictures" xml:space="preserve">
+    <value>Show _pictures in the terminal</value>
+  </data>
+  <data name="PreferencesOption" xml:space="preserve">
+    <value>Use the _left Option key as Alt</value>
+  </data>
+  <data name="PreferencesPreviewIcon" xml:space="preserve">
+    <value>Show only the _icon in taskbar previews</value>
+  </data>
+  <data name="PreferencesConnections" xml:space="preserve">
+    <value>_Most connections of a tunnel</value>
+  </data>
+  <data name="PreferencesSocks" xml:space="preserve">
+    <value>Time for a S_OCKS request</value>
+  </data>
+  <data name="PreferencesNumber" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="PreferencesSeconds" xml:space="preserve">
+    <value>{0} seconds</value>
+  </data>
+  <data name="PreferencesTunnelHint" xml:space="preserve">
+    <value>A change of these two applies to sessions that you open later.</value>
+  </data>
+  <data name="PreferencesDebugLog" xml:space="preserve">
+    <value>Write a _debug log file</value>
+  </data>
+  <data name="PreferencesBadFont" xml:space="preserve">
+    <value>QPortico cannot use this font. Enter the name of an installed fixed-width font, or leave the field empty for the default one.</value>
   </data>
 </root>

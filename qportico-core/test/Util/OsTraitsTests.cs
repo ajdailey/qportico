@@ -10,6 +10,13 @@ public sealed class OsTraitsTests : IDisposable
     public void Dispose() => _folder.Dispose();
 
     [Fact]
+    public void Each_system_has_its_previews_of_a_window() =>
+        Assert.Equal(
+            [WindowPreview.Taskbar, WindowPreview.Desktop, WindowPreview.Dock],
+            All.Select(os => os.WindowPreview)
+        );
+
+    [Fact]
     public void Only_macOS_has_Cmd_and_points_of_one_unit()
     {
         Assert.Equal([false, false, true], All.Select(os => os.HasCommandKey));

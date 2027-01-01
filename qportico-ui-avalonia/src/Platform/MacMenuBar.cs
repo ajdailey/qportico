@@ -7,7 +7,7 @@ using QPortico.App.I18n;
 namespace QPortico.Ui.Platform;
 
 /// <summary>
-/// macOS: the system menu bar. About is in the application menu, <see cref="MacApplicationMenu"/>.
+/// macOS: the system menu bar. About and Preferences are in the application menu, <see cref="MacApplicationMenu"/>.
 /// </summary>
 internal sealed class MacMenuBar : MenuBar
 {
@@ -40,12 +40,19 @@ internal sealed class MacMenuBar : MenuBar
         var bar = new NativeMenu();
         foreach (var group in MenuTable.Menus(applicationMenu: true))
         {
-            bar.Items.Add(Build(group, keymap, choose));
+            var item = (NativeMenuItem)Build(group, keymap, choose);
+            bar.Items.Add(item);
+            if (group.Text == UiText.MenuWindow)
+            {
+                MacWindowMenu.Complete(item.Menu!, window);
+            }
         }
         NativeMenu.SetMenu(window, bar);
         MacApplicationMenu.SetAbout(
             Application.Current!,
-            Build(new MenuCommand(CommandId.About, UiText.CommandAbout), keymap, choose)
+            Build(new MenuCommand(CommandId.About, UiText.CommandAbout), keymap, choose),
+            new NativeMenuItemSeparator(),
+            Build(new MenuCommand(CommandId.Preferences, UiText.CommandPreferences), keymap, choose)
         );
     }
 
@@ -76,6 +83,7 @@ internal sealed class MacMenuBar : MenuBar
         }
         var key = keys.Key switch
         {
+            StrokeKey.Comma => Key.OemComma,
             StrokeKey.Equal or StrokeKey.Plus => Key.OemPlus,
             StrokeKey.Minus => Key.OemMinus,
             StrokeKey.Zero => Key.D0,

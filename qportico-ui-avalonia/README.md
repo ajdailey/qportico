@@ -3,18 +3,36 @@
 The Avalonia views: `QPorticoApplication`, `MainWindow`, `AboutDialog`,
 `TextWindow` (the log, options and licenses), `WindowBusyCursor`, and
 `AvaloniaUiDispatcher`, the only class that posts to the UI thread. `Session` holds
-the tabs and what a tab shows, `Dialogs` the Connect and close dialogs and `MessageWindow`,
+the tabs and what a tab shows, `Dialogs` the Connect, Preferences and close dialogs and `MessageWindow`,
 `Terminal` the terminal control, and `Secrets` the
 [field for passwords](src/Secrets/README.md).
 
 - A view implements a contract from `qportico-app`, takes its text from
   `Messages` and does not reference a controller.
 - `Platform.MenuBar` places the menus: `WindowMenuBar` in the window on Windows
-  and Linux, `MacMenuBar` in the macOS menu bar, with About in the application
-  menu. `OsTraits.HasApplicationMenu` chooses the class once.
+  and Linux, `MacMenuBar` in the macOS menu bar, with About and Preferences in the application
+  menu and the items of the system from `MacWindowMenu` in the Window menu. `OsTraits.HasApplicationMenu` chooses the class once.
 - `Platform.MacApplicationMenu` gives the application its menu in `Initialize`. Avalonia
   reads that menu once, before the first window, and puts its own "About Avalonia" there
   when it finds none.
+- `Platform.MinimizedPicture` keeps the content of windows out of the previews of the system. A minimized window draws
+  nothing, and the system would go on to show its last picture. It follows each window that opens, so a new kind of
+  window needs nothing.
+
+  | System | Class | What the previews show |
+  |---|---|---|
+  | Windows | `WindowsMinimizedPicture` | The icon while the setting is on or a password shows in that window, else the content. It counts for a window that is not minimized too |
+  | macOS | `MacMinimizedPicture` | The icon, as the picture of a minimized window in the Dock |
+  | Linux | None | What the desktop keeps |
+
+- `Platform.ShownSecrets` follows `SecretField.IsShown` in all windows, also in tabs that are not selected.
+  - It hides every shown password of a window that is minimized, on Windows before the system takes the last picture.
+  - The icon comes inside the change of `IsShown`, before a character is drawn. It goes only when the window has been
+    drawn without the password and is on the screen, active or behind a window it owns. `Win+D` sends no message before it
+    minimizes a window, and leaves one with an open dialog as it is.
+  - Show a password in a `SecretField` only. Another control needs the same protection.
+- `Theme.AccentColors` makes links, and texts on the accent color of the desktop, readable at 4.5 to 1 in both themes. Do
+  not use `SystemAccentColor` for a text: it can be any color.
 - `Platform.Desktop` calls the clipboard, the file manager and the browser through
   `UiTasks`, which logs a failure and calls back. The Copy buttons of the dialogs use
   it too, as does the link in `AboutDialog`; their notice shows in the main window.
@@ -101,6 +119,9 @@ They draw with Skia, so `PaintTests` compares pixels; that needs an installed
 font.
 
 `PictureWindowTests` and `PictureCommandTests` use the real terminal engine, the other tests a scripted one.
+
+Tests of several classes take turns on the one UI thread. A test that changes what all windows share, such as
+`MinimizedPicture` or the accent color, belongs to the collection `WholeProgram`, which runs alone.
 
 Use `MouseClicks.Click` for several clicks in one place. Two `MouseDown` calls
 are a double click only when they run within 500 ms, so a busy computer makes two

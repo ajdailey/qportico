@@ -15,6 +15,7 @@ public sealed class MainController
     private readonly HelpController _help;
     private readonly SessionsController _sessions;
     private readonly SettingsSaver _saver;
+    private readonly PreferencesController _preferences;
     private bool _asking;
     private bool _closed;
 
@@ -43,6 +44,7 @@ public sealed class MainController
             () => IfOpen(() => view.ShowNotice(Messages.Get(UiText.NoticeNotSaved)))
         );
         view.SetTheme(services.Settings.Current.Theme);
+        view.SetPreviewIcon(services.Settings.Current.PreviewIcon);
         _sessions = new SessionsController(
             view,
             services,
@@ -50,6 +52,7 @@ public sealed class MainController
             new PictureExport(view, services, work, IfOpen, clock),
             clock
         );
+        _preferences = new PreferencesController(view, _saver, _sessions, _help, ChangeTheme);
         new DriveCheck(services, text => IfOpen(() => view.ShowNotice(text))).Start();
         view.CommandChosen += command =>
             services.Activity.Run(command.ToString(), () => Execute(command));
@@ -72,6 +75,9 @@ public sealed class MainController
         {
             case CommandId.Exit:
                 RequestClose();
+                break;
+            case CommandId.Preferences:
+                _preferences.Show();
                 break;
             case CommandId.ThemeSystem:
                 ChangeTheme(ThemeMode.System);

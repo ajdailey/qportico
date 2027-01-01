@@ -3,10 +3,12 @@ using System.Runtime.CompilerServices;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless.XUnit;
+using Avalonia.Input;
 using Microsoft.Extensions.Logging.Abstractions;
 using QPortico.App.Log;
 using QPortico.Core.Util.Os;
 using QPortico.Ui;
+using QPortico.Ui.Platform;
 
 namespace QPortico.Launcher.Tests;
 
@@ -18,7 +20,7 @@ namespace QPortico.Launcher.Tests;
 public sealed class MacApplicationMenuTests
 {
     [AvaloniaFact]
-    public void The_items_name_the_program()
+    public void The_items_name_the_program_and_have_the_order_of_the_system()
     {
         var application = new QPorticoApplication { Os = new MacTraits() };
         application.Initialize();
@@ -27,20 +29,50 @@ public sealed class MacApplicationMenuTests
 
         AddToolkitItems(menu);
         application.OnFrameworkInitializationCompleted();
-        QPortico.Ui.Platform.MacApplicationMenu.SetAbout(
+        MacApplicationMenu.SetAbout(
             application,
-            new NativeMenuItem("About QPortico")
+            new NativeMenuItem("About QPortico"),
+            new NativeMenuItemSeparator(),
+            new NativeMenuItem("Preferences...")
         );
 
         Assert.Same(menu, NativeMenu.GetMenu(application));
+        // The name of Hide is that of Application.Current, which is the one of the tests.
         Assert.Equal(
-            ["About QPortico", "Services", "Hide Others", "Show All", "Quit QPortico"],
-            menu.Items.Where(item => item is not NativeMenuItemSeparator)
-                .OfType<NativeMenuItem>()
-                .Select(item => item.Header)
-                // It names Application.Current, which is that of the tests.
-                .Where(header => header != $"Hide {Application.Current!.Name}")
+            [
+                "About QPortico",
+                "-",
+                "Preferences...",
+                "-",
+                "Services",
+                "-",
+                $"Hide {Application.Current!.Name}",
+                "Hide Others",
+                "Show All",
+                "-",
+                "Quit QPortico",
+            ],
+            menu.Items.Select(item => item is NativeMenuItem named ? named.Header : "-")
         );
+    }
+
+    /// <summary>The toolkit gives Hide Others the letter of Quit.</summary>
+    [AvaloniaFact]
+    public void Each_item_of_the_toolkit_has_the_key_of_the_system()
+    {
+        var application = new QPorticoApplication { Os = new MacTraits() };
+        application.Initialize();
+        var menu = NativeMenu.GetMenu(application)!;
+
+        AddToolkitItems(menu);
+        application.OnFrameworkInitializationCompleted();
+
+        var items = menu.Items.OfType<NativeMenuItem>().ToList();
+        Assert.Equal(KeyGesture.Parse("Cmd+Alt+H"), Keys("Hide Others"));
+        Assert.Equal(KeyGesture.Parse("Cmd+H"), Keys($"Hide {Application.Current!.Name}"));
+        Assert.Equal(KeyGesture.Parse("Cmd+Q"), Keys("Quit QPortico"));
+
+        KeyGesture? Keys(string header) => items.Single(item => item.Header == header).Gesture;
     }
 
     [AvaloniaFact]
@@ -68,7 +100,7 @@ public sealed class MacApplicationMenuTests
 
             Assert.Same(menu, NativeMenu.GetMenu(Application.Current!));
             Assert.Equal(
-                ["About QPortico", "mock"],
+                ["About QPortico", "-", "Preferences...", "mock"],
                 menu.Items.OfType<NativeMenuItem>().Select(item => item.Header)
             );
         }

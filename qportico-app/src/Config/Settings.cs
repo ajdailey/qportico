@@ -23,6 +23,11 @@ public sealed record Settings(
     /// <summary><c>keys.option.alt</c>: the left Option key works as Alt in terminals, on macOS.</summary>
     public bool LeftOptionAsAlt { get; init; }
 
+    /// <summary>
+    /// <c>taskbar.icon-only</c>: the previews of the taskbar show the icon in place of the window, on Windows.
+    /// </summary>
+    public bool PreviewIcon { get; init; }
+
     /// <summary><c>config.seen</c>: the notes about the computer's SSH configuration that were shown.</summary>
     public SeenHashes Seen { get; init; }
 

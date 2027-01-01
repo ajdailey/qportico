@@ -74,6 +74,7 @@ public sealed class SettingsStore(string folder, OsTraits os, ILogger log)
             {
                 Pictures = Choose("view.pictures", true, true, false),
                 LeftOptionAsAlt = Choose("keys.option.alt", false, true, false),
+                PreviewIcon = Choose("taskbar.icon-only", false, true, false),
                 Seen = ReadSeen(),
                 AllowedRoutes = ReadAllowed("config.allowed", RouteHashes.Parse),
                 AllowedCommands = ReadAllowed("commands.allowed", CommandHashes.Parse),
@@ -110,6 +111,7 @@ public sealed class SettingsStore(string folder, OsTraits os, ILogger log)
             _values["view.colors"] = Current.Colors;
             _values["view.pictures"] = Text(Current.Pictures);
             _values["keys.option.alt"] = Text(Current.LeftOptionAsAlt);
+            _values["taskbar.icon-only"] = Text(Current.PreviewIcon);
             _values["config.seen"] = Current.Seen.ToString();
             _values["config.allowed"] = Current.AllowedRoutes.ToString();
             _values["commands.allowed"] = Current.AllowedCommands.ToString();
@@ -274,13 +276,16 @@ public sealed class SettingsStore(string folder, OsTraits os, ILogger log)
     {
         const string key = "font.family";
         var family = _values.GetValueOrDefault(key, "");
-        // The toolkit reads a font from the address before a #.
-        if (family.Length > FontSettings.FamilyLength || family.Contains('#'))
+        if (family.Length == 0)
         {
-            Ignore(key, family);
-            family = "";
+            return null;
         }
-        return family.Length == 0 ? null : family;
+        if (FontSettings.IsFamily(family))
+        {
+            return family;
+        }
+        Ignore(key, family);
+        return null;
     }
 
     private void Ignore(string key, string value) =>

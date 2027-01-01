@@ -27,6 +27,9 @@ public enum StrokeKey
     /// <summary>The letter W.</summary>
     W,
 
+    /// <summary>The comma.</summary>
+    Comma,
+
     /// <summary>The character <c>=</c>.</summary>
     Equal,
 
@@ -63,6 +66,7 @@ public readonly record struct KeyStroke(StrokeKey Key, bool Shift = false)
     {
         var key = Key switch
         {
+            StrokeKey.Comma => ",",
             StrokeKey.Equal => "=",
             StrokeKey.Plus => "+",
             StrokeKey.Minus => "-",

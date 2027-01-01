@@ -87,10 +87,13 @@ whole delay once it runs.
 | `font.size` | 4 to 72 points; 0 for the platform's | `0` |
 | `font.zoom` | 4 to 72 points, set by the zoom commands in place of `font.size`; 0 for none | `0` |
 | `log.file` | `true`, `false` | `false` |
+| `taskbar.icon-only` | `true`, `false`: on Windows, the previews of the taskbar show the icon in place of the window. Other systems ignore it | `false` |
 | `tunnel.connections` | 8 to 1024: the most connections of a tunnel at a time | `256` |
 | `tunnel.socks.seconds` | 5 to 300: the time a SOCKS client has for its request | `30` |
 
-A new connection to a host takes the values read at the start of the program.
+`PreferencesController` changes these keys through the Preferences dialog, except `config.*`, `commands.allowed` and
+`font.zoom`, which it clears for a new size. It applies only what the user changed in the dialog. An edit of the file
+counts at the next start.
 
 `Load` and `Update` handle a bad file as follows:
 
@@ -104,7 +107,8 @@ A new connection to a host takes the values read at the start of the program.
 
 A `font.family` that is proportional or not installed gives a notice and a warning at
 the start. The terminal then uses the platform's font, and the setting stays. Where a
-view offers fonts, it offers only those `IMainView.IsFixedWidth` accepts.
+view takes the name of a font, it takes only one that `FontSettings.IsFamily` and `IMainView.IsFixedWidth` accept: a line
+end in a name would add a setting to the file.
 
 `DriveCheck` asks once at the start whether the drives of the settings folder and
 `~/.ssh` store access rights, by `OsTraits.StoresAccess`. If not, it shows one notice

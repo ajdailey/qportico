@@ -46,6 +46,9 @@ public sealed class WindowsTraits : OsTraits
     ["Cascadia Mono", "Consolas", "Courier New"];
 
     /// <inheritdoc/>
+    public override WindowPreview WindowPreview => WindowPreview.Taskbar;
+
+    /// <inheritdoc/>
     public override string SshAgentPipe => "openssh-ssh-agent";
 
     /// <inheritdoc/>

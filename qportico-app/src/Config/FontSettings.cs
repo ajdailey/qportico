@@ -15,6 +15,15 @@ public readonly record struct FontSettings(string? Family = null, int Size = 0, 
     /// <summary>The longest family name.</summary>
     public const int FamilyLength = 128;
 
+    /// <summary>Tells whether a text can be the name of a family.</summary>
+    /// <param name="family">The text.</param>
+    public static bool IsFamily(string family) =>
+        family.Length is > 0 and <= FamilyLength
+        // The toolkit reads a font from the address before a #.
+        && !family.Contains('#')
+        // A line end would add a setting to the file.
+        && !family.Any(char.IsControl);
+
     /// <summary>Returns the size to draw with: the zoomed, else the set, else the platform's.</summary>
     /// <param name="platform">The platform's size.</param>
     public int Effective(int platform) =>

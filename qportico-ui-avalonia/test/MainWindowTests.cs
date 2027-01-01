@@ -128,7 +128,7 @@ public sealed class MainWindowTests : IDisposable
     }
 
     [AvaloniaFact]
-    public void On_macOS_the_menus_are_native_and_About_is_in_the_application_menu()
+    public void On_macOS_the_menus_are_native_and_About_and_Preferences_are_in_the_application_menu()
     {
         var window = new MainWindow(new MacTraits(), new UiActivity(), NullLoggerFactory.Instance);
 
@@ -137,7 +137,10 @@ public sealed class MainWindowTests : IDisposable
             ["File", "Edit", "View", "Window", "Help"],
             Labels(NativeMenu.GetMenu(window)!)
         );
-        Assert.Equal(["About QPortico"], Labels(NativeMenu.GetMenu(Application.Current!)!));
+        Assert.Equal(
+            ["About QPortico", "-", "Preferences..."],
+            Labels(NativeMenu.GetMenu(Application.Current!)!)
+        );
         var zoom = NativeMenu
             .GetMenu(window)!
             .Items.OfType<NativeMenuItem>()

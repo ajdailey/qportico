@@ -32,6 +32,9 @@ internal sealed class HelpController
         services.Recent.Warned += MarkWarning;
     }
 
+    /// <summary>Whether the debug log file is open.</summary>
+    internal bool IsLogging => _services.LogFile.IsOpen;
+
     /// <summary>Stops following warnings; call it when the window has closed.</summary>
     internal void Detach() => _services.Recent.Warned -= MarkWarning;
 
@@ -50,7 +53,7 @@ internal sealed class HelpController
                 ShowLog();
                 break;
             case CommandId.DebugLogFile:
-                SwitchDebugLog(!_services.LogFile.IsOpen);
+                SwitchDebugLog(!IsLogging);
                 break;
             case CommandId.OpenLogFolder:
                 OpenFolder(_services.LogFile.Folder);
@@ -92,7 +95,9 @@ internal sealed class HelpController
         );
     }
 
-    private void SwitchDebugLog(bool on)
+    /// <summary>Opens or closes the debug log file and saves the choice.</summary>
+    /// <param name="on">True to open it.</param>
+    internal void SwitchDebugLog(bool on)
     {
         // The item shows the file's real state, so it stays as it was when the switch fails.
         _view.SetMark(CommandId.DebugLogFile, !on);

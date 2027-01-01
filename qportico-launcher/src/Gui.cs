@@ -122,7 +122,8 @@ internal static class Gui
                     .Configure(() =>
                         new QPorticoApplication(
                             () => ComposeMainWindow(services, commandLine.Destination, out hook),
-                            keyboard
+                            keyboard,
+                            logs.CreateLogger<QPorticoApplication>()
                         )
                     )
                     .UsePlatformDetect()

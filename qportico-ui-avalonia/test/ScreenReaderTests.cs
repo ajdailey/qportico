@@ -3,8 +3,10 @@ using Avalonia.Automation.Peers;
 using Avalonia.Controls;
 using Avalonia.Headless.XUnit;
 using Microsoft.Extensions.Logging.Abstractions;
+using QPortico.App.Config;
 using QPortico.App.Log;
 using QPortico.Core.Config;
+using QPortico.Core.Util.Os;
 using QPortico.Ui.Dialogs;
 
 namespace QPortico.Ui.Tests;
@@ -24,6 +26,8 @@ public sealed class ScreenReaderTests
             ),
         [typeof(CloseDialog)] = () => new CloseDialog("mock", _ => { }),
         [typeof(ConnectDialog)] = () => new ConnectDialog(new("", "", ""), _ => null),
+        [typeof(PreferencesDialog)] = () =>
+            new PreferencesDialog(Preferences.Of(new Settings()), new MacTraits(), _ => null),
         [typeof(MessageWindow)] = () => new MessageWindow("mock", "mock"),
         [typeof(TextWindow)] = () => new TextWindow("mock", "mock", atEnd: false, _ => { }),
     };

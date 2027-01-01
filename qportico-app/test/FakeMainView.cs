@@ -108,6 +108,20 @@ internal sealed class FakeMainView : IMainView
     public void AskConnect(ConnectForm fields, Func<ConnectForm, string?> submit) =>
         (Connect, Submit) = (fields, submit);
 
+    /// <summary>The Preferences dialog: what it shows, and what takes its answer.</summary>
+    internal (Preferences Shown, Func<Preferences, string?> Submit)? Preferences
+    {
+        get;
+        private set;
+    }
+
+    internal bool PreviewIcon { get; private set; }
+
+    public void ShowPreferences(Preferences current, Func<Preferences, string?> submit) =>
+        Preferences = (current, submit);
+
+    public void SetPreviewIcon(bool isOn) => PreviewIcon = isOn;
+
     public void AskClose(string text, Action<bool> answered) =>
         (CloseQuestion, CloseAnswer) = (text, answered);
 

@@ -244,6 +244,43 @@ public sealed class SettingsStoreTests : IDisposable
         Assert.True(store.Update(settings => settings with { Theme = ThemeMode.Light }));
     }
 
+    /// <summary>The file has one setting in a line.</summary>
+    [Fact]
+    public void A_font_family_is_a_name_in_one_line()
+    {
+        Assert.True(FontSettings.IsFamily("Mock Mono"));
+        Assert.True(FontSettings.IsFamily(new string('m', FontSettings.FamilyLength)));
+        foreach (
+            var refused in new[]
+            {
+                "",
+                "Mock\nlog.file=true",
+                "Mock\rMono",
+                "Mock\0",
+                "file:///mock.ttf#Mono",
+                new string('m', FontSettings.FamilyLength + 1),
+            }
+        )
+        {
+            Assert.False(FontSettings.IsFamily(refused));
+        }
+    }
+
+    [Fact]
+    public void The_icon_in_the_previews_is_off_until_it_is_set()
+    {
+        var store = Create();
+        Assert.False(store.Load().PreviewIcon);
+
+        Assert.True(store.Update(settings => settings with { PreviewIcon = true }));
+
+        Assert.Contains(
+            "taskbar.icon-only=true",
+            File.ReadAllText(_folder.File(SettingsStore.FileName))
+        );
+        Assert.True(Create().Load().PreviewIcon);
+    }
+
     [Fact]
     public void A_font_family_that_names_an_address_is_ignored()
     {

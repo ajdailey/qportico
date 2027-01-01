@@ -43,6 +43,13 @@ public interface IMainView
     /// <param name="mode">The mode.</param>
     void SetTheme(ThemeMode mode);
 
+    /// <summary>
+    /// Shows the icon of the program in the previews of the taskbar, or the windows. It has no effect on a system
+    /// where this is no choice.
+    /// </summary>
+    /// <param name="isOn">True for the icon.</param>
+    void SetPreviewIcon(bool isOn);
+
     /// <summary>Sets or clears the mark of a menu item.</summary>
     /// <param name="command">The item's command.</param>
     /// <param name="marked">True to set it.</param>
@@ -75,6 +82,13 @@ public interface IMainView
     /// Takes the fields; returns the error to show, or null to close the dialog.
     /// </param>
     void AskConnect(ConnectForm fields, Func<ConnectForm, string?> submit);
+
+    /// <summary>Opens the Preferences dialog, unless it is open.</summary>
+    /// <param name="current">What it shows first.</param>
+    /// <param name="submit">
+    /// Takes the choice after OK; returns the error to show, or null to close the dialog.
+    /// </param>
+    void ShowPreferences(Preferences current, Func<Preferences, string?> submit);
 
     /// <summary>Asks whether to close the window. Not called again before it is answered.</summary>
     /// <param name="text">The question.</param>

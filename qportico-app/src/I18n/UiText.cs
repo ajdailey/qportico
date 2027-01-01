@@ -1024,4 +1024,70 @@ public enum UiText
 
     /// <summary>The end of its errors; 0 is that text in quotation marks.</summary>
     ProgramErrors,
+
+    /// <summary>Window, Minimize, as the system names it.</summary>
+    MacMinimize,
+
+    /// <summary>Window, Zoom, as the system names it.</summary>
+    MacZoom,
+
+    /// <summary>Window, Bring All to Front, as the system names it.</summary>
+    MacAllToFront,
+
+    /// <summary>Opens the preferences.</summary>
+    CommandPreferences,
+
+    /// <summary>The Preferences dialog's title.</summary>
+    PreferencesTitle,
+
+    /// <summary>The list of light and dark modes.</summary>
+    PreferencesTheme,
+
+    /// <summary>The list of color schemes.</summary>
+    PreferencesColors,
+
+    /// <summary>The name of the terminal's font.</summary>
+    PreferencesFont,
+
+    /// <summary>Stands in the empty field for the font.</summary>
+    PreferencesFontDefault,
+
+    /// <summary>The list of font sizes.</summary>
+    PreferencesSize,
+
+    /// <summary>The platform's font size; 0 is the size.</summary>
+    PreferencesDefaultSize,
+
+    /// <summary>A font size.</summary>
+    PreferencesPoints,
+
+    /// <summary>Shows the pictures of programs.</summary>
+    PreferencesPictures,
+
+    /// <summary>Makes the left Option key Alt, on macOS.</summary>
+    PreferencesOption,
+
+    /// <summary>Keeps windows out of the previews, on Windows.</summary>
+    PreferencesPreviewIcon,
+
+    /// <summary>The list of limits of a tunnel.</summary>
+    PreferencesConnections,
+
+    /// <summary>The list of times for a SOCKS request.</summary>
+    PreferencesSocks,
+
+    /// <summary>A number.</summary>
+    PreferencesNumber,
+
+    /// <summary>A time.</summary>
+    PreferencesSeconds,
+
+    /// <summary>Below the two limits of a tunnel.</summary>
+    PreferencesTunnelHint,
+
+    /// <summary>Writes the debug log file.</summary>
+    PreferencesDebugLog,
+
+    /// <summary>The font is missing or unsuitable.</summary>
+    PreferencesBadFont,
 }

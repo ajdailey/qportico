@@ -15,6 +15,9 @@ public static class MenuTable
                 new MenuCommand(CommandId.ConnectAgain, UiText.CommandConnectAgain),
                 new MenuSeparator(),
                 new MenuCommand(CommandId.CloseTab, UiText.CommandCloseTab),
+                new MenuSeparator(),
+                new MenuCommand(CommandId.Preferences, UiText.CommandPreferences),
+                new MenuSeparator(),
                 new MenuCommand(CommandId.Exit, UiText.CommandExit),
             ]
         ),
@@ -116,7 +119,7 @@ public static class MenuTable
 
     /// <summary>Returns the menus of the menu bar.</summary>
     /// <param name="applicationMenu">
-    /// True on macOS, whose application menu holds About and Exit; the menu bar leaves them out, and a menu
+    /// True on macOS, whose application menu holds About, Preferences and Exit; the menu bar leaves them out, and a menu
     /// left empty with them. Elsewhere it leaves out the command for the Option key.
     /// </param>
     public static IReadOnlyList<MenuGroup> Menus(bool applicationMenu) =>
@@ -124,7 +127,7 @@ public static class MenuTable
             .. _menus
                 .Select(menu =>
                     applicationMenu
-                        ? Without(menu, CommandId.About, CommandId.Exit)
+                        ? Without(menu, CommandId.About, CommandId.Preferences, CommandId.Exit)
                         : Without(menu, CommandId.LeftOptionAsAlt)
                 )
                 .Where(menu => menu.Entries.Count > 0),

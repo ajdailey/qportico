@@ -26,12 +26,34 @@ internal sealed class SettingsSaver(
     private Func<Settings, Settings>? _pending;
     private bool _running;
 
+    /// <summary>The settings with every change, also one that is not saved yet.</summary>
+    internal Settings Latest
+    {
+        get
+        {
+            lock (_lock)
+            {
+                return field;
+            }
+        }
+        // Inside the lock.
+        private set;
+    } = settings.Current;
+
     /// <summary>Saves a change. Callable from any thread.</summary>
-    /// <param name="change">Returns the new settings from the current ones.</param>
+    /// <param name="change">Returns the new settings from the current ones. It runs twice.</param>
     internal void Save(Func<Settings, Settings> change)
     {
         lock (_lock)
         {
+            try
+            {
+                Latest = change(Latest);
+            }
+            catch (Exception)
+            {
+                // The worker reports it.
+            }
             var earlier = _pending;
             _pending = earlier is null ? change : current => change(earlier(current));
             if (!_running)

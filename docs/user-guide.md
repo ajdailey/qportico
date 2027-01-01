@@ -168,13 +168,7 @@ set -as terminal-features 'xterm*:extkeys'
 tab, from 4 to 72 points. **Reset Zoom** (`Ctrl+0`, macOS: `Cmd+0`) returns to the
 set size. QPortico keeps the size for the next start.
 
-To set another font or size, close QPortico and edit `qportico.conf` in the
-[settings folder](#settings-folder):
-
-| Setting | Value |
-|---|---|
-| `font.family` | The name of a fixed-width font. Empty uses the platform's: Cascadia Mono or Consolas on Windows, Menlo on macOS, an installed one such as Liberation Mono on Linux. QPortico uses that too, with a message in the status bar, when the font is not installed or not fixed-width |
-| `font.size` | The size in points, 4 to 72. `0` uses the platform's: 12 on macOS, 11 elsewhere |
+To set another font or size, [change the preferences](#change-the-preferences).
 
 ### Show or hide pictures
 
@@ -371,21 +365,19 @@ To limit it to your computer, remove the address before the port in the line.
 
 ## Limit tunnels
 
-Two settings limit the tunnels of your SSH configuration file. To change one, close QPortico and edit `qportico.conf` in
-the [settings folder](#settings-folder):
+Two preferences limit the tunnels of your SSH configuration file. To change one, select **File > Preferences...** (macOS:
+**QPortico > Preferences...**). A change applies to sessions that you open later.
 
-| Setting | Value |
+| Preference | Choices |
 |---|---|
-| `tunnel.connections` | The most connections of a tunnel at a time, 8 to 1024. The default is 256. Each connection can take 2 MB of memory |
-| `tunnel.socks.seconds` | The time a program has to tell a SOCKS tunnel where to connect, 5 to 300 seconds. The default is 30 |
-
-QPortico uses the default for a value outside these limits and logs a warning.
+| **Most connections of a tunnel** | 8 to 1024 at a time. The default is 256. Each connection can take 2 MB of memory |
+| **Time for a SOCKS request** | 5 to 300 seconds. A program has this time to tell a SOCKS tunnel where to connect. The default is 30 |
 
 A tunnel can refuse new programs. The status bar then shows a warning.
 
 | Cause | What to do |
 |---|---|
-| The tunnel is full | Raise `tunnel.connections` |
+| The tunnel is full | Raise **Most connections of a tunnel** in the preferences, then connect again |
 | The tunnel is not full, but the host still holds many of its connections that have ended on your computer | If it goes on, connect to the host again |
 
 Before a full tunnel refuses a program, it ends a connection that has been quiet for at least 30 seconds, if one side
@@ -419,6 +411,16 @@ who can change `known_hosts`.
 - After you paste a password, copy something else, and clear the history of a clipboard manager. The password stays on
   the clipboard.
 - Encrypt the disk. Parts of a password or key can stay in memory after use, and the system can write memory to the disk.
+
+### Keep the window out of previews
+
+When you show a password that you typed, QPortico hides it again when you minimize the window.
+
+| System | What a preview of the window shows |
+|---|---|
+| Windows | The content of the window, also in the taskbar and with `Alt+Tab`. While a password shows, only the icon of QPortico. To show only the icon at all times, select **Show only the icon in taskbar previews** in the preferences |
+| macOS | For a minimized window in the Dock, only the icon of QPortico |
+| Linux | What the desktop shows, which can be the last picture of the window, with a password that showed. Hide the password before you minimize the window |
 
 ### Know what others can learn
 
@@ -457,6 +459,7 @@ with a letter need `Shift`.
 |---|---|---|
 | Connect | `Ctrl+Shift+N` | `Cmd+N` |
 | Close Tab | `Ctrl+Shift+W` | `Cmd+W` |
+| Preferences | `Ctrl+,` | `Cmd+,` |
 | Exit | `Ctrl+Shift+Q` | `Cmd+Q` (Quit) |
 | Copy | `Ctrl+Shift+C` | `Cmd+C` |
 | Paste | `Ctrl+Shift+V` | `Cmd+V` |
@@ -467,6 +470,7 @@ with a letter need `Shift`.
 | Go to Question | `Ctrl+Shift+J` | `Cmd+J` |
 | Next Tab | `Ctrl+PgDn` | `Cmd+PgDn` |
 | Previous Tab | `Ctrl+PgUp` | `Cmd+PgUp` |
+| Minimize | The system's key | `Cmd+M` |
 
 On Windows and Linux, `Alt` with a letter goes to the program in the terminal. To
 open a menu from the keyboard, press and release the left `Alt` key alone, then
@@ -485,6 +489,26 @@ for the next start.
 `@` or `[` on a keyboard that has them on `Option`. In all other fields both keys type characters.
 
 A held letter repeats in QPortico and does not open the list of accents.
+
+## Change the preferences
+
+Select **File > Preferences...** (macOS: **QPortico > Preferences...**). A change applies at once, except where the table
+says otherwise, and QPortico keeps it for the next start.
+
+| Preference | Choices |
+|---|---|
+| **Theme** | **System**, **Light** or **Dark**. See [Change the theme and colors](#change-the-theme-and-colors) |
+| **Terminal colors** | **Follow theme** or a color scheme |
+| **Font** | The name of an installed fixed-width font. Leave it empty for the default one: Cascadia Mono or Consolas on Windows, Menlo on macOS, an installed one such as Liberation Mono on Linux |
+| **Font size** | 8 to 72 points, or the default: 12 on macOS, 11 elsewhere. A new size ends the zoom |
+| **Show pictures in the terminal** | On or off. See [Show or hide pictures](#show-or-hide-pictures) |
+| **Use the left Option key as Alt** | On or off, on macOS only. See [Use Option as Alt on macOS](#use-option-as-alt-on-macos) |
+| **Show only the icon in taskbar previews** | On or off, on Windows only. See [Keep the window out of previews](#keep-the-window-out-of-previews) |
+| **Most connections of a tunnel**, **Time for a SOCKS request** | For sessions that you open later. See [Limit tunnels](#limit-tunnels) |
+| **Write a debug log file** | On or off. See [Write a debug log file](#write-a-debug-log-file) |
+
+When a font from an earlier start is not installed any more, the terminal uses the default one, with a message in the
+status bar.
 
 ## Change the theme and colors
 
@@ -598,5 +622,6 @@ your browser. QPortico does not check for updates itself.
 
 ## macOS menus
 
-On macOS the menus are in the system menu bar. **About QPortico** and **Quit** are
-in the **QPortico** menu.
+On macOS the menus are in the system menu bar. **About QPortico**, **Preferences...** and
+**Quit** are in the **QPortico** menu. The **Window** menu also has **Minimize**, **Zoom** and
+**Bring All to Front**.

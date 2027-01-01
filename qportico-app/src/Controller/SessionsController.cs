@@ -36,7 +36,7 @@ internal sealed class SessionsController
     internal AllowedCommands Commands { get; }
 
     /// <summary>The font family to draw with; null for the platform's.</summary>
-    private readonly string? _family;
+    private string? _family;
 
     /// <summary>Applies the saved colors and font.</summary>
     internal SessionsController(
@@ -359,7 +359,9 @@ internal sealed class SessionsController
         _view.SetEnabled(CommandId.SavePicture, has);
     }
 
-    private void SetColors(string id)
+    /// <summary>Colors every terminal, and saves it.</summary>
+    /// <param name="id">The scheme's id, or to follow the mode.</param>
+    internal void SetColors(string id)
     {
         _colors = id;
         MarkColors();
@@ -367,7 +369,8 @@ internal sealed class SessionsController
         _saver.Save(settings => settings with { Colors = id });
     }
 
-    private void SetPictures(bool shown)
+    /// <summary>Shows the pictures of programs or not, and saves it.</summary>
+    internal void SetPictures(bool shown)
     {
         _pictures = shown;
         _view.SetMark(CommandId.Pictures, shown);
@@ -375,7 +378,8 @@ internal sealed class SessionsController
         _saver.Save(settings => settings with { Pictures = shown });
     }
 
-    private void SetLeftOptionAsAlt(bool on)
+    /// <summary>Makes the left Option key Alt or not, and saves it.</summary>
+    internal void SetLeftOptionAsAlt(bool on)
     {
         _leftOptionAsAlt = on;
         _view.SetMark(CommandId.LeftOptionAsAlt, on);
@@ -383,17 +387,25 @@ internal sealed class SessionsController
         _saver.Save(settings => settings with { LeftOptionAsAlt = on });
     }
 
-    private void SetFont(FontSettings font)
+    /// <summary>Changes the font of every terminal, and saves it.</summary>
+    internal void SetFont(FontSettings font)
     {
         if (font == _font)
         {
             return;
         }
+        var before = _font;
         _font = font;
+        if (font.Family != before.Family)
+        {
+            _family = Usable(font.Family);
+        }
         ApplyLook();
-        _view.ShowNotice(
-            Messages.Format(UiText.NoticeFontSize, font.Effective(_services.Os.TerminalFontPoints))
-        );
+        if (font with { Family = null } != before with { Family = null })
+        {
+            var points = font.Effective(_services.Os.TerminalFontPoints);
+            _view.ShowNotice(Messages.Format(UiText.NoticeFontSize, points));
+        }
         _saver.Save(settings => settings with { Font = font });
     }
 

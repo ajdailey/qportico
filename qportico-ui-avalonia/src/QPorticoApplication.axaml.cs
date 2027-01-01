@@ -2,8 +2,12 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
+using Avalonia.Platform;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
 using QPortico.Core.Util.Os;
 using QPortico.Ui.Platform;
+using QPortico.Ui.Theme;
 
 namespace QPortico.Ui;
 
@@ -17,6 +21,7 @@ public sealed partial class QPorticoApplication : Application
     public const string TextLibrary = "libHarfBuzzSharp";
 
     private readonly Func<Window>? _mainWindow;
+    private readonly ILogger _log = NullLogger.Instance;
 
     /// <summary>Creates the application without a window, for the designer and tests.</summary>
     public QPorticoApplication() { }
@@ -26,10 +31,16 @@ public sealed partial class QPorticoApplication : Application
     /// <param name="keyboard">
     /// Shows that typed passwords are kept from other programs. The caller ends it after the UI loop.
     /// </param>
-    public QPorticoApplication(Func<Window> mainWindow, SecureKeyboardUse keyboard)
+    /// <param name="log">Receives failures of what all windows have; null for a start without a log.</param>
+    public QPorticoApplication(
+        Func<Window> mainWindow,
+        SecureKeyboardUse keyboard,
+        ILogger? log = null
+    )
     {
         ArgumentNullException.ThrowIfNull(keyboard);
         _mainWindow = mainWindow;
+        _log = log ?? _log;
     }
 
     /// <summary>The platform's values.</summary>
@@ -50,12 +61,20 @@ public sealed partial class QPorticoApplication : Application
     {
         if (Os.HasApplicationMenu)
         {
-            MacApplicationMenu.NameQuit(this);
+            MacApplicationMenu.Correct(this);
         }
+        AccentColors.Follow(this);
+        // Before the first window.
+        MinimizedPicture.Use(MinimizedPicture.Create(Os, OpenIcon, _log), _log);
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
             desktop.MainWindow = _mainWindow?.Invoke();
         }
         base.OnFrameworkInitializationCompleted();
     }
+
+    /// <summary>Opens the icon of the program, a PNG.</summary>
+    /// <param name="side">One of its sides.</param>
+    internal static Stream OpenIcon(int side) =>
+        AssetLoader.Open(new Uri($"avares://QPortico.Ui.Avalonia/icons/qportico-{side}.png"));
 }

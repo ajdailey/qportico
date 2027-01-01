@@ -77,6 +77,9 @@ public sealed class MacTraits : UnixTraits
     public override BusyCursor BusyCursor => BusyCursor.Wait;
 
     /// <inheritdoc/>
+    public override WindowPreview WindowPreview => WindowPreview.Dock;
+
+    /// <inheritdoc/>
     public override bool HasApplicationMenu => true;
 
     /// <inheritdoc/>

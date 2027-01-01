@@ -10,10 +10,10 @@ reference.
 | `Command` | `CommandId`, `MenuTable`: the menus, and `Keymap`: the shortcuts, both for every platform |
 | `Connection` | `Destination`: `[user@]host[:port]`; `TargetBuilder`: how a host is reached; `SessionServices`; `HostTextLength` |
 | `Config` | `Settings` and `SettingsStore`: `qportico.conf` |
-| `Controller` | `MainController` and `HelpController`: the main window's commands; `SessionsController` and `SessionController`: the tabs; `DriveCheck`; `BusyWork` |
+| `Controller` | `MainController` and `HelpController`: the main window's commands; `SessionsController` and `SessionController`: the tabs; `PreferencesController`; `DriveCheck`; `BusyWork` |
 | `Log` | `EventLoopWatchdog`, and `UiActivity`, the trail of UI operations it logs; `MaskedLog`, which hides the user names of hosts in paths |
 | `Session` | `TerminalSession`: a terminal and its connection |
-| `Theme` | `ColorSchemes`, `Contrast` |
+| `Theme` | `ColorSchemes`; `Contrast`: the contrast of two colors, and colors changed until a text can be read |
 | `View` | `IMainView`, `ISessionView` and `IUiDispatcher`, implemented by `qportico-ui-avalonia` |
 | `I18n` | `Messages.resx`, with one `UiText` constant per entry |
 | `About` | Program name and version; the About dialog's content |

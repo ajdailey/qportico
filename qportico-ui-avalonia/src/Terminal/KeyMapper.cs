@@ -47,6 +47,7 @@ internal sealed class KeyMapper(bool mac)
             Key.PageUp => new KeyStroke(StrokeKey.PageUp, shift),
             _ => e.KeySymbol switch
             {
+                "," when !shift => new KeyStroke(StrokeKey.Comma),
                 "=" => new KeyStroke(StrokeKey.Equal),
                 "+" => new KeyStroke(StrokeKey.Plus),
                 "-" when !shift => new KeyStroke(StrokeKey.Minus),
@@ -135,6 +136,7 @@ internal sealed class KeyMapper(bool mac)
             Key.Q => new KeyStroke(StrokeKey.Q, shift),
             Key.V => new KeyStroke(StrokeKey.V, shift),
             Key.W => new KeyStroke(StrokeKey.W, shift),
+            Key.OemComma when !shift => new KeyStroke(StrokeKey.Comma),
             Key.OemPlus => new KeyStroke(shift ? StrokeKey.Plus : StrokeKey.Equal),
             Key.OemMinus when !shift => new KeyStroke(StrokeKey.Minus),
             Key.D0 when !shift => new KeyStroke(StrokeKey.Zero),

@@ -53,6 +53,8 @@ internal static class AccessKeys
         var all = root.GetVisualDescendants()
             .OfType<ContentControl>()
             .Where(control => control.Content is string { Length: > 0 })
+            // The choice that a closed list shows, which a screen reader gets as the value of the list.
+            .Where(control => control.TemplatedParent is not ComboBox)
             .ToList();
         Assert.All(all, control => CheckName(control, (string)control.Content!));
         return all.Count;

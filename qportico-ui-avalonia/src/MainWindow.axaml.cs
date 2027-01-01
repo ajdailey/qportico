@@ -170,6 +170,9 @@ public sealed partial class MainWindow : Window, IMainView
     }
 
     /// <inheritdoc/>
+    public void SetPreviewIcon(bool isOn) => MinimizedPicture.IsOn = isOn;
+
+    /// <inheritdoc/>
     public void SetMark(CommandId command, bool marked) => MenuBar.SetMark(command, marked);
 
     /// <inheritdoc/>
@@ -205,6 +208,15 @@ public sealed partial class MainWindow : Window, IMainView
     /// <inheritdoc/>
     public void AskConnect(ConnectForm fields, Func<ConnectForm, string?> submit) =>
         ShowOver(new ConnectDialog(fields, submit));
+
+    /// <inheritdoc/>
+    public void ShowPreferences(Preferences current, Func<Preferences, string?> submit)
+    {
+        if (!OwnedWindows.OfType<PreferencesDialog>().Any())
+        {
+            ShowOver(new PreferencesDialog(current, _os, submit));
+        }
+    }
 
     /// <inheritdoc/>
     public void AskClose(string text, Action<bool> answered) =>

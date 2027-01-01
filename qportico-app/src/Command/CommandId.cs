@@ -12,6 +12,9 @@ public enum CommandId
     /// <summary>Closes the session's tab.</summary>
     CloseTab,
 
+    /// <summary>Opens the dialog with the preferences.</summary>
+    Preferences,
+
     /// <summary>Ends the program.</summary>
     Exit,
 
