@@ -24,8 +24,9 @@ internal sealed class ManagedHost : IAsyncDisposable
     private readonly SshSessionConfiguration _configuration = new();
     private readonly TcpListener _listener = new(IPAddress.Loopback, 0);
     private readonly ConcurrentBag<SshServerSession> _sessions = [];
+    private readonly ConcurrentBag<TcpClient> _clients = [];
     private readonly ConcurrentBag<HostTunnels> _tunnels = [];
-    private readonly ConcurrentBag<Task> _connecting = [];
+    private readonly ConcurrentBag<Task<SshServerSession?>> _connecting = [];
     private readonly TraceSource _trace = new("host", SourceLevels.Off);
     private readonly IKeyPair _key;
     private readonly Task _accepting;
@@ -91,19 +92,15 @@ internal sealed class ManagedHost : IAsyncDisposable
     /// <summary>The programs it ran, in the order they started.</summary>
     internal ConcurrentQueue<HostProgram> Programs { get; } = [];
 
-    /// <summary>Drops every connection without a goodbye.</summary>
+    /// <summary>
+    /// Drops every connection without a goodbye. The library then closes the session by itself. Do not dispose it here:
+    /// the client can have gone at the same moment, and the library is not made for two at once.
+    /// </summary>
     internal void DropConnections()
     {
-        foreach (var session in _sessions)
+        foreach (var client in _clients)
         {
-            try
-            {
-                session.Dispose();
-            }
-            catch (NullReferenceException) when (session.IsClosed)
-            {
-                // The library closes a session whose client has gone by itself, and is not made for two at once.
-            }
+            client.Dispose();
         }
     }
 
@@ -112,11 +109,12 @@ internal sealed class ManagedHost : IAsyncDisposable
         _listener.Stop();
         await _accepting.Bounded();
         DropConnections();
+        var connected = await Task.WhenAll(_connecting).Bounded();
+        await Wait.Until(() => connected.All(session => session?.IsClosed != false));
         foreach (var tunnels in _tunnels)
         {
             await tunnels.DisposeAsync();
         }
-        await Task.WhenAll(_connecting).Bounded();
         _key.Dispose();
     }
 
@@ -181,16 +179,22 @@ internal sealed class ManagedHost : IAsyncDisposable
                     e.OpeningTask = tunnels.ConnectAsync(e);
                 }
             };
+            _clients.Add(client);
             _sessions.Add(session);
             _connecting.Add(ConnectAsync(session, client));
         }
     }
 
-    private static async Task ConnectAsync(SshServerSession session, TcpClient client)
+    /// <returns>The session, or null when no key exchange came about: the library does not close such a session.</returns>
+    private static async Task<SshServerSession?> ConnectAsync(
+        SshServerSession session,
+        TcpClient client
+    )
     {
         try
         {
             await session.ConnectAsync(client.GetStream(), CancellationToken.None);
+            return session;
         }
         catch (Exception e)
             when (e
@@ -202,6 +206,7 @@ internal sealed class ManagedHost : IAsyncDisposable
         {
             // The client gave up; a test looks at the client's side.
             client.Dispose();
+            return null;
         }
     }
 
