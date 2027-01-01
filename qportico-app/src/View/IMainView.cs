@@ -88,7 +88,16 @@ public interface IMainView
     /// <param name="submit">
     /// Takes the choice after OK; returns the error to show, or null to close the dialog.
     /// </param>
-    void ShowPreferences(Preferences current, Func<Preferences, string?> submit);
+    /// <param name="isFontRefused">True when the terminal uses the default font in place of the chosen one.</param>
+    /// <returns>The dialog, or null when one is open.</returns>
+    IPreferencesView? ShowPreferences(
+        Preferences current,
+        Func<Preferences, string?> submit,
+        bool isFontRefused
+    );
+
+    /// <summary>Reads the installed fonts.</summary>
+    IFontReader Fonts { get; }
 
     /// <summary>Asks whether to close the window. Not called again before it is answered.</summary>
     /// <param name="text">The question.</param>
@@ -119,8 +128,8 @@ public interface IMainView
     void ShowText(string title, string text, bool atEnd);
 
     /// <summary>
-    /// Tells whether a font suits a terminal: all its letters are equally wide. A choice of fonts
-    /// offers only such ones.
+    /// Tells whether a font suits a terminal: all its letters are equally wide. For the UI thread; a choice of fonts
+    /// measures with <see cref="Fonts"/>.
     /// </summary>
     /// <param name="family">
     /// The font family. A missing one is judged by the font the toolkit takes instead.

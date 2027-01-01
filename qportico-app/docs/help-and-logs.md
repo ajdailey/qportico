@@ -108,7 +108,8 @@ counts at the next start.
 A `font.family` that is proportional or not installed gives a notice and a warning at
 the start. The terminal then uses the platform's font, and the setting stays. Where a
 view takes the name of a font, it takes only one that `FontSettings.IsFamily` and `IMainView.IsFixedWidth` accept: a line
-end in a name would add a setting to the file.
+end in a name would add a setting to the file. `FontList` measures the installed fonts for the dialog on a worker and
+keeps the result until the exit.
 
 `DriveCheck` asks once at the start whether the drives of the settings folder and
 `~/.ssh` store access rights, by `OsTraits.StoresAccess`. If not, it shows one notice

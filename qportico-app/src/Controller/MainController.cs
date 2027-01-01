@@ -52,7 +52,19 @@ public sealed class MainController
             new PictureExport(view, services, work, IfOpen, clock),
             clock
         );
-        _preferences = new PreferencesController(view, _saver, _sessions, _help, ChangeTheme);
+        _preferences = new PreferencesController(
+            view,
+            _saver,
+            _sessions,
+            _help,
+            new FontList(
+                services.Workers,
+                services.Ui,
+                view.Fonts,
+                services.Logs.CreateLogger<FontList>()
+            ),
+            ChangeTheme
+        );
         new DriveCheck(services, text => IfOpen(() => view.ShowNotice(text))).Start();
         view.CommandChosen += command =>
             services.Activity.Run(command.ToString(), () => Execute(command));

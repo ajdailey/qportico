@@ -10,7 +10,7 @@ reference.
 | `Command` | `CommandId`, `MenuTable`: the menus, and `Keymap`: the shortcuts, both for every platform |
 | `Connection` | `Destination`: `[user@]host[:port]`; `TargetBuilder`: how a host is reached; `SessionServices`; `HostTextLength` |
 | `Config` | `Settings` and `SettingsStore`: `qportico.conf` |
-| `Controller` | `MainController` and `HelpController`: the main window's commands; `SessionsController` and `SessionController`: the tabs; `PreferencesController`; `DriveCheck`; `BusyWork` |
+| `Controller` | `MainController` and `HelpController`: the main window's commands; `SessionsController` and `SessionController`: the tabs; `PreferencesController`; `FontList`; `DriveCheck`; `BusyWork` |
 | `Log` | `EventLoopWatchdog`, and `UiActivity`, the trail of UI operations it logs; `MaskedLog`, which hides the user names of hosts in paths |
 | `Session` | `TerminalSession`: a terminal and its connection |
 | `Theme` | `ColorSchemes`; `Contrast`: the contrast of two colors, and colors changed until a text can be read |
@@ -100,7 +100,7 @@ calls it on its worker.
 ## Shortcuts and access keys
 
 - `Keymap` is the only place that names a key of a shortcut. `KeymapTests` fails for
-  a stroke bound twice, and for Ctrl with a letter outside macOS, which belongs to
+  a stroke bound twice, and for Ctrl with a letter or the comma outside macOS, which belongs to
   the program in the terminal.
 - `_` in a menu, button or label text marks its access key. `MenuTableTests` fails
   for a missing or repeated one.

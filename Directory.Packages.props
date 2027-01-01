@@ -16,6 +16,8 @@
     <PackageVersion Include="Microsoft.DevTunnels.Ssh.Tcp" Version="3.12.42" />
     <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.16" />
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+    <!-- The version that Avalonia.Skia asks for. -->
+    <PackageVersion Include="SkiaSharp" Version="3.119.4" />
     <PackageVersion Include="TngTech.ArchUnitNET" Version="0.13.5" />
     <PackageVersion Include="TngTech.ArchUnitNET.xUnitV3" Version="0.13.5" />
     <!-- Avalonia.Headless.XUnit accepts xunit.v3 below 4.0. -->

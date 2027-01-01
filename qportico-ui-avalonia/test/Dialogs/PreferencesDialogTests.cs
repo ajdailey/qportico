@@ -21,7 +21,7 @@ public sealed class PreferencesDialogTests
     public void It_shows_the_settings_and_gives_the_choice_back()
     {
         var dialog = Show(_defaults with { FontFamily = "Mock Mono" }, new WindowsTraits());
-        Assert.Equal("Mock Mono", Font(dialog).Text);
+        Assert.Equal("Mock Mono", Font(dialog).SelectedItem);
         Assert.Equal("256", Box(dialog, "ConnectionsBox").SelectedItem);
         Assert.Equal("30 seconds", Box(dialog, "SocksBox").SelectedItem);
         AccessKeys.CheckControls(dialog);
@@ -32,7 +32,7 @@ public sealed class PreferencesDialogTests
 
         Box(dialog, "ThemeBox").SelectedItem = "Dark";
         Box(dialog, "ColorsBox").SelectedIndex = 1;
-        Font(dialog).Text = "  ";
+        Font(dialog).SelectedIndex = 0;
         Box(dialog, "SizeBox").SelectedItem = "20 points";
         Box(dialog, "ConnectionsBox").SelectedItem = "64";
         Box(dialog, "SocksBox").SelectedItem = "60 seconds";
@@ -91,7 +91,7 @@ public sealed class PreferencesDialogTests
     [AvaloniaFact]
     public void An_error_keeps_it_open()
     {
-        var dialog = new PreferencesDialog(_defaults, new LinuxTraits(), _ => "mock error");
+        var dialog = new PreferencesDialog(_defaults, new LinuxTraits(), _ => "mock error", false);
         dialog.Show();
 
         Ok(dialog);
@@ -118,7 +118,10 @@ public sealed class PreferencesDialogTests
     public async Task The_shortcut_opens_it_once_and_OK_saves()
     {
         using var fixture = new WindowFixture();
-        fixture.Window.KeyPressQwerty(PhysicalKey.Comma, RawInputModifiers.Control);
+        fixture.Window.KeyPressQwerty(
+            PhysicalKey.Comma,
+            RawInputModifiers.Control | RawInputModifiers.Shift
+        );
         await Wait.Until(() => fixture.Window.OwnedWindows.Count == 1);
         fixture.Choose(CommandId.Preferences);
         var dialog = Assert.IsType<PreferencesDialog>(Assert.Single(fixture.Window.OwnedWindows));
@@ -129,13 +132,18 @@ public sealed class PreferencesDialogTests
         await Wait.Until(() => fixture.Settings.Current.Tunnel.SocksSeconds == 60);
     }
 
-    private PreferencesDialog Show(Preferences current, OsTraits os)
+    private PreferencesDialog Show(Preferences current, OsTraits os, bool isFontRefused = false)
     {
-        var dialog = new PreferencesDialog(current, os, choice =>
-        {
-            _chosen = choice;
-            return null;
-        });
+        var dialog = new PreferencesDialog(
+            current,
+            os,
+            choice =>
+            {
+                _chosen = choice;
+                return null;
+            },
+            isFontRefused
+        );
         dialog.Show();
         dialog.UpdateLayout();
         return dialog;
@@ -150,6 +158,5 @@ public sealed class PreferencesDialogTests
     private static CheckBox Check(PreferencesDialog dialog, string name) =>
         dialog.FindControl<CheckBox>(name)!;
 
-    private static TextBox Font(PreferencesDialog dialog) =>
-        dialog.FindControl<TextBox>("FontBox")!;
+    private static ComboBox Font(PreferencesDialog dialog) => Box(dialog, "FontBox");
 }

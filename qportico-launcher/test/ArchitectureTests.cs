@@ -28,6 +28,7 @@ public sealed class ArchitectureTests
     private static readonly (Assembly Part, string Library)[] _libraries =
     [
         (_ssh, "BouncyCastle.Cryptography"),
+        (_ui, "SkiaSharp"),
     ];
 
     private static readonly Assembly[] _shipped = Shipped.All;

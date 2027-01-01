@@ -19,7 +19,7 @@
       <Label x:Name="ColorsLabel" VerticalAlignment="Center" Padding="0" />
     </DockPanel>
     <DockPanel>
-      <TextBox x:Name="FontBox" DockPanel.Dock="Right" Width="200" />
+      <ComboBox x:Name="FontBox" DockPanel.Dock="Right" Width="300" />
       <Label x:Name="FontLabel" VerticalAlignment="Center" Padding="0" />
     </DockPanel>
     <DockPanel>

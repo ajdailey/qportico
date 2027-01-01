@@ -453,13 +453,13 @@ To look at a file that you do not trust, use `less` in place of `cat`.
 ## Keyboard shortcuts
 
 `Ctrl` with a letter goes to the program, so on Windows and Linux the shortcuts
-with a letter need `Shift`.
+with a letter or the comma need `Shift`.
 
 | Command | Windows and Linux | macOS |
 |---|---|---|
 | Connect | `Ctrl+Shift+N` | `Cmd+N` |
 | Close Tab | `Ctrl+Shift+W` | `Cmd+W` |
-| Preferences | `Ctrl+,` | `Cmd+,` |
+| Preferences | `Ctrl+Shift+,` | `Cmd+,` |
 | Exit | `Ctrl+Shift+Q` | `Cmd+Q` (Quit) |
 | Copy | `Ctrl+Shift+C` | `Cmd+C` |
 | Paste | `Ctrl+Shift+V` | `Cmd+V` |
@@ -499,7 +499,7 @@ says otherwise, and QPortico keeps it for the next start.
 |---|---|
 | **Theme** | **System**, **Light** or **Dark**. See [Change the theme and colors](#change-the-theme-and-colors) |
 | **Terminal colors** | **Follow theme** or a color scheme |
-| **Font** | The name of an installed fixed-width font. Leave it empty for the default one: Cascadia Mono or Consolas on Windows, Menlo on macOS, an installed one such as Liberation Mono on Linux |
+| **Font** | An installed fixed-width font, or **Default**: Cascadia Mono or Consolas on Windows, Menlo on macOS, an installed one such as Liberation Mono on Linux |
 | **Font size** | 8 to 72 points, or the default: 12 on macOS, 11 elsewhere. A new size ends the zoom |
 | **Show pictures in the terminal** | On or off. See [Show or hide pictures](#show-or-hide-pictures) |
 | **Use the left Option key as Alt** | On or off, on macOS only. See [Use Option as Alt on macOS](#use-option-as-alt-on-macos) |
@@ -507,8 +507,11 @@ says otherwise, and QPortico keeps it for the next start.
 | **Most connections of a tunnel**, **Time for a SOCKS request** | For sessions that you open later. See [Limit tunnels](#limit-tunnels) |
 | **Write a debug log file** | On or off. See [Write a debug log file](#write-a-debug-log-file) |
 
-When a font from an earlier start is not installed any more, the terminal uses the default one, with a message in the
-status bar.
+QPortico looks for the fixed-width fonts while the preferences are open. If you install a font, start QPortico again to
+find it in the list. To find a font by its name, select the list and type the first letters.
+
+If the font you selected earlier is not installed any more, the terminal uses the default one and the status bar shows a
+message. In the list the font has the mark **(not available)**.
 
 ## Change the theme and colors
 

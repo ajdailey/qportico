@@ -14,6 +14,9 @@ internal sealed class CellFont
 {
     private const int _styles = 4;
 
+    /// <summary>A narrow, a wide and two other characters, which are equally wide in a fixed-width font.</summary>
+    internal const string Measured = "iW0.";
+
     private readonly Dictionary<(int Character, int Style, int Width), CellGlyph> _others = [];
     private readonly CellGlyph?[] _ascii = new CellGlyph?[_styles * 128];
     private readonly GlyphTypeface?[] _faces = new GlyphTypeface?[_styles];
@@ -93,13 +96,13 @@ internal sealed class CellFont
         && IsFixedWidth(face);
 
     /// <summary>
-    /// Measures a narrow, a wide and two other characters, which it must have. The font's own mark
+    /// Measures <see cref="Measured"/>, which it must have. The font's own mark
     /// is not used: fonts with double-width characters often lack it.
     /// </summary>
     private static bool IsFixedWidth(GlyphTypeface face)
     {
         int? first = null;
-        foreach (var each in "iW0.")
+        foreach (var each in Measured)
         {
             if (
                 !face.CharacterToGlyphMap.TryGetGlyph(each, out var glyph)

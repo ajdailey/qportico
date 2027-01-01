@@ -56,6 +56,12 @@ public sealed class BusyCoverageTests
             "App.Controller.PictureExport#Run",
             _busyWork
         ),
+        // The list of fonts says that it is being read.
+        ["App.Controller.FontList#Fill"] = new(
+            Shows.OwnProgress,
+            "Ui.Dialogs.FontBoxList#.ctor",
+            "QPortico.Ui.Dialogs.FontBoxList::WaitingLine"
+        ),
         ["App.Session.TerminalSession#Start"] = _connecting,
         ["App.Session.SshAttempt#Start"] = _connecting,
         // Sends what the user types.

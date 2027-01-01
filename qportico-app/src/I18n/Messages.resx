@@ -1113,7 +1113,13 @@ Known:
     <value>_Font</value>
   </data>
   <data name="PreferencesFontDefault" xml:space="preserve">
-    <value>The default font</value>
+    <value>Default</value>
+  </data>
+  <data name="PreferencesFontRefused" xml:space="preserve">
+    <value>{0} (not available)</value>
+  </data>
+  <data name="PreferencesFontsWait" xml:space="preserve">
+    <value>Reading the installed fonts...</value>
   </data>
   <data name="PreferencesSize" xml:space="preserve">
     <value>Font _size</value>
@@ -1152,6 +1158,6 @@ Known:
     <value>Write a _debug log file</value>
   </data>
   <data name="PreferencesBadFont" xml:space="preserve">
-    <value>QPortico cannot use this font. Enter the name of an installed fixed-width font, or leave the field empty for the default one.</value>
+    <value>QPortico cannot use this font. Select another one.</value>
   </data>
 </root>

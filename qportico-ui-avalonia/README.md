@@ -49,6 +49,8 @@ the tabs and what a tab shows, `Dialogs` the Connect, Preferences and close dial
   selected tab of the active window. A yes counts from one second after that.
 - `BannerView` shows the mark of each host's banner in bold at the left edge and sets the host's text in below it. Keep
   that distance: without it a line the window wraps could look like a mark. A direct connection has no mark.
+- The comma key with Shift is a shortcut on Windows and Linux. X11 tells only what Shift types there, so
+  `KeyMapper.IsCommaKey` knows it by that character and the place of the key.
 - The window looks up each key in `Keymap` before the focused control gets it.
   `KeyMapper` translates the rest for the program in the terminal.
 - `KeyInput` holds the keys that are down, because the toolkit marks no repeat and drops a release when the focus goes.
@@ -87,6 +89,9 @@ the tabs and what a tab shows, `Dialogs` the Connect, Preferences and close dial
   `FramePainter` places each glyph on its column, so no text drifts.
 - `CellFont.IsFixedWidth` measures whether a font suits. When the system has only
   proportional ones, each glyph is centered in its cells and shrunk where it is wider.
+- `InstalledFonts` measures the fonts for the list in the preferences, on a worker and with SkiaSharp. Do not use
+  `CellFont.IsFixedWidth` or `FontManager` for that: the toolkit keeps every font it has opened, and takes one of those
+  first for a character the terminal's font lacks.
 - A character the font lacks comes from another font, shrunk to its cells. A
   character with marks is shaped alone.
 - `BoxDrawing` draws U+2500 to U+259F from pixels, so lines and blocks join at any

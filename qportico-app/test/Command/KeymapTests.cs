@@ -15,9 +15,9 @@ public sealed class KeymapTests
     }
 
     [Fact]
-    public void Ctrl_with_a_letter_is_left_to_the_program() =>
+    public void Ctrl_with_a_letter_or_the_comma_is_left_to_the_program() =>
         Assert.DoesNotContain(Keymap.Defaults(mac: false).Bindings, binding =>
-            binding.Stroke is { Shift: false, Key: <= StrokeKey.W }
+            binding.Stroke is { Shift: false, Key: <= StrokeKey.Comma }
         );
 
     [Fact]
@@ -25,6 +25,8 @@ public sealed class KeymapTests
     {
         Assert.Equal("Ctrl+Shift+C", Keymap.Defaults(mac: false).MenuText(CommandId.Copy));
         Assert.Equal("Cmd+C", Keymap.Defaults(mac: true).MenuText(CommandId.Copy));
+        Assert.Equal("Ctrl+Shift+,", Keymap.Defaults(mac: false).MenuText(CommandId.Preferences));
+        Assert.Equal("Cmd+,", Keymap.Defaults(mac: true).MenuText(CommandId.Preferences));
         Assert.Equal("Ctrl+=", Keymap.Defaults(mac: false).MenuText(CommandId.ZoomIn));
         Assert.Equal("", Keymap.Defaults(mac: false).MenuText(CommandId.About));
         Assert.Equal("", Keymap.Defaults(mac: true).MenuText(CommandId.Exit));

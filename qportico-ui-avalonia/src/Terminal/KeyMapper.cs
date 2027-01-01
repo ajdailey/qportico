@@ -45,6 +45,7 @@ internal sealed class KeyMapper(bool mac)
             Key.Subtract => new KeyStroke(StrokeKey.KeypadMinus, shift),
             Key.PageDown => new KeyStroke(StrokeKey.PageDown, shift),
             Key.PageUp => new KeyStroke(StrokeKey.PageUp, shift),
+            _ when shift && IsCommaKey(e) => new KeyStroke(StrokeKey.Comma, Shift: true),
             _ => e.KeySymbol switch
             {
                 "," when !shift => new KeyStroke(StrokeKey.Comma),
@@ -136,12 +137,27 @@ internal sealed class KeyMapper(bool mac)
             Key.Q => new KeyStroke(StrokeKey.Q, shift),
             Key.V => new KeyStroke(StrokeKey.V, shift),
             Key.W => new KeyStroke(StrokeKey.W, shift),
-            Key.OemComma when !shift => new KeyStroke(StrokeKey.Comma),
+            Key.OemComma => new KeyStroke(StrokeKey.Comma),
             Key.OemPlus => new KeyStroke(shift ? StrokeKey.Plus : StrokeKey.Equal),
             Key.OemMinus when !shift => new KeyStroke(StrokeKey.Minus),
             Key.D0 when !shift => new KeyStroke(StrokeKey.Zero),
             _ => null,
         };
+
+    /// <summary>
+    /// Reports whether a key pressed with Shift types a comma without it. Windows names the key so. X11 tells only the
+    /// character that Shift types: <c>&lt;</c> on a US keyboard, <c>;</c> on a German one and most others, <c>?</c> on a
+    /// French one, where the key has the place of the US M. An input method can leave out the place.
+    /// </summary>
+    private static bool IsCommaKey(KeyEventArgs e) =>
+        e.Key == Key.OemComma
+        || e.KeySymbol == ";"
+        || (e.KeySymbol == "?" && e.PhysicalKey is PhysicalKey.M or PhysicalKey.Comma)
+        // Another script, or a sign of its own. On a French keyboard the key in the place of the US comma types a dot.
+        || (
+            e.PhysicalKey == PhysicalKey.Comma
+            && e.Key is not (>= Key.A and <= Key.Z or Key.OemPeriod)
+        );
 
     /// <summary>
     /// Returns the letter key; on a layout of another script, the one in its place on a US keyboard.

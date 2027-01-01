@@ -24,6 +24,17 @@ public readonly record struct FontSettings(string? Family = null, int Size = 0, 
         // A line end would add a setting to the file.
         && !family.Any(char.IsControl);
 
+    /// <summary>
+    /// Tells whether an installed font can be offered: its name is saved and read back as it is. The toolkit reads a comma
+    /// as the start of another name and a dollar sign as one of its own. macOS hides fonts whose name starts with a dot.
+    /// </summary>
+    /// <param name="family">The name.</param>
+    public static bool IsListed(string family) =>
+        IsFamily(family)
+        && !family.Contains(',')
+        && family[0] is not ('.' or '$')
+        && family.Trim() == family;
+
     /// <summary>Returns the size to draw with: the zoomed, else the set, else the platform's.</summary>
     /// <param name="platform">The platform's size.</param>
     public int Effective(int platform) =>

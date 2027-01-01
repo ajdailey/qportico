@@ -210,13 +210,23 @@ public sealed partial class MainWindow : Window, IMainView
         ShowOver(new ConnectDialog(fields, submit));
 
     /// <inheritdoc/>
-    public void ShowPreferences(Preferences current, Func<Preferences, string?> submit)
+    public IPreferencesView? ShowPreferences(
+        Preferences current,
+        Func<Preferences, string?> submit,
+        bool isFontRefused
+    )
     {
-        if (!OwnedWindows.OfType<PreferencesDialog>().Any())
+        if (OwnedWindows.OfType<PreferencesDialog>().Any())
         {
-            ShowOver(new PreferencesDialog(current, _os, submit));
+            return null;
         }
+        var dialog = new PreferencesDialog(current, _os, submit, isFontRefused);
+        ShowOver(dialog);
+        return dialog;
     }
+
+    /// <inheritdoc/>
+    public IFontReader Fonts { get; init; } = new InstalledFonts();
 
     /// <inheritdoc/>
     public void AskClose(string text, Action<bool> answered) =>

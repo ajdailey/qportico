@@ -86,6 +86,9 @@ internal sealed class SessionsController
         Changed();
     }
 
+    /// <summary>Whether the terminals use the default font in place of the chosen one.</summary>
+    internal bool IsFontRefused => _font.Family is not null && _family is null;
+
     /// <summary>The number of sessions closing the window would cut off.</summary>
     internal int LiveCount => _sessions.Count(session => session.State.IsLive);
 

@@ -117,10 +117,26 @@ public sealed class KeyMapperTests
             { Key.Subtract, PhysicalKey.NumPadSubtract, "-", false, CommandId.ZoomOut },
             { Key.D0, PhysicalKey.Digit0, "0", false, CommandId.ZoomReset },
             { Key.D0, PhysicalKey.Digit0, ")", true, null },
-            { Key.OemComma, PhysicalKey.Comma, ",", false, CommandId.Preferences },
-            { Key.OemComma, PhysicalKey.Comma, null, false, CommandId.Preferences },
-            { Key.OemComma, PhysicalKey.Comma, "<", true, null },
-            { Key.OemComma, PhysicalKey.Comma, null, true, null },
+            // The comma without Shift is for the program.
+            { Key.OemComma, PhysicalKey.Comma, ",", false, null },
+            { Key.OemComma, PhysicalKey.M, null, false, null },
+            // X11: US, German, French, Hungarian, Canadian French, Russian, and a German key from an input method.
+            { Key.OemComma, PhysicalKey.Comma, "<", true, CommandId.Preferences },
+            { Key.OemSemicolon, PhysicalKey.Comma, ";", true, CommandId.Preferences },
+            { Key.OemQuestion, PhysicalKey.M, "?", true, CommandId.Preferences },
+            { Key.OemQuestion, PhysicalKey.Comma, "?", true, CommandId.Preferences },
+            { Key.OemQuotes, PhysicalKey.Comma, "'", true, CommandId.Preferences },
+            { Key.OemComma, PhysicalKey.Comma, "\u0411", true, CommandId.Preferences },
+            { Key.OemSemicolon, PhysicalKey.None, ";", true, CommandId.Preferences },
+            // Windows, with and without a character.
+            { Key.OemComma, PhysicalKey.Comma, null, true, CommandId.Preferences },
+            { Key.OemComma, PhysicalKey.M, null, true, CommandId.Preferences },
+            // Keys beside it: US slash, semicolon and M, and the French one in the place of the US comma.
+            { Key.OemQuestion, PhysicalKey.Slash, "?", true, null },
+            { Key.OemSemicolon, PhysicalKey.Semicolon, ":", true, null },
+            { Key.M, PhysicalKey.M, "M", true, null },
+            { Key.OemPeriod, PhysicalKey.Comma, ".", true, null },
+            { Key.OemSemicolon, PhysicalKey.Comma, ";", false, null },
             { Key.C, PhysicalKey.C, "C", true, CommandId.Copy },
             { Key.C, PhysicalKey.C, "\u0003", true, CommandId.Copy },
             { Key.None, PhysicalKey.C, "\u0421", true, CommandId.Copy },
@@ -144,6 +160,26 @@ public sealed class KeyMapperTests
         Assert.Equal(expected, Find(mac: false, Event(key, place, symbol, held)));
         Assert.Null(Find(mac: false, Event(key, place, symbol, held | _alt)));
         Assert.Null(Find(mac: true, Event(key, place, symbol, held)));
+    }
+
+    [AvaloniaFact]
+    public void On_macOS_Cmd_and_the_comma_open_the_preferences()
+    {
+        var comma = Event(Key.OemComma, PhysicalKey.Comma, ",", _meta);
+        Assert.Equal(CommandId.Preferences, Find(mac: true, comma));
+        var shifted = Event(Key.OemComma, PhysicalKey.Comma, "<", _meta | _shift);
+        Assert.Null(Find(mac: true, shifted));
+    }
+
+    /// <summary>The program gets it, as the comma with Ctrl.</summary>
+    [AvaloniaTheory]
+    [InlineData(PhysicalKey.Comma, ",")]
+    [InlineData(PhysicalKey.Comma, null)]
+    public void Ctrl_and_the_comma_go_to_the_program(PhysicalKey place, string? symbol)
+    {
+        var press = new KeyMapper(mac: false).Press(Event(Key.OemComma, place, symbol, _ctrl));
+
+        Assert.Equal(", Control", Text(press!.Value));
     }
 
     [AvaloniaFact]

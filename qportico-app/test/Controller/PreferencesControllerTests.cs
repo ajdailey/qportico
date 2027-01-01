@@ -104,10 +104,23 @@ public sealed class PreferencesControllerTests : IDisposable
         _ = new MainController(_view, _services.App);
         var (shown, submit) = Open();
         Assert.Equal("Mock Serif", shown.FontFamily);
+        Assert.True(_view.IsFontRefused);
 
         Assert.Null(submit(shown with { Theme = ThemeMode.Dark }));
 
         Assert.Equal(ThemeMode.Dark, _view.Theme);
+    }
+
+    [Fact]
+    public void The_dialog_gets_the_installed_fonts()
+    {
+        _ = new MainController(_view, _services.App);
+
+        Open();
+        _services.Ui.RunUntil(() => _view.Dialog!.Fonts is not null);
+
+        Assert.Equal(["Mock Mono"], _view.Dialog!.Fonts);
+        Assert.False(_view.IsFontRefused);
     }
 
     [Fact]

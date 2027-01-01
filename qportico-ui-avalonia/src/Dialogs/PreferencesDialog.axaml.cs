@@ -3,12 +3,13 @@ using Avalonia.Controls;
 using QPortico.App.Config;
 using QPortico.App.I18n;
 using QPortico.App.Theme;
+using QPortico.App.View;
 using QPortico.Core.Util.Os;
 
 namespace QPortico.Ui.Dialogs;
 
 /// <summary>The settings of the program.</summary>
-internal sealed partial class PreferencesDialog : Window
+internal sealed partial class PreferencesDialog : Window, IPreferencesView
 {
     private static readonly int[] _sizes =
     [
@@ -35,19 +36,27 @@ internal sealed partial class PreferencesDialog : Window
     private readonly Preferences _current;
     private readonly Func<ThemeMode> _theme;
     private readonly Func<string> _scheme;
+    private readonly FontBoxList _fonts;
     private readonly Func<int> _size;
     private readonly Func<int> _most;
     private readonly Func<int> _socks;
 
     /// <summary>Creates the dialog with the defaults, for the designer.</summary>
     public PreferencesDialog()
-        : this(Preferences.Of(new Settings()), OsTraits.Current, _ => null) { }
+        : this(Preferences.Of(new Settings()), OsTraits.Current, _ => null, isFontRefused: false)
+    { }
 
     /// <summary>Creates the dialog; the caller shows it.</summary>
     /// <param name="current">What it shows first. A number of the settings file beside the usual ones stays.</param>
     /// <param name="os">The platform's values.</param>
     /// <param name="submit">Takes the choice after OK; returns the error, or null to close.</param>
-    internal PreferencesDialog(Preferences current, OsTraits os, Func<Preferences, string?> submit)
+    /// <param name="isFontRefused">True when the chosen font cannot be used.</param>
+    internal PreferencesDialog(
+        Preferences current,
+        OsTraits os,
+        Func<Preferences, string?> submit,
+        bool isFontRefused
+    )
     {
         InitializeComponent();
         _current = current;
@@ -87,8 +96,7 @@ internal sealed partial class PreferencesDialog : Window
         _socks = Fill(SocksBox, With(_seconds, tunnel.SocksSeconds), tunnel.SocksSeconds, number =>
             Messages.Format(UiText.PreferencesSeconds, number)
         );
-        FontBox.Text = current.FontFamily;
-        FontBox.PlaceholderText = Messages.Get(UiText.PreferencesFontDefault);
+        _fonts = new FontBoxList(FontBox, current.FontFamily, isFontRefused);
         Connect(ThemeLabel, ThemeBox, UiText.PreferencesTheme);
         Connect(ColorsLabel, ColorsBox, UiText.PreferencesColors);
         Connect(FontLabel, FontBox, UiText.PreferencesFont);
@@ -118,14 +126,21 @@ internal sealed partial class PreferencesDialog : Window
         };
         CancelButton.Click += (_, _) => Close();
         Opened += (_, _) => ThemeBox.Focus();
+        Closed += (_, _) => Ended?.Invoke();
     }
+
+    /// <inheritdoc/>
+    public event Action? Ended;
+
+    /// <inheritdoc/>
+    public void ShowFonts(IReadOnlyList<string> families) => _fonts.Show(families);
 
     private Preferences Chosen() =>
         _current with
         {
             Theme = _theme(),
             Colors = _scheme(),
-            FontFamily = FontBox.Text?.Trim() is { Length: > 0 } family ? family : null,
+            FontFamily = _fonts.Chosen,
             FontSize = _size(),
             Pictures = PicturesBox.IsChecked == true,
             LeftOptionAsAlt = OptionBox.IsChecked == true,

@@ -9,12 +9,14 @@ namespace QPortico.App.Controller;
 /// <param name="saver">Has the settings that count now, and saves a change.</param>
 /// <param name="sessions">Applies what the terminals show.</param>
 /// <param name="help">Has the debug log file.</param>
+/// <param name="fonts">Finds the fonts to choose from.</param>
 /// <param name="changeTheme">Applies and saves the light or dark mode.</param>
 internal sealed class PreferencesController(
     IMainView view,
     SettingsSaver saver,
     SessionsController sessions,
     HelpController help,
+    FontList fonts,
     Action<ThemeMode> changeTheme
 )
 {
@@ -22,7 +24,15 @@ internal sealed class PreferencesController(
     internal void Show()
     {
         var shown = Preferences.Of(saver.Latest) with { DebugLogFile = help.IsLogging };
-        view.ShowPreferences(shown, chosen => Apply(shown, chosen));
+        var dialog = view.ShowPreferences(
+            shown,
+            chosen => Apply(shown, chosen),
+            sessions.IsFontRefused
+        );
+        if (dialog is not null)
+        {
+            fonts.Fill(dialog);
+        }
     }
 
     /// <summary>

@@ -117,8 +117,24 @@ internal sealed class FakeMainView : IMainView
 
     internal bool PreviewIcon { get; private set; }
 
-    public void ShowPreferences(Preferences current, Func<Preferences, string?> submit) =>
+    public IPreferencesView? ShowPreferences(
+        Preferences current,
+        Func<Preferences, string?> submit,
+        bool isFontRefused
+    )
+    {
         Preferences = (current, submit);
+        IsFontRefused = isFontRefused;
+        return Dialog = new FakePreferencesView();
+    }
+
+    internal bool IsFontRefused { get; private set; }
+
+    internal FakePreferencesView? Dialog { get; private set; }
+
+    internal FakeFontReader FontReader { get; } = new();
+
+    public IFontReader Fonts => FontReader;
 
     public void SetPreviewIcon(bool isOn) => PreviewIcon = isOn;
 
@@ -253,4 +269,40 @@ internal sealed class FakeClipboardPicture(TerminalPicture picture) : IClipboard
     internal bool IsDisposed { get; private set; }
 
     public void Dispose() => IsDisposed = true;
+}
+
+/// <summary>The Preferences dialog.</summary>
+internal sealed class FakePreferencesView : IPreferencesView
+{
+    public event Action? Ended;
+
+    /// <summary>The fonts it got; null before.</summary>
+    internal IReadOnlyList<string>? Fonts { get; private set; }
+
+    public void ShowFonts(IReadOnlyList<string> families)
+    {
+        Assert.Null(Fonts);
+        Fonts = families;
+    }
+
+    internal void Close() => Ended?.Invoke();
+}
+
+/// <summary>Installed fonts of a test.</summary>
+internal sealed class FakeFontReader : IFontReader
+{
+    /// <summary>The names; a function can throw.</summary>
+    internal Func<IReadOnlyList<string>> Installed { get; set; } = () => ["Mock Mono"];
+
+    internal Func<string, bool> Measure { get; set; } = _ => true;
+
+    internal ConcurrentQueue<string> Measured { get; } = [];
+
+    public IReadOnlyList<string> Names() => Installed();
+
+    public bool IsFixedWidth(string family)
+    {
+        Measured.Enqueue(family);
+        return Measure(family);
+    }
 }

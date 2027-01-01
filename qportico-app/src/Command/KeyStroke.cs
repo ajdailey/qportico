@@ -27,7 +27,7 @@ public enum StrokeKey
     /// <summary>The letter W.</summary>
     W,
 
-    /// <summary>The comma.</summary>
+    /// <summary>The key that types a comma without Shift, also when Shift is held.</summary>
     Comma,
 
     /// <summary>The character <c>=</c>.</summary>
@@ -57,7 +57,7 @@ public enum StrokeKey
 
 /// <summary>A key pressed with Cmd on macOS and with Ctrl elsewhere.</summary>
 /// <param name="Key">The key.</param>
-/// <param name="Shift">True with Shift; never for a character that Shift types.</param>
+/// <param name="Shift">True with Shift; of the signs only the comma has it, as the others count as typed.</param>
 public readonly record struct KeyStroke(StrokeKey Key, bool Shift = false)
 {
     /// <summary>Names the keys, for example <c>Ctrl+Shift+C</c>.</summary>

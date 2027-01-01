@@ -1046,11 +1046,17 @@ public enum UiText
     /// <summary>The list of color schemes.</summary>
     PreferencesColors,
 
-    /// <summary>The name of the terminal's font.</summary>
+    /// <summary>The list of the terminal's fonts.</summary>
     PreferencesFont,
 
-    /// <summary>Stands in the empty field for the font.</summary>
+    /// <summary>The platform's font, the first one of the list.</summary>
     PreferencesFontDefault,
+
+    /// <summary>The chosen font, which is not installed or not fixed-width. 0 is its name.</summary>
+    PreferencesFontRefused,
+
+    /// <summary>Stands last in the list of fonts until they are known.</summary>
+    PreferencesFontsWait,
 
     /// <summary>The list of font sizes.</summary>
     PreferencesSize,

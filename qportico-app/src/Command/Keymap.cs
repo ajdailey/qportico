@@ -2,7 +2,7 @@ namespace QPortico.App.Command;
 
 /// <summary>
 /// The one table of shortcuts: the menus show it and the window runs commands from it. Ctrl with a
-/// letter belongs to the program in the terminal, so outside macOS a letter needs Shift too. A sign does not.
+/// letter belongs to the program in the terminal, so outside macOS a letter needs Shift too, as does the comma.
 /// </summary>
 public sealed class Keymap
 {
@@ -25,7 +25,7 @@ public sealed class Keymap
         [
             Letter(CommandId.Connect, StrokeKey.N),
             Letter(CommandId.CloseTab, StrokeKey.W),
-            Other(CommandId.Preferences, StrokeKey.Comma),
+            Letter(CommandId.Preferences, StrokeKey.Comma),
             Letter(CommandId.Exit, StrokeKey.Q),
             Letter(CommandId.Copy, StrokeKey.C),
             Letter(CommandId.Paste, StrokeKey.V),
