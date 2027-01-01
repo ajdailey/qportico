@@ -60,6 +60,8 @@ jobs:
       - name: Check
         env:
           COVERAGE: ${{ matrix.target == 'linux-x86_64' && '1' || '0' }}
+          # A test of damaged keys takes a second elsewhere, and over two minutes there when all four processors are busy.
+          QPORTICO_TEST_WAIT_SECONDS: ${{ matrix.target == 'macos-x86_64' && '120' || '30' }}
         run: scripts/check.sh
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: matrix.target == 'linux-x86_64'

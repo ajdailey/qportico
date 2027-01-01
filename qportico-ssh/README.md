@@ -343,6 +343,7 @@ memory is used again. An array that is not pinned can leave a copy at each garba
 | Key or passphrase | Owner and place |
 |---|---|
 | RSA: the six private numbers | OpenSSL's heap: blocks that start with the whole key in PKCS #8; not in every run |
+| RSA on ARM: the inverse of the second factor | OpenSSL's working memory, low byte first; in most runs |
 | ECDSA: the private number | OpenSSL's heap, beside the name of the curve; not in every run |
 | Derived key of a file encrypted with DES | BouncyCastle's `KeyParameter`: two arrays after every run |
 | Ed25519; every other passphrase and derived key; the first hash of Argon2, which opens a `.ppk` file without the passphrase; the text of any file | None found |

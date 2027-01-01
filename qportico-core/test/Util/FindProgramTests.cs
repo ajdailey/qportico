@@ -60,11 +60,15 @@ public sealed class FindProgramTests : IDisposable
         var relative = Path.GetRelativePath(Environment.CurrentDirectory, full);
         var folder = Path.GetDirectoryName(relative)!;
 
-        foreach (var folders in new[] { folder, "", ".", null })
+        foreach (var folders in new[] { Path.IsPathRooted(folder) ? ".." : folder, "", ".", null })
         {
             Assert.Null(Find(OsTraits.Current, name, folders));
         }
-        Assert.Null(Find(OsTraits.Current, relative, _first));
+        // On Windows the temporary folder can be on another drive, which no relative path leads to.
+        if (!Path.IsPathRooted(relative))
+        {
+            Assert.Null(Find(OsTraits.Current, relative, _first));
+        }
         Assert.Null(Find(OsTraits.Current, Path.Combine(".", name), _first));
         Assert.Equal(full, Find(OsTraits.Current, name, _first));
     }

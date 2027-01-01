@@ -37,6 +37,11 @@ public sealed class OpenSshConfigTests : IDisposable
     public async Task Random_files_give_the_settings_of_OpenSSH()
     {
         await SkipWithoutToolAsync();
+        Assert.SkipWhen(
+            await TheirsAsync("ProxyJump none\nProxyCommand mock\n", "alpha") is { } known
+                && !known.Contains("proxycommand mock", StringComparison.Ordinal),
+            "This ssh ignores ProxyCommand after \"ProxyJump none\", as 9.9 does; 9.6, 10.2 and 10.6 do not"
+        );
         var random = new SeededRandom(TestSettings.FuzzSeed);
         for (var i = 0; i < _files; i++)
         {

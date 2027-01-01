@@ -94,15 +94,17 @@ public sealed class LocalProgramTests : IDisposable
         Assert.Equal(
             given.Order(StringComparer.Ordinal),
             (await Texts(program.Output))
-                .Where(each => !IsAddedByMacOS(each))
+                .Where(each => !IsAddedBySystem(each))
                 .Order(StringComparer.Ordinal)
         );
     }
 
-    /// <summary>A system library adds this one inside the program that has started.</summary>
-    private static bool IsAddedByMacOS(string variable) =>
+    /// <summary>macOS adds the first inside the program that has started, Windows on ARM the second.</summary>
+    private static bool IsAddedBySystem(string variable) =>
         OperatingSystem.IsMacOS()
-        && variable.StartsWith("__CF_USER_TEXT_ENCODING=", StringComparison.Ordinal);
+            ? variable.StartsWith("__CF_USER_TEXT_ENCODING=", StringComparison.Ordinal)
+            : OperatingSystem.IsWindows()
+                && variable.StartsWith("PROCESSOR_ARCHITECTURE=", StringComparison.Ordinal);
 
     [Fact]
     public async Task It_starts_in_the_folder_that_is_given()

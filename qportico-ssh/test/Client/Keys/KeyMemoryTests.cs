@@ -263,6 +263,12 @@ public sealed class KeyMemoryTests : IDisposable
         Owner[] parameters = name.EndsWith(": number", StringComparison.Ordinal)
             ? [MemorySearch.Beside("prime256v1"u8.ToArray())]
             : [];
+        // OpenSSL's on ARM: working memory, in which nothing beside the number tells whose it is.
+        Owner[] working =
+            RuntimeInformation.ProcessArchitecture == Architecture.Arm64
+            && name.EndsWith(": inverse of q", StringComparison.Ordinal)
+                ? [(_, _, _) => true]
+                : [];
         needles.Add(
             new(name, high, decoders)
             {
@@ -275,7 +281,9 @@ public sealed class KeyMemoryTests : IDisposable
                 ],
             }
         );
-        needles.Add(new($"{name}, low byte first", low[middle..(middle + 16)], parameters));
+        needles.Add(
+            new($"{name}, low byte first", low[middle..(middle + 16)], [.. parameters, .. working])
+        );
         needles.Add(new($"{name}, in words", words[(middle & ~3)..((middle & ~3) + 16)]));
     }
 
