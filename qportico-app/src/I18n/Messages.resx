@@ -522,6 +522,18 @@ The line with the old key is still in your known-hosts file, usually ~/.ssh/know
 {1}
 Correct a misspelled keyword. For the other lines, write the settings of this host in a Host block at the top of the file. Then connect again.</value>
   </data>
+  <data name="HostEntryDamaged" xml:space="preserve">
+    <value>QPortico did not connect to {0}, because the entry of this host in your list is damaged. Edit the host and correct the marked fields. Then connect again.</value>
+  </data>
+  <data name="HostGroupMissing" xml:space="preserve">
+    <value>QPortico did not connect to {0}, because the group of this host is missing or damaged, and it could have had a setting for the host. Edit the host and choose a group. Then connect again.</value>
+  </data>
+  <data name="HostKindUnknown" xml:space="preserve">
+    <value>QPortico did not connect to {0}, because this host needs a newer version of QPortico.</value>
+  </data>
+  <data name="SessionHostChanged" xml:space="preserve">
+    <value>The settings of this host have changed. They apply when you connect again.</value>
+  </data>
   <data name="CommandNeedsShell" xml:space="preserve">
     <value>QPortico did not connect to {0}. The ProxyCommand for it has a sign for a shell, such as | or $, and QPortico starts programs without one. Remove the sign or, on Linux and macOS, put the command between the quotation marks of sh -c '...':
 {1}</value>

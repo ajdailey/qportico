@@ -8,8 +8,9 @@ reference.
 | `QPortico.App` | `AppServices`: the shared services |
 | `Cli` | `CommandLine.Parse` and the actions it returns |
 | `Command` | `CommandId`, `MenuTable`: the menus, and `Keymap`: the shortcuts, both for every platform |
-| `Connection` | `Destination`: `[user@]host[:port]`; `TargetBuilder`: how a host is reached; `SessionServices`; `HostTextLength` |
+| `Connection` | `Destination`: `[user@]host[:port]`; `HostRequest`: that and the saved host; `TargetBuilder`: how a host is reached; `SessionServices`; `HostTextLength` |
 | `Config` | `Settings` and `SettingsStore`: `qportico.conf`. `SettingsLines` reads and writes its lines. A change runs on the settings just read, under the lock of `SharedFile` |
+| `Hosts` | The saved hosts and the recent ones: [Saved hosts](#saved-hosts) |
 | `Controller` | `MainController` and `HelpController`: the main window's commands; `SessionsController` and `SessionController`: the tabs; `PreferencesController`; `FontList`; `DriveCheck`; `BusyWork` |
 | `Log` | `EventLoopWatchdog`, and `UiActivity`, the trail of UI operations it logs; `MaskedLog`, which hides the user names of hosts in paths |
 | `Session` | `TerminalSession`: a terminal and its connection |
@@ -69,12 +70,13 @@ the emulator: the view shows them outside the terminal, where a program cannot d
 
 ## How a host is reached
 
-`TargetBuilder.BuildAsync(destination, cancel)` turns what the user typed into a `HostPlan`: the `SshTarget` with its
+`TargetBuilder.BuildAsync(request, cancel)` turns what the user typed and the saved host into a `HostPlan`: the `SshTarget` with its
 jump hosts, the tunnels, and the lines of the configuration files without an effect. It reads files, so `SshAttempt`
 calls it on its worker.
 
-- For each setting the first source that states it wins: the typed destination, `~/.ssh/config`, the computer's file,
-  the defaults. A list counts whole. `Destination.User` and `Port` are null when nobody typed them; do not fill them in.
+- For each setting the first source that states it wins: the typed destination, the saved host, its group,
+  `~/.ssh/config`, the computer's file, the defaults. A list counts whole. `HostResolver` decides for user and port, and
+  says which source it was. Every place that shows such a value asks it too. `Destination.User` and `Port` are null when nobody typed them; do not fill them in.
 - Each jump host is built from its own block. It gets nothing of the destination's block.
 - `PlanException` means that nothing was connected: a file is damaged or refuses the host, or a `ProxyCommand` cannot
   run. Never go on without the setting.
@@ -96,6 +98,35 @@ calls it on its worker.
 - `SessionTunnels` opens the tunnels after the login, beside the shell. One that fails gives a warning.
 - `TunnelResult.IsForOthers`, the warning that other computers can use a tunnel, follows the addresses it listens at, not
   the text in the file.
+
+## Saved hosts
+
+| Class | Contents |
+|---|---|
+| `HostList` | The hosts and groups. It never changes; `With` and `Without` return another list |
+| `HostStore` | `hosts.json`, through `SharedFile` and under the lock of the settings |
+| `RecentStore` | `recent.json`: the hosts of the last 20 logins |
+| `HostRules` | The limits, and which names are refused |
+| `HostRows`, `HostSearch` | The rows of the panel |
+
+- `HostStore.UpdateAsync(change)` runs `change` on the list that the file has at that moment. Find the host by its id in
+  there: another program can have changed or deleted it.
+- A file that is damaged as a whole, or that a newer version wrote, is never written over. `StartNewAsync` renames a damaged one
+  first.
+- `HostFile.Writers` tells whether another account can write the file. Its hosts are used all the same: a connection still
+  checks the key of the host. `null` means that the system does not say, and counts as a yes.
+- `HostFile.Finding` outlives the cause: a file that is safe now can have a changed address. Only `HostStore.Check` ends it. Each
+  other content or other rights of a file that others can write is a new finding. It is kept in memory only.
+- Each host and group is read by itself. A damaged one has `Flaws`, does not connect, and goes back into the file as it was
+  (`Entry`) until the user saves it.
+- `HostList.FlawsOf` adds the flaws of the group: a host whose group is missing could lose a setting of it, so it does not
+  connect.
+- A key that this version does not know is kept in its object.
+- `HostsJson` and `HostEntry` read `JsonDocument` and write `Utf8JsonWriter`. `JsonSerializer` is forbidden: a native build has no
+  type descriptions for it.
+- The log gets the place of a damaged entry and the names of its fields, never a name, a user or a value.
+- The model has no place for a password. A user name with a colon and a name of the form `user:password@host` are refused,
+  because they can hold one.
 
 ## Shortcuts and access keys
 

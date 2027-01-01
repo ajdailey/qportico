@@ -58,9 +58,12 @@ public sealed record Destination(string Host, string? User, int? Port = null)
     /// <param name="text">The text.</param>
     public static int? ParsePort(string text) =>
         int.TryParse(text, NumberStyles.None, CultureInfo.InvariantCulture, out var port)
-        && port is > 0 and <= IPEndPoint.MaxPort
+        && IsPort(port)
             ? port
             : null;
+
+    /// <summary>Reports whether a number is a port.</summary>
+    public static bool IsPort(int number) => number is > 0 and <= IPEndPoint.MaxPort;
 
     /// <inheritdoc cref="HostName.IsUser"/>
     public static bool IsUser(string user) => HostName.IsUser(user);

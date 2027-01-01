@@ -10,6 +10,7 @@ assemblies. Do not delete or loosen a rule to pass a build.
 | `qportico-app` does not depend on the view or the launcher | Layering |
 | The view does not depend on `QPortico.App.Controller` | A view raises events; the launcher connects the controller |
 | `QPortico.App.Session` does not depend on `QPortico.App.Controller` | A session runs without the main window's controllers. `AppServices`, which both use, is in `QPortico.App` |
+| `QPortico.App.Hosts` depends on neither `QPortico.App.Controller` nor `QPortico.App.View`, and no member of its types is named after a password, passphrase, secret or token | The list of hosts is tested without a window, and its files are plain text |
 | `QPortico.Ui.Secrets` depends on no other QPortico namespace than `QPortico.Core.Security` and `QPortico.Core.Util.Os` | Another program can take the control for passwords as it is |
 | No `PasswordChar` or `RevealPassword` on a `TextBox`, in code or a view file | A text box keeps its text in strings, which cannot be cleared. Use `SecretField` |
 | No method reads a string of an Avalonia control and makes a `SecretText`, except `AnswerField.Open` for an answer that is no secret. A string handed to another method first is not found | The string stays in memory. Use `SecretField` |
@@ -47,6 +48,7 @@ prove that it finds them.
 | Nothing is created with default permissions: no `File.WriteAllText`, `File.Create`, `File.Copy` or the like. Files come from `OsTraits.OpenOwnerOnly`, or `CreateWithFolderAccess` for what the user saves, and folders from `OsTraits`; only those classes give a path to a `FileStream` or `StreamWriter` | Settings, logs and keys belong to one account from the start |
 | Only `PictureExport` writes a file through `AtomicFile.WriteWithFolderAccess`, and only that calls `OsTraits.CreateWithFolderAccess` | A file of the program with the access of its folder could show settings or logs to other accounts |
 | Only `SharedFile` calls `AtomicFile.Write` | Several running programs can share the settings folder. A write past the lock undoes the change of another one |
+| No `JsonSerializer` and no `JsonNode` | One damaged entry would fail the whole file, and a message of the serializer quotes the file |
 | Processes start only in `QPortico.Core.Util.Os` and namespaces ending in `.Platform`, never with a command string or `UseShellExecute` | A shell would run text as a command |
 | No own check of a TLS certificate: no callback, no trust of our own, no flag that ignores a fault, nothing added to a store. Nothing sets `TlsClient.Policy` | The system's check stays in force |
 | MD5 only in `LegacyPemKey` and `OlderDerivation`, whose key files prescribe it, and in `HttpDigest` for proxies that have nothing better | It is broken, so a new use is a decision of the user |

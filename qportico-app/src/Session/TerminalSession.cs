@@ -34,7 +34,6 @@ internal sealed class TerminalSession : IAttemptOwner
     private const int _wheelRows = 3;
 
     private readonly AppServices _services;
-    private readonly Destination _destination;
     private readonly ISessionListener _listener;
     private readonly UserNameMask _mask;
     private readonly ILogger _log;
@@ -54,6 +53,7 @@ internal sealed class TerminalSession : IAttemptOwner
 
     // The session's worker only.
     private CancellationToken _stop;
+    private HostRequest _request;
     private SessionState _state = new SessionConnecting();
     private SshAttempt? _attempt;
     private bool _closing;
@@ -63,14 +63,14 @@ internal sealed class TerminalSession : IAttemptOwner
 
     /// <summary>Creates a session; <see cref="Start"/> connects it.</summary>
     /// <param name="services">The shared services.</param>
-    /// <param name="destination">Where to connect.</param>
+    /// <param name="request">Where to connect.</param>
     /// <param name="listener">Follows the session.</param>
     /// <param name="pictures">Draws the pictures of its frames.</param>
     /// <param name="settle">Waits out <see cref="SessionSize.SettleTime"/>.</param>
     /// <param name="clock">Measures how long an update holds the frames back.</param>
     internal TerminalSession(
         AppServices services,
-        Destination destination,
+        HostRequest request,
         ISessionListener listener,
         IPictureCache pictures,
         Func<CancellationToken, Task>? settle = null,
@@ -78,10 +78,10 @@ internal sealed class TerminalSession : IAttemptOwner
     )
     {
         _services = services;
-        _destination = destination;
+        _request = request;
         _listener = listener;
         _mask = new UserNameMask(services.Names);
-        _mask.AddUser(destination.User ?? "");
+        _mask.AddUser(request.Typed.User ?? "");
         _log = new MaskedLog(services.Logs.CreateLogger<TerminalSession>(), _mask);
         clock ??= TimeProvider.System;
         _hold = new UpdateHold(services.Workers, clock, Wake);
@@ -330,7 +330,7 @@ internal sealed class TerminalSession : IAttemptOwner
             _log.LogError(
                 FailureText.Quiet(e),
                 "The terminal of {Destination} failed",
-                _destination.Address
+                _request.Typed.Address
             );
             Change(new SessionBroken());
         }
@@ -445,9 +445,10 @@ internal sealed class TerminalSession : IAttemptOwner
         // Both before the start: a quick login already reports its banner and notices during it, and the state
         // takes away those of the login before.
         _services.Ui.Post("session-banner", () => _listener.BannerChanged([]));
-        Change(new SessionConnecting());
+        _request = _request.Refresh(_services.Sessions.SavedHosts);
+        Change(new SessionConnecting(_request));
         var questions = new SessionQuestions(_services.Ui, _listener);
-        if (Starting?.Invoke(attempt, questions) ?? attempt.Start(_destination, questions))
+        if (Starting?.Invoke(attempt, questions) ?? attempt.Start(_request, questions))
         {
             _attempt = attempt;
         }

@@ -62,6 +62,21 @@ internal static class SecurityRuleSamples
     internal static void FolderAccessWritten(Core.Util.Os.OsTraits os, string path) =>
         Core.IO.AtomicFile.WriteWithFolderAccess(path, _ => { }, os, default);
 
+    internal static string JsonText(string[] values) =>
+        System.Text.Json.JsonSerializer.Serialize(values);
+
+    internal static string[]? JsonObject(string text) =>
+        System.Text.Json.JsonSerializer.Deserialize<string[]>(text);
+
+    internal static System.Text.Json.Nodes.JsonNode? JsonTree(string text) =>
+        System.Text.Json.Nodes.JsonNode.Parse(text);
+
+    internal static async Task<string> JsonInAsync(string[] values)
+    {
+        await Task.Yield();
+        return System.Text.Json.JsonSerializer.Serialize(values);
+    }
+
     internal static void ReplacesText(Core.Util.Os.OsTraits os, string path) =>
         Core.IO.AtomicFile.Write(path, "", os);
 

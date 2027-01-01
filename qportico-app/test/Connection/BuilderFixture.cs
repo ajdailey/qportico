@@ -27,7 +27,10 @@ internal sealed class BuilderFixture : IDisposable
     /// <summary>A path in the user's SSH folder.</summary>
     internal string Ssh(string name) => _home.File(".ssh", name);
 
-    internal async Task<HostPlan> Plan(string destination, params string[] lines)
+    internal Task<HostPlan> Plan(string destination, params string[] lines) =>
+        Plan(Destination.Parse(destination)!, lines);
+
+    internal async Task<HostPlan> Plan(HostRequest request, params string[] lines)
     {
         if (lines.Length > 0)
         {
@@ -39,7 +42,7 @@ internal sealed class BuilderFixture : IDisposable
             ConfigFiles = _ => Files,
         };
         return await new TargetBuilder(services, new LinuxTraits(), Log, new()).BuildAsync(
-            Destination.Parse(destination)!,
+            request,
             TestContext.Current.CancellationToken
         );
     }

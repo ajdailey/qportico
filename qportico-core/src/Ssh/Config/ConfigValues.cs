@@ -78,10 +78,13 @@ internal sealed class ConfigValues
         return new HostConfig(_host)
         {
             User = _user,
+            UserSource = _reader.First("User")?.Source,
             Port = _port,
+            PortSource = _reader.First("Port")?.Source,
             AddressFamily = Family(),
             ConnectTimeout = Time("ConnectTimeout") is { Ticks: > 0 } time ? time : null,
             KeepAlive = Time("ServerAliveInterval"),
+            KeepAliveSource = _reader.First("ServerAliveInterval")?.Source,
             HostKeyAlias = _alias,
             UserKnownHosts = KnownHosts("UserKnownHostsFile"),
             GlobalKnownHosts = KnownHosts("GlobalKnownHostsFile"),

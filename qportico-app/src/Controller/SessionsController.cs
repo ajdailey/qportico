@@ -129,13 +129,13 @@ internal sealed class SessionsController
     }
 
     /// <summary>Opens a tab and connects.</summary>
-    /// <param name="destination">Where to, as typed: the configuration files can add what it leaves out.</param>
-    internal void Open(Destination destination)
+    /// <param name="request">Where to, as typed: the configuration files can add what it leaves out.</param>
+    internal void Open(HostRequest request)
     {
         var session = new SessionController(
             _view.AddSession(),
             _services,
-            destination,
+            request,
             this,
             Scheme,
             Look,

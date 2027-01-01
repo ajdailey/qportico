@@ -35,6 +35,10 @@ internal static class NoticeTexts
         var tunnels = TunnelTexts.All(notices.Tunnels, state is SessionConnected);
         var isPlain = warnings.Count == 0 && !tunnels.Any(each => each.IsWarning);
         warnings.AddRange(tunnels.Select(each => each.Text));
+        if (notices.IsHostChanged)
+        {
+            warnings.Add(Messages.Get(UiText.SessionHostChanged));
+        }
         if (warnings.Count == 0)
         {
             return message;

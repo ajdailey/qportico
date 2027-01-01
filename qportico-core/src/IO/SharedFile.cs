@@ -133,6 +133,11 @@ public sealed class SharedFile(
         /// <exception cref="UnauthorizedAccessException">The account may not write there.</exception>
         public void Write(string text) => AtomicFile.Write(_file.Target, text, _file.Seam);
 
+        /// <summary>Deletes the file; a missing one is fine.</summary>
+        /// <exception cref="IOException">It cannot be deleted.</exception>
+        /// <exception cref="UnauthorizedAccessException">The account may not.</exception>
+        public void Delete() => _file.Seam.DeleteFile(_file.Target, OsTraits.Patience);
+
         /// <summary>
         /// Renames the file to <c>name.time-random.invalid</c>, with the time in UTC. The random part keeps an earlier copy of
         /// the same second.

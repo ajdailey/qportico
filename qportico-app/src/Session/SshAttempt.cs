@@ -84,8 +84,8 @@ internal sealed class SshAttempt : IAsyncDisposable
 
     /// <summary>Starts connecting.</summary>
     /// <returns>False once the workers are closed.</returns>
-    internal bool Start(Destination destination, SessionQuestions questions) =>
-        _workers.TryStart("session-read", stop => RunAsync(destination, questions, stop));
+    internal bool Start(HostRequest request, SessionQuestions questions) =>
+        _workers.TryStart("session-read", stop => RunAsync(request, questions, stop));
 
     /// <summary>Tells the host the size, while the shell runs.</summary>
     internal void Resize(ScreenSize size)
@@ -115,7 +115,7 @@ internal sealed class SshAttempt : IAsyncDisposable
     }
 
     private async Task RunAsync(
-        Destination destination,
+        HostRequest request,
         SessionQuestions questions,
         CancellationToken stop
     )
@@ -123,7 +123,7 @@ internal sealed class SshAttempt : IAsyncDisposable
         using var linked = CancellationTokenSource.CreateLinkedTokenSource(stop, _cancel.Token);
         try
         {
-            End = await ServeAsync(destination, questions, linked.Token);
+            End = await ServeAsync(request, questions, linked.Token);
         }
         catch (OperationCanceledException) when (linked.IsCancellationRequested)
         {
@@ -133,7 +133,7 @@ internal sealed class SshAttempt : IAsyncDisposable
         {
             _log.LogInformation(
                 "{Destination}: not connected, {Reason}",
-                destination.Address,
+                request.Typed.Address,
                 e.Message
             );
             End = new SessionNotStarted(e);
@@ -142,7 +142,7 @@ internal sealed class SshAttempt : IAsyncDisposable
         {
             _log.LogInformation(
                 "{Destination}: {Failure}, {Reason}",
-                destination.Address,
+                request.Typed.Address,
                 e.Failure,
                 e.Message
             );
@@ -150,7 +150,7 @@ internal sealed class SshAttempt : IAsyncDisposable
         }
         catch (Exception e)
         {
-            _log.LogError(e, "Connecting to {Destination} failed", destination.Address);
+            _log.LogError(e, "Connecting to {Destination} failed", request.Typed.Address);
             End = new SessionFailed(new SshException(SshFailure.Other, e.Message, e));
         }
         finally
@@ -163,15 +163,12 @@ internal sealed class SshAttempt : IAsyncDisposable
     }
 
     private async Task<SessionState> ServeAsync(
-        Destination destination,
+        HostRequest request,
         SessionQuestions questions,
         CancellationToken cancel
     )
     {
-        var plan = await new TargetBuilder(_services, _os, _log, _mask).BuildAsync(
-            destination,
-            cancel
-        );
+        var plan = await new TargetBuilder(_services, _os, _log, _mask).BuildAsync(request, cancel);
         questions.ShowPlan(plan);
         if (plan.Doubt is { } doubt && !await questions.AllowRouteAsync(doubt, cancel))
         {
@@ -217,7 +214,7 @@ internal sealed class SshAttempt : IAsyncDisposable
         {
             _log.LogInformation(
                 "{Destination}: connection lost, {Reason}",
-                destination.Address,
+                request.Typed.Address,
                 e.Message
             );
             return new SessionLost((e as SshException)?.JumpHost)

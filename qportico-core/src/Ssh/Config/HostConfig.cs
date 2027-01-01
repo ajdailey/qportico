@@ -13,8 +13,14 @@ public sealed record HostConfig(string Host)
     /// <summary>The user name on the host.</summary>
     public string? User { get; init; }
 
+    /// <summary>The line of <see cref="User"/>.</summary>
+    public ConfigSource? UserSource { get; init; }
+
     /// <summary>The port.</summary>
     public int? Port { get; init; }
+
+    /// <summary>The line of <see cref="Port"/>.</summary>
+    public ConfigSource? PortSource { get; init; }
 
     /// <summary>The only kind of address to use.</summary>
     public AddressFamily? AddressFamily { get; init; }
@@ -24,6 +30,9 @@ public sealed record HostConfig(string Host)
 
     /// <summary>The pause between checks that a silent host is still there; zero sends none.</summary>
     public TimeSpan? KeepAlive { get; init; }
+
+    /// <summary>The line of <see cref="KeepAlive"/>.</summary>
+    public ConfigSource? KeepAliveSource { get; init; }
 
     /// <summary>The name for the key check, instead of the host's.</summary>
     public string? HostKeyAlias { get; init; }

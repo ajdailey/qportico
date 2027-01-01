@@ -50,6 +50,10 @@ public sealed class SecurityRules
     private const string _dynamicCode =
         @"^System\.(Activator::CreateInstance\((System\.Type|System\.String)|Type::(GetType\(System\.String|InvokeMember)|Reflection\.(Assembly::(Load|UnsafeLoad)|Emit\.|MethodBase::Invoke|ConstructorInfo::Invoke)|Runtime\.Loader\.|Linq\.Expressions\..*::Compile)";
 
+    /// <summary>Calls that turn JSON into objects of a type, or the other way.</summary>
+    private const string _jsonObjects =
+        @"^System\.Text\.Json\.(JsonSerializer|JsonSerializerOptions|Nodes\.\w+|Serialization\..*)::";
+
     private const string _names = @"^QPortico\.Core\.Logging\.SecretNames::\.ctor";
 
     /// <summary>A new name here needs a review of where its paths come from.</summary>
@@ -170,6 +174,13 @@ public sealed class SecurityRules
     public void No_code_is_loaded_or_called_by_name() =>
         Assert.Empty(Find(Shipped.All, _dynamicCode));
 
+    /// <summary>
+    /// The files of the program are read value by value, so that one damaged entry leaves the others. The serializer also
+    /// quotes the file in its messages, and needs generated code in a native build.
+    /// </summary>
+    [Fact]
+    public void JSON_is_read_value_by_value() => Assert.Empty(Find(Shipped.All, _jsonObjects));
+
     [Theory]
     [InlineData(_files, "Files", "Creates")]
     [InlineData(_openCreations, "Creates")]
@@ -182,6 +193,7 @@ public sealed class SecurityRules
     [InlineData(_md5, "Broken")]
     [InlineData(_native, "Native")]
     [InlineData(_dynamicCode, "Dynamic")]
+    [InlineData(_jsonObjects, "Json")]
     public void Each_rule_finds_every_sample_that_breaks_it(
         string rule,
         string prefix,

@@ -54,8 +54,12 @@ internal sealed class LoginNotices
     /// <summary>The line that revokes a key without effect; null when there is none.</summary>
     internal IgnoredLine? IgnoredRevocation { get; set; }
 
+    /// <summary>Whether the saved host was changed since the session connected.</summary>
+    internal bool IsHostChanged { get; set; }
+
     internal bool IsEmpty =>
-        _readableKeyFiles.Count == 0
+        !IsHostChanged
+        && _readableKeyFiles.Count == 0
         && !HostNotRemembered
         && _replaced.Count == 0
         && _weakJumpHosts.Count == 0
@@ -101,5 +105,6 @@ internal sealed class LoginNotices
         _tunnels.Clear();
         (ConfigNotes, MoreConfigNotes) = ([], 0);
         IgnoredRevocation = null;
+        IsHostChanged = false;
     }
 }

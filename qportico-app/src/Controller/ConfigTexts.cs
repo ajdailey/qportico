@@ -1,4 +1,5 @@
 using QPortico.App.Connection;
+using QPortico.App.Hosts;
 using QPortico.App.I18n;
 using QPortico.App.Session;
 using QPortico.App.View;
@@ -30,6 +31,12 @@ internal static class ConfigTexts
                 CommandTexts.Problem(reason.Command),
                 destination,
                 place
+            ),
+            PlanProblem.SavedHost => Messages.Format(
+                reason.Flaws.HasFlag(HostFlaws.Kind) ? UiText.HostKindUnknown
+                    : reason.Flaws == HostFlaws.Group ? UiText.HostGroupMissing
+                    : UiText.HostEntryDamaged,
+                destination
             ),
             PlanProblem.NotAllowed => Messages.Format(
                 UiText.ConfigNotAllowed,

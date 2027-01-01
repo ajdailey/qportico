@@ -12,7 +12,8 @@ internal abstract record SessionState
 }
 
 /// <summary>An attempt to connect runs.</summary>
-internal sealed record SessionConnecting : SessionState;
+/// <param name="Request">Where to, with the saved host as the list has it; null before the first attempt.</param>
+internal sealed record SessionConnecting(HostRequest? Request = null) : SessionState;
 
 /// <summary>The login succeeded.</summary>
 /// <param name="Protection">What protects the connection.</param>

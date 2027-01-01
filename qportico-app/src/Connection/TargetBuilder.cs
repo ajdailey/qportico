@@ -1,4 +1,5 @@
 using Microsoft.Extensions.Logging;
+using QPortico.App.Hosts;
 using QPortico.Core.Ssh;
 using QPortico.Core.Ssh.Config;
 using QPortico.Core.Util.Os;
@@ -7,8 +8,8 @@ namespace QPortico.App.Connection;
 
 /// <summary>
 /// Decides how to reach a host. For each setting the first of these that states it wins, and a list counts whole: the
-/// destination as typed, <c>~/.ssh/config</c>, the computer's own file, the defaults here. A saved host belongs between
-/// the first two. No file can turn on agent forwarding, Kerberos, weak algorithms or a lesser check of the host's key:
+/// destination as typed, the saved host, its group, <c>~/.ssh/config</c>, the computer's own file, the defaults here.
+/// <see cref="HostResolver"/> decides between them. No file can turn on agent forwarding, Kerberos, weak algorithms or a lesser check of the host's key:
 /// nothing here sets them. Reads files, so call it on a worker.
 /// </summary>
 /// <param name="services">The user, this computer and the reader of the files.</param>
@@ -28,31 +29,41 @@ internal sealed class TargetBuilder(
     private static readonly SshVariable _colors = new("COLORTERM", "truecolor");
 
     private readonly CommandRoute _command = new(services, os);
-    private readonly ConfigPaths _paths = new(services.Home, os, log);
+    private readonly HostConfigReader _config = new(services, os, log, mask);
 
-    /// <summary>Null also for a system that does not say: a relative path would read the current folder.</summary>
-    private readonly string? _computer = Path.IsPathFullyQualified(services.ComputerFolder ?? "")
-        ? services.ComputerFolder
-        : null;
+    private ConfigPaths Paths => _config.Paths;
+
+    private string? Computer => _config.Computer;
 
     /// <summary>Reads the files for a destination and for each jump host on the route.</summary>
-    /// <param name="destination">The host as typed.</param>
+    /// <param name="request">The host as typed, and the saved one.</param>
     /// <param name="cancel">Ends the reading.</param>
     /// <exception cref="DirectoryNotFoundException">The home folder is not a full path.</exception>
     /// <exception cref="PlanException">The files allow no attempt.</exception>
     /// <exception cref="SshException">The route has a loop or too many hosts.</exception>
-    internal async Task<HostPlan> BuildAsync(Destination destination, CancellationToken cancel)
+    internal async Task<HostPlan> BuildAsync(HostRequest request, CancellationToken cancel)
     {
         if (!Path.IsPathFullyQualified(services.Home))
         {
             // A relative one would trust the host keys of whoever filled the current folder.
             throw new DirectoryNotFoundException("The user's home folder is not known.");
         }
+        if (request.Saved is { Flaws: not HostFlaws.None and var flaws })
+        {
+            throw new PlanException(
+                PlanProblem.SavedHost,
+                $"the entry of the saved host is damaged: {flaws}"
+            )
+            {
+                Flaws = flaws,
+            };
+        }
         try
         {
             var notes = new NoteList();
+            var destination = request.Stated;
             var config = await ReadAsync(destination, notes, cancel);
-            var target = Target(destination, config.Host, config);
+            var target = Target(request.Resolver, config.Host, config);
             var hosts = new SshRouteHosts(target.Address);
             hosts.Add(target);
             target = target with
@@ -83,20 +94,7 @@ internal sealed class TargetBuilder(
         CancellationToken cancel
     )
     {
-        var query = new ConfigQuery(host.Host, services.Home, services.LocalUser)
-        {
-            User = host.User,
-            Port = host.Port,
-            UserFile = _paths.UserFile,
-            SystemFile = _computer is null ? null : Path.Combine(_computer, "ssh_config"),
-            MachineName = services.MachineName,
-            UserNumber = services.UserNumber,
-            Environment = services.Environment,
-            Addresses = services.Addresses,
-            LogMask = mask,
-            Os = os,
-        };
-        var config = await HostConfig.ReadAsync(query, services.ConfigFiles(os), cancel);
+        var config = await _config.ReadAsync(host, cancel);
         if (config.Refusal is { } refusal)
         {
             throw new PlanException(
@@ -149,7 +147,7 @@ internal sealed class TargetBuilder(
             var host = JumpName.Parse(jumps.Value[at])
                 ?? throw ConfigPaths.Damaged(jumps.Source, "ProxyJump: it names no host");
             var own = await ReadAsync(host, notes, cancel);
-            var jump = Target(host, own.Host, own);
+            var jump = Target(new HostResolver(host, null, null), own.Host, own);
             hosts.Add(jump);
             route = new SshJump(
                 jump with
@@ -165,28 +163,28 @@ internal sealed class TargetBuilder(
     }
 
     /// <summary>Everything but the route, and what runs on the host.</summary>
-    private SshTarget Target(Destination typed, string host, HostConfig config)
+    private SshTarget Target(HostResolver sources, string host, HostConfig config)
     {
         var usual = new SshTarget(host, "") { KnownHosts = [] };
-        var user = typed.User ?? config.User ?? services.LocalUser;
+        var user = sources.User(config, services.LocalUser).Value;
         mask.AddUser(user);
-        return new SshTarget(host, user, typed.Port ?? config.Port ?? SshTarget.DefaultPort)
+        return new SshTarget(host, user, sources.Port(config).Value)
         {
-            Credentials = new LoginWays(services, os, _paths).For(config),
-            Certificates = _paths.Usable(config.CertificateFiles),
-            KnownHosts = _paths.All(config.UserKnownHosts, _paths.KnownHosts),
-            SharedKnownHosts = _paths.All(
+            Credentials = new LoginWays(services, os, Paths).For(config),
+            Certificates = Paths.Usable(config.CertificateFiles),
+            KnownHosts = Paths.All(config.UserKnownHosts, Paths.KnownHosts),
+            SharedKnownHosts = Paths.All(
                 config.GlobalKnownHosts,
-                _computer is null
+                Computer is null
                     ? []
                     :
                     [
-                        Path.Combine(_computer, "ssh_known_hosts"),
-                        Path.Combine(_computer, "ssh_known_hosts2"),
+                        Path.Combine(Computer, "ssh_known_hosts"),
+                        Path.Combine(Computer, "ssh_known_hosts2"),
                     ]
             ),
             RevokedKeys = config.RevokedHostKeys is { } revoked
-                ? _paths.Resolve(revoked.Value, revoked.Source)
+                ? Paths.Resolve(revoked.Value, revoked.Source)
                 : null,
             KeyName = config.HostKeyAlias,
             KnownHostsOnly = config.KnownHostsOnly ?? false,

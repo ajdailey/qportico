@@ -522,6 +522,18 @@ public enum UiText
     /// <summary>No attempt: the user chose so; 0 is the destination, 1 the lines without an effect.</summary>
     ConfigNotAllowed,
 
+    /// <summary>No attempt: the entry of the saved host is damaged; 0 is the destination.</summary>
+    HostEntryDamaged,
+
+    /// <summary>No attempt: the group of the saved host is missing or damaged; 0 is the destination.</summary>
+    HostGroupMissing,
+
+    /// <summary>No attempt: a newer version made the saved host; 0 is the destination.</summary>
+    HostKindUnknown,
+
+    /// <summary>The saved host was changed while its session is open.</summary>
+    SessionHostChanged,
+
     /// <summary>No ProxyCommand: its line needs a shell; 0 is the destination, 1 the place.</summary>
     CommandNeedsShell,
 

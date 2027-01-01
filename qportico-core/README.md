@@ -11,7 +11,7 @@ Types with no user interface and no Avalonia reference.
 | `Logging` | `LogHub` (the logger factory), `RecentLog`, `LogFile`, `SecretNames`, `UnhandledErrors` and its `CrashLog`. `FailureText`: an exception without its message, for code that handles texts of a host or of the user |
 | `IO` | `AtomicFile`: replaces a file as a whole; `Write` for the program's files, `WriteWithFolderAccess` for what the user saves. `PngWriter`: writes a picture as a PNG file, row by row, without metadata. `SafePath`, `ConfiguredPath`: see [Paths](#paths). `SteadyFile`: see [Files that others write](#files-that-others-write). `SharedFile`: see [Files that several copies change](#files-that-several-copies-change) |
 | `Ssh` | `ISshConnector` and what it returns, `ISshQuestions`, `SshException`; implemented by `qportico-ssh`. `HostPattern`, `HostName`: patterns of host names, and which texts are names |
-| `Ssh.Config` | `HostConfig`: what `~/.ssh/config` says about a host; see [OpenSSH configuration files](#openssh-configuration-files) |
+| `Ssh.Config` | `HostConfig`: what `~/.ssh/config` says about a host; `ConfigNames`: the names its `Host` lines have; see [OpenSSH configuration files](#openssh-configuration-files) |
 | `Terminal` | `ITerminalEmulator`, `TerminalFrame` and the channel of a shell; implemented by `qportico-terminal` |
 | `Security` | `KeyExchangeAlgorithms`: whether a negotiated SSH key exchange is hybrid post-quantum. `SecretText`: a password or answer whose characters are cleared. `SecretBytes`: the same for the content of a file |
 

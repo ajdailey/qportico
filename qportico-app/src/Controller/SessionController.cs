@@ -13,7 +13,6 @@ namespace QPortico.App.Controller;
 internal sealed class SessionController : ISessionInput, ISessionListener
 {
     private readonly ISessionView _view;
-    private readonly Destination _typed;
     private readonly SessionsController _owner;
     private readonly TerminalSession _session;
     private readonly bool _hasPrimary;
@@ -23,6 +22,7 @@ internal sealed class SessionController : ISessionInput, ISessionListener
     private readonly QuestionDesk _questions;
     private readonly AgentPauseNotice _pause;
     private readonly string _questionKeys;
+    private HostRequest _request;
     private Destination _destination;
     private SessionMessage? _message;
 
@@ -39,7 +39,7 @@ internal sealed class SessionController : ISessionInput, ISessionListener
     internal SessionController(
         ISessionView view,
         AppServices services,
-        Destination destination,
+        HostRequest request,
         SessionsController owner,
         ColorScheme scheme,
         TerminalLook look,
@@ -48,7 +48,8 @@ internal sealed class SessionController : ISessionInput, ISessionListener
     )
     {
         _view = view;
-        _destination = _typed = destination;
+        _request = request;
+        _destination = request.Typed;
         _owner = owner;
         _configNotes = new ConfigNotices(owner.Seen);
         _questions = new QuestionDesk(view, clock, owner.Changed);
@@ -62,13 +63,13 @@ internal sealed class SessionController : ISessionInput, ISessionListener
         _pause = new AgentPauseNotice(ShowStrip);
         _questionKeys = Keymap.Defaults(services.Os.HasCommandKey).MenuText(CommandId.GoToQuestion);
         _hasPrimary = services.Os.HasPrimarySelection;
-        Title = destination.ToString();
-        _session = new TerminalSession(services, destination, this, view.Pictures)
+        Title = Name;
+        _session = new TerminalSession(services, request, this, view.Pictures)
         {
             ShowsPictures = showsPictures,
         };
         view.Attach(this);
-        view.SetTitle(Title, Title);
+        view.SetTitle(Title, _destination.ToString());
         view.SetLook(look);
         ShowMessage();
         ShownChanged();
@@ -81,8 +82,13 @@ internal sealed class SessionController : ISessionInput, ISessionListener
     /// <summary>What the session does.</summary>
     internal SessionState State { get; private set; } = new SessionConnecting();
 
-    /// <summary>The tab's title: the program's, or the destination.</summary>
+    /// <summary>The tab's title: the program's, the saved host's name, or the destination.</summary>
     internal string Title { get; private set; }
+
+    /// <summary>Where it connects to, with the saved host as it was at the start of the connection.</summary>
+    internal HostRequest Request => _request;
+
+    private string Name => _request.Saved?.Host.Name ?? _destination.ToString();
 
     /// <summary>True when the message can be dismissed.</summary>
     internal bool HasDismissible => _message?.Actions.Contains(MessageAction.Dismiss) == true;
@@ -190,7 +196,7 @@ internal sealed class SessionController : ISessionInput, ISessionListener
         if (update.Title is { } title)
         {
             var clean = HostText.Clean(title, new(HostTextLength.Title));
-            SetTitle(clean.Length == 0 ? _destination.ToString() : clean);
+            SetTitle(clean.Length == 0 ? Name : clean);
         }
         if (update.Bell && !_view.IsShown)
         {
@@ -291,11 +297,12 @@ internal sealed class SessionController : ISessionInput, ISessionListener
                 _view.SetAttention(true);
             }
         }
-        if (state is SessionConnecting)
+        if (state is SessionConnecting { Request: { } request })
         {
             _notices.Clear();
-            _destination = _typed;
-            SetTitle(_destination.ToString());
+            _request = request;
+            _destination = request.Typed;
+            SetTitle(Name);
         }
         ShowMessage();
         _owner.Changed();
@@ -384,8 +391,25 @@ internal sealed class SessionController : ISessionInput, ISessionListener
         }
         _destination = Destination.Of(plan.Target);
         _configNotes.Add(plan, _notices);
-        SetTitle(_destination.ToString());
+        SetTitle(Name);
         ShowMessage();
+    }
+
+    /// <summary>Says so when the list has other settings for the saved host than the connection.</summary>
+    /// <param name="find">Finds a host by its id.</param>
+    internal void HostsChanged(Func<string, SavedTarget?> find)
+    {
+        var isChanged =
+            State.IsLive
+            && _request.Saved is { } saved
+            && find(saved.Host.Id) is { } now
+            && !now.IsSameTarget(saved);
+        if (isChanged != _notices.IsHostChanged)
+        {
+            _notices.IsHostChanged = isChanged;
+            ShowMessage();
+            _owner.Changed();
+        }
     }
 
     public void UpdateReady()

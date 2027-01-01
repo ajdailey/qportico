@@ -39,6 +39,9 @@ public sealed record SessionServices(
     /// <inheritdoc cref="ConfigQuery.Addresses"/>
     public Func<IReadOnlyList<IPAddress>> Addresses { get; init; } = () => [];
 
+    /// <summary>Finds a saved host by its id, as the list has it now. Callable from any thread.</summary>
+    public Func<string, SavedTarget?> SavedHosts { get; init; } = _ => null;
+
     /// <summary>Makes the reader of the configuration files, one for each reading.</summary>
     public Func<OsTraits, IConfigFiles> ConfigFiles { get; init; } = os => new ConfigFiles(os);
 }

@@ -1,3 +1,4 @@
+using QPortico.App.Hosts;
 using QPortico.Core.Ssh.Config;
 
 namespace QPortico.App.Connection;
@@ -18,6 +19,9 @@ public enum PlanProblem
     /// The user did not want to connect without the lines of <see cref="PlanException.Doubt"/>.
     /// </summary>
     NotAllowed,
+
+    /// <summary>The entry of the saved host is damaged; <see cref="PlanException.Flaws"/> says where.</summary>
+    SavedHost,
 }
 
 /// <summary>
@@ -51,6 +55,9 @@ public sealed class PlanException(PlanProblem problem, string message, Exception
 
     /// <summary>The lines without an effect, for <see cref="PlanProblem.NotAllowed"/>.</summary>
     public RouteDoubt? Doubt { get; init; }
+
+    /// <summary>What is wrong with the entry, for <see cref="PlanProblem.SavedHost"/>.</summary>
+    public HostFlaws Flaws { get; init; }
 
     /// <summary>The words of the file, for <see cref="PlanProblem.Refused"/>; anyone can have written them.</summary>
     public string? Text { get; init; }

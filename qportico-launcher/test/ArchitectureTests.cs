@@ -3,6 +3,7 @@ using ArchUnitNET.Domain;
 using ArchUnitNET.Fluent;
 using ArchUnitNET.Loader;
 using ArchUnitNET.xUnitV3;
+using QPortico.App.Hosts;
 using static ArchUnitNET.Fluent.ArchRuleDefinition;
 using Assembly = System.Reflection.Assembly;
 
@@ -36,6 +37,15 @@ public sealed class ArchitectureTests
     private static readonly Architecture _architecture = new ArchLoader()
         .LoadAssemblies(_shipped)
         .Build();
+
+    private static readonly string[] _secrets = ["password", "passphrase", "secret", "token"];
+
+    private const BindingFlags _members =
+        BindingFlags.Instance
+        | BindingFlags.Static
+        | BindingFlags.Public
+        | BindingFlags.NonPublic
+        | BindingFlags.DeclaredOnly;
 
     [Fact]
     public void Core_and_app_reference_no_toolkit_assembly()
@@ -107,6 +117,44 @@ public sealed class ArchitectureTests
                 .NotDependOnAnyTypesThat()
                 .ResideInNamespaceMatching(@"^QPortico\.App\.Controller(\.|$)")
         );
+
+    [Fact]
+    public void Saved_hosts_do_not_depend_on_controllers_or_views() =>
+        Check(
+            Types()
+                .That()
+                .ResideInNamespaceMatching(@"^QPortico\.App\.Hosts(\.|$)")
+                .Should()
+                .NotDependOnAnyTypesThat()
+                .ResideInNamespaceMatching(@"^QPortico\.App\.(Controller|View)(\.|$)")
+        );
+
+    /// <summary>The files of the list are plain text.</summary>
+    [Fact]
+    public void Saved_hosts_have_no_place_for_a_secret()
+    {
+        var names = typeof(SavedHost)
+            .Assembly.GetTypes()
+            .Where(type => type.Namespace == typeof(SavedHost).Namespace)
+            .SelectMany(type => type.GetMembers(_members))
+            .Select(member => member.Name)
+            .ToList();
+
+        Assert.Contains(nameof(HostSettings.User), names);
+        Assert.DoesNotContain(names, IsSecret);
+    }
+
+    [Theory]
+    [InlineData("Password", true)]
+    [InlineData("set_KeyPassphrase", true)]
+    [InlineData("ApiToken", true)]
+    [InlineData("SecretNames", true)]
+    [InlineData("User", false)]
+    public void A_name_says_that_it_is_a_secret(string name, bool expected) =>
+        Assert.Equal(expected, IsSecret(name));
+
+    private static bool IsSecret(string name) =>
+        _secrets.Any(each => name.Contains(each, StringComparison.OrdinalIgnoreCase));
 
     [Fact]
     public void Only_the_launcher_references_a_part()
