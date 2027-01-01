@@ -58,7 +58,7 @@ internal sealed class KeyMapper(bool mac, IKeyboardLayout? layout = null)
                 "0" => new KeyStroke(StrokeKey.Zero),
                 // Another sign, whatever the US key in its place has.
                 [> ' ' and < '\u007f'] when !char.IsAsciiLetter(typed[0]) => null,
-                _ => Unnamed(e, shift),
+                _ => Unnamed(e, typed, shift),
             },
         };
     }
@@ -131,10 +131,16 @@ internal sealed class KeyMapper(bool mac, IKeyboardLayout? layout = null)
             ? e.KeyModifiers.HasFlag(KeyModifiers.Meta)
             : e.KeyModifiers == KeyModifiers.Alt && e.Key is (Key.F4 or Key.Space);
 
-    /// <summary>Names a letter key, and by its place a key whose character is unknown or not ASCII.</summary>
-    private static KeyStroke? Unnamed(KeyEventArgs e, bool shift) =>
+    /// <summary>
+    /// Names a letter key, and by its place a key whose character is unknown or of another script. A sign such as the sharp
+    /// s does not zoom in the place of the US minus.
+    /// </summary>
+    private static KeyStroke? Unnamed(KeyEventArgs e, string? typed, bool shift) =>
         Letter(e) switch
         {
+            Key.OemComma
+            or Key.OemPlus
+            or Key.OemMinus when typed is not null && !KeyScript.IsOther(typed) => null,
             Key.A => new KeyStroke(StrokeKey.A, shift),
             Key.C => new KeyStroke(StrokeKey.C, shift),
             Key.J => new KeyStroke(StrokeKey.J, shift),

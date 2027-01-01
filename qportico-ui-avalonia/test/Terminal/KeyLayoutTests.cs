@@ -148,6 +148,10 @@ public sealed class KeyLayoutTests
         );
         Assert.Equal(CommandId.ZoomIn, Find(KeyLayout.German, PhysicalKey.BracketRight, _ctrl));
         Assert.Equal(CommandId.ZoomOut, Find(KeyLayout.German, PhysicalKey.Slash, _ctrl));
+        // The sharp s and the acute accent, in the places of the US minus and equal sign. The program gets them.
+        Assert.Null(Find(KeyLayout.German, PhysicalKey.Minus, _ctrl));
+        Assert.Null(Find(KeyLayout.German, PhysicalKey.Equal, _ctrl));
+        Assert.NotNull(Press(KeyLayout.German, PhysicalKey.Minus, _ctrl));
         Assert.Equal(CommandId.Copy, Find(KeyLayout.Russian, PhysicalKey.C, _ctrl | _shift));
         // An accented letter in the place of the W, which would close the tab.
         Assert.Null(Find(KeyLayout.Bepo, PhysicalKey.W, _ctrl | _shift));
