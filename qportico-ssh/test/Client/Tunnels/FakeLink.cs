@@ -19,6 +19,9 @@ internal sealed class FakeLink : Link
     /// <summary>What it was given.</summary>
     internal byte[] Taken => _pipe.Taken();
 
+    /// <summary>The writes that gave it data.</summary>
+    internal int Writes => _pipe.Writes;
+
     /// <summary>Ends when the tunnel has told it that no more data comes.</summary>
     internal Task WritingEnded => _writingEnded.Task;
 
@@ -88,6 +91,7 @@ internal sealed class FakeLink : Link
 
         internal Channel<byte[]> Coming { get; } = Channel.CreateUnbounded<byte[]>();
 
+        internal volatile int Writes;
         internal volatile Exception? Refusal;
         internal volatile TaskCompletionSource? Held;
         internal volatile TaskCompletionSource? Flushed;
@@ -142,6 +146,7 @@ internal sealed class FakeLink : Link
             lock (_lock)
             {
                 _taken.AddRange(buffer.Span);
+                Writes++;
             }
         }
 

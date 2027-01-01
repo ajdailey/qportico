@@ -1,4 +1,6 @@
 using System.Net.Sockets;
+using System.Security.Cryptography;
+using QPortico.Ssh.Client.Channels;
 using QPortico.Ssh.Client.Tunnels;
 using QPortico.Ssh.Tests.Fixture;
 
@@ -50,6 +52,28 @@ public sealed class LinkRelayTests : IDisposable
         Assert.Equal([3], first.Taken);
         Assert.True(first.WritingEnded.IsCompleted);
         Assert.False(first.WasAborted || second.WasAborted);
+    }
+
+    /// <summary>
+    /// With one packet in each write, the relay and the send flow wait for each other at every packet. A write that is
+    /// longer than the buffer a channel keeps costs a pinned array.
+    /// </summary>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task A_write_carries_two_packets_and_fits_the_buffer_of_a_channel(bool isFar)
+    {
+        Assert.InRange(LinkRelay.Part, 2 * Channel.MostData, SendSlot.Kept);
+        var (from, to) = isFar ? (_far, _near) : (_near, _far);
+        var data = RandomNumberGenerator.GetBytes(2 * Channel.MostData);
+
+        from.Send(data);
+        _near.End();
+        _far.End();
+
+        await _running.Bounded();
+        Assert.Equal(data, to.Taken);
+        Assert.Equal(1, to.Writes);
     }
 
     /// <summary>The end of the relay disposes the links, which would drop data that is not out.</summary>

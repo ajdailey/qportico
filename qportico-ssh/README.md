@@ -441,7 +441,7 @@ The host of a local or SOCKS tunnel stands for these addresses:
   or a `CLOSE` without `EOF`: an end in order would pass a part of the data for the whole. Use `Link.Abort`, which
   disposes the socket before its stream.
 - The proxy speaks SOCKS 5, 4 and 4a, without a login, and only connects. The host resolves the names.
-- `SshTarget.Tunnels` limits a tunnel's connections, 256 by default with up to 2 MB of buffer each, and the time a
+- `SshTarget.Tunnels` limits a tunnel's connections, 256 by default with about 2 MB of buffer each, and the time a
   SOCKS client takes for its request, 30 s by default.
 - A full tunnel ends the connection that has been silent the longest, if one side has ended its data or does not take
   it, and otherwise refuses the new client. It warns. There is no time limit for a half-closed connection: it would

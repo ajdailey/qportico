@@ -25,8 +25,11 @@ internal sealed class LinkRelay
     /// </summary>
     internal static readonly TimeSpan FailureLimit = TimeSpan.FromSeconds(1);
 
-    /// <summary>As much as one packet to the host takes.</summary>
-    private const int _part = 32 * 1024;
+    /// <summary>
+    /// The most of one read and write: two packets to the host. With one, the relay and the send flow wait for each
+    /// other at every packet. A longer part costs a pinned array for each write to the host.
+    /// </summary>
+    internal const int Part = 64 * 1024;
 
     private readonly CancellationTokenSource _dropping;
     private readonly Place _place;
@@ -67,7 +70,7 @@ internal sealed class LinkRelay
 
     private async Task CopyAsync(Link from, Link to)
     {
-        var buffer = new byte[_part];
+        var buffer = new byte[Part];
         try
         {
             while (await from.Stream.ReadAsync(buffer).ConfigureAwait(false) is > 0 and var count)
