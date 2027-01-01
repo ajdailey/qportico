@@ -17,6 +17,10 @@ public sealed class LinuxTraits : UnixTraits
     ["DejaVu Sans Mono", "Liberation Mono", "Noto Sans Mono", "Ubuntu Mono", "monospace"];
 
     /// <inheritdoc/>
+    public override string? LoadAhead(string name) =>
+        LinuxLibrary.Load(name + ".so", LinuxLibrary.Folders(), this);
+
+    /// <inheritdoc/>
     public override string UserSettings(Func<string, string?> environment, string home)
     {
         var xdg = environment("XDG_CONFIG_HOME");

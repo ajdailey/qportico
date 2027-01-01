@@ -226,6 +226,14 @@ public abstract class OsTraits
     public virtual void SurviveSizeLimit() { }
 
     /// <summary>
+    /// Loads a library that comes with the program before the system can load its own version of it, where the
+    /// two would get mixed up. Call it before the toolkit starts.
+    /// </summary>
+    /// <param name="name">Its name without an extension.</param>
+    /// <returns>Why it was not loaded, or null.</returns>
+    public virtual string? LoadAhead(string name) => null;
+
+    /// <summary>
     /// Makes a held key repeat. macOS offers accents for it otherwise, and a terminal gets the key once. Call it before
     /// the window toolkit starts. It lasts until the process ends.
     /// </summary>

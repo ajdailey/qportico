@@ -58,6 +58,10 @@ internal static class Gui
         using var logs = new LogHub(Console.Error, commandLine.Level, recent, file, names);
         var log = logs.CreateLogger(nameof(Gui));
         errors.Folder = file.Folder;
+        if (os.LoadAhead(QPorticoApplication.TextLibrary) is { } missing)
+        {
+            log.LogWarning("The program can crash after a font was installed: {Reason}", missing);
+        }
         var settings = new SettingsStore(location.Folder, os, logs.CreateLogger<SettingsStore>());
         if (settings.Load().DebugLogFile || commandLine.DebugLogFile)
         {

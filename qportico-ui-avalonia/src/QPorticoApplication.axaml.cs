@@ -10,6 +10,12 @@ namespace QPortico.Ui;
 /// <summary>The Avalonia application: themes, and the main window the launcher composes.</summary>
 public sealed partial class QPorticoApplication : Application
 {
+    /// <summary>
+    /// The library of the toolkit that places the letters. Linux has one too, which it loads when it reads a
+    /// font that is new: <c>OsTraits.LoadAhead</c> has to come first, or the program crashes.
+    /// </summary>
+    public const string TextLibrary = "libHarfBuzzSharp";
+
     private readonly Func<Window>? _mainWindow;
 
     /// <summary>Creates the application without a window, for the designer and tests.</summary>
