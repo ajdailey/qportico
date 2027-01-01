@@ -31,6 +31,10 @@ internal static class Gui
         var os = OsTraits.Current;
         os.SurviveSizeLimit();
         os.RepeatHeldKeys();
+        // For the programs of the user, which get the buses as they are.
+        var environment = LocalComputer.Environment(os);
+        // Here already: a start that fails opens a window too.
+        var refused = os.RefuseRemoteBuses();
         var home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
         if (!Path.IsPathFullyQualified(home))
         {
@@ -58,9 +62,10 @@ internal static class Gui
         using var logs = new LogHub(Console.Error, commandLine.Level, recent, file, names);
         var log = logs.CreateLogger(nameof(Gui));
         errors.Folder = file.Folder;
-        if (os.LoadAhead(QPorticoApplication.TextLibrary) is { } missing)
+        Protect(os, log);
+        foreach (var name in refused)
         {
-            log.LogWarning("The program can crash after a font was installed: {Reason}", missing);
+            log.LogWarning("{Name} names another computer and is not used", name);
         }
         var settings = new SettingsStore(location.Folder, os, logs.CreateLogger<SettingsStore>());
         if (settings.Load().DebugLogFile || commandLine.DebugLogFile)
@@ -90,7 +95,7 @@ internal static class Gui
                 new EngineEmulatorFactory(),
                 home,
                 Environment.UserName,
-                LocalComputer.Environment(os)
+                environment
             )
             {
                 ComputerFolder = os.ComputerSshFolder,
@@ -143,6 +148,19 @@ internal static class Gui
         }
         hook?.Dispose();
         return status;
+    }
+
+    /// <summary>What has to be in place before the toolkit starts and the first password is typed.</summary>
+    private static void Protect(OsTraits os, ILogger log)
+    {
+        if (os.KeepOutOfDumps() is { } reason)
+        {
+            log.LogWarning("A crash can write passwords to the drive: {Reason}", reason);
+        }
+        if (os.LoadAhead(QPorticoApplication.TextLibrary) is { } missing)
+        {
+            log.LogWarning("The program can crash after a font was installed: {Reason}", missing);
+        }
     }
 
     private static int Fail(UiText reason) =>

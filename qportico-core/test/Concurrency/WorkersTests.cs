@@ -44,28 +44,27 @@ public sealed class WorkersTests
     }
 
     [Fact]
-    public async Task A_failed_task_is_logged_with_its_name()
+    public async Task A_failed_task_is_logged_with_its_name_and_without_the_message()
     {
         var recent = new RecentLog();
-        var names = new SecretNames();
-        names.Add("me:flagword");
         using var folder = new TemporaryFolder();
         using var logs = new LogHub(
             TextWriter.Null,
             LogLevel.Warning,
             recent,
             new LogFile(folder.Path, OsTraits.Current),
-            names
+            new SecretNames()
         );
         var warned = new TaskCompletionSource();
         recent.Warned += warned.SetResult;
         using var workers = new Workers(logs.CreateLogger("Workers"));
 
-        workers.TryStart("broken", _ => throw new InvalidOperationException("cause me:flagword"));
+        workers.TryStart("broken", _ => throw new InvalidOperationException("flagword"));
 
         await warned.Task.WaitAsync(TestSettings.Bound, TestContext.Current.CancellationToken);
         var line = Assert.Single(recent.Snapshot());
         Assert.Contains("broken", line, StringComparison.Ordinal);
-        Assert.Contains("cause ...", line, StringComparison.Ordinal);
+        Assert.Contains(nameof(InvalidOperationException), line, StringComparison.Ordinal);
+        Assert.DoesNotContain("flagword", line, StringComparison.Ordinal);
     }
 }

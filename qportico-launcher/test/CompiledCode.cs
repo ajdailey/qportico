@@ -109,17 +109,34 @@ internal static partial class CompiledCode
         ];
     }
 
+    /// <summary>The method of the source, as <see cref="CompiledCall.Site"/> writes it.</summary>
+    internal static string SiteOf(MethodDefinition method) =>
+        $"{Outermost(method.DeclaringType).FullName["QPortico.".Length..]}#{Named(method)}";
+
     /// <summary>The method of the source, as <c>Type.Method</c>.</summary>
     internal static string Source(MethodDefinition method) =>
         $"{Outermost(method.DeclaringType).Name}.{Named(method)}";
 
+    /// <summary>
+    /// Names what an instruction uses. <c>ToString</c> on a structure is a call of
+    /// <c>System.Object</c> behind a prefix with the type.
+    /// </summary>
+    private static string Target(Instruction instruction)
+    {
+        var target = (MemberReference)instruction.Operand;
+        var type =
+            target.DeclaringType.FullName == "System.Object"
+            && instruction.Previous is { OpCode.Code: Code.Constrained, Operand: TypeReference own }
+                ? own
+                : target.DeclaringType;
+        return $"{type.FullName}::{target.Name}";
+    }
+
     private static List<string> Targets(MethodDefinition method)
     {
         var targets = method
-            .Body.Instructions.Select(instruction => instruction.Operand)
-            .OfType<MemberReference>()
-            .Where(target => target is MethodReference or FieldReference)
-            .Select(target => $"{target.DeclaringType.FullName}::{target.Name}")
+            .Body.Instructions.Where(each => each.Operand is MethodReference or FieldReference)
+            .Select(Target)
             .ToList();
         if (IsAsyncBody(method))
         {

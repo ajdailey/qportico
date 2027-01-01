@@ -182,24 +182,22 @@ internal static class TestProgram
     }
 
     /// <summary>
-    /// Ends on an error about a name. The end is an exit: with the real one, some systems write a report of their own
+    /// Ends on an error with a text of <see cref="Hidden"/>. The end is an exit: with the real one, some systems write a report of their own
     /// outside the folder of the test.
     /// </summary>
-    private static void Crash(string name, string folder)
+    private static void Crash(string text, string folder)
     {
-        var user = Encoding.UTF8.GetString(Convert.FromHexString(name));
-        var names = new SecretNames();
-        names.Add(user);
-        new UnhandledErrors("QPortico 1", OsTraits.Current, names)
+        var quoted = Encoding.UTF8.GetString(Convert.FromHexString(text));
+        new UnhandledErrors("QPortico 1", OsTraits.Current)
         {
             Folder = folder,
-            End = text =>
+            End = error =>
             {
-                Console.Error.Write(text);
+                Console.Error.Write(error);
                 Environment.Exit(6);
             },
         }.Register();
-        throw new InvalidOperationException("outer", new IOException($"No /x/{user}_key"));
+        throw new InvalidOperationException(quoted, new IOException($"No /x/{quoted}_key"));
     }
 
     /// <summary>Writes the text of <see cref="Hidden"/> as an error, when there is one.</summary>

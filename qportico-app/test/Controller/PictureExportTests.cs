@@ -185,9 +185,10 @@ public sealed class PictureExportTests : IDisposable
 
         Assert.Equal("old", File.ReadAllText(Target));
         Assert.Equal([Target], Directory.GetFiles(_folder.Path));
-        Assert.Contains(_services.App.Recent.Snapshot(), line =>
-            line.Contains("mock reason", StringComparison.Ordinal)
-        );
+        // The message can have the path.
+        var line = Assert.Single(_services.App.Recent.Snapshot());
+        Assert.Contains(failure.FullName!, line, StringComparison.Ordinal);
+        Assert.DoesNotContain("mock reason", line, StringComparison.Ordinal);
         fails = false;
         Save();
         _services.Ui.RunUntil(() => Notice == Messages.Format(UiText.NoticePictureSaved, Target));

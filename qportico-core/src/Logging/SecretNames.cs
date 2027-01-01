@@ -3,8 +3,8 @@ using QPortico.Core.Util;
 namespace QPortico.Core.Logging;
 
 /// <summary>
-/// The user names of hosts that have a colon: each can be <c>name:password</c>. <see cref="LogHub"/> and
-/// <see cref="UnhandledErrors"/> hide them in everything they write. Callable from any thread.
+/// The user names of hosts that have a colon: each can be <c>name:password</c>. <see cref="LogHub"/> hides them in
+/// everything it writes. Callable from any thread.
 /// </summary>
 public sealed class SecretNames
 {

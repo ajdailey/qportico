@@ -1,6 +1,7 @@
 using System.Buffers;
 using System.Diagnostics;
 using System.Net.Sockets;
+using System.Runtime.InteropServices;
 using QPortico.Core.IO;
 
 namespace QPortico.Core.Util.Os;
@@ -23,6 +24,22 @@ public sealed class WindowsTraits : OsTraits
             : Path.Combine(home, "AppData", "Roaming");
         return Path.Combine(root, "QPortico");
     }
+
+    /// <summary>
+    /// Keeps the heap out of the reports of Windows Error Reporting for this process. Nothing is stored in
+    /// the account.
+    /// </summary>
+    /// <returns>Why the system refused, or null.</returns>
+    public override string? KeepOutOfDumps()
+    {
+        const int noHeap = 1;
+        var result = WerSetFlags(noHeap);
+        return result == 0 ? null : $"error 0x{result:X8}";
+    }
+
+    [DllImport("kernel32.dll")]
+    [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+    private static extern int WerSetFlags(int flags);
 
     /// <inheritdoc/>
     public override IReadOnlyList<string> TerminalFonts { get; } =

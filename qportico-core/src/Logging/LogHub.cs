@@ -88,7 +88,7 @@ public sealed class LogHub(
         // After the cut, as it can leave half a character.
         HostText.Clean(Cut(text, LongestLine), new(int.MaxValue, Replacement: '_'));
 
-    internal static string Cut(string text, int length) =>
+    private static string Cut(string text, int length) =>
         text.Length > length ? text[..length] + "..." : text;
 
     private static string Name(LogLevel level) =>

@@ -75,6 +75,8 @@ public sealed class UserInLogTests : IDisposable
         );
         Assert.DoesNotContain(log.Snapshot(), line =>
             line.Contains("flagword", StringComparison.Ordinal)
+            // What the emulator that fails quotes.
+            || line.Contains("BLOCKTERM", StringComparison.Ordinal)
         );
     }
 }

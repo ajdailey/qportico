@@ -43,6 +43,8 @@ To edit a stored password, call `Load`, and after `false` do not save from the f
 - **Hidden text**: one mark for each character, so the screen shows the length.
 - **Invisible characters**, such as a zero-width space, and spaces other than the plain one show as a box while the text
   shows.
+- **Characters the font lacks** come from other fonts. After 20 searches for one text, every other such character
+  shows as a box. The last resort font of macOS is not used: it has a box for every character.
 - **Caps Lock**: the toolkit does not report it. It is known after the first letter.
 - **Screen reader**: a password field with a name and a state. Neither the text nor its
   length is given, also not while the text shows.

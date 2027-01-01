@@ -12,11 +12,12 @@ exit status.
 
 `Gui` creates the services, the SSH and terminal modules included, runs the window
 and closes the services. A destination on the command line opens once the window
-shows. `Program` makes the one `SecretNames` list for the command line, the log and the crash files.
+shows. `Program` makes the one `SecretNames` list for the command line and the log.
+Before the toolkit starts, `Gui` keeps the memory out of dumps and refuses message buses on another computer.
 `UiFailures` logs an exception that escapes an event on the UI thread and lets
 the program go on, unless more than 10 come within 1 s. `UnhandledErrors` writes
-an error that ends the program to a crash file in the log folder. A missing display writes no
-crash file; the debug log has the toolkit's error.
+an error that ends the program to a crash file in the log folder. Both have type, number and place of the exception, but
+not its message. A missing display writes no crash file; the debug log has the toolkit's error.
 
 `ShutdownHook` handles SIGTERM, SIGINT and SIGHUP, and on Windows a closed
 console and a shutdown. It closes the window without the question Exit asks while

@@ -73,7 +73,7 @@ public sealed class DesktopTests : IDisposable
     }
 
     [AvaloniaFact]
-    public async Task An_exception_while_pasting_is_logged()
+    public async Task An_exception_while_pasting_is_logged_without_its_message()
     {
         Break();
         Window.ReadClipboard(_ => { });
@@ -81,10 +81,11 @@ public sealed class DesktopTests : IDisposable
 
         Window.Desktop.Clipboards = _ => Window.Clipboard;
         await Window.Clipboard!.SetTextAsync("text");
-        Window.ReadClipboard(_ => throw new InvalidOperationException("mock handler"));
+        Window.ReadClipboard(_ => throw new FormatException("flagword"));
 
         await Wait.Until(() => _fixture.Log.Count == 2);
-        Assert.Contains("mock handler", _fixture.Log[1], Ordinal);
+        Assert.Contains("System.FormatException", _fixture.Log[1], Ordinal);
+        Assert.DoesNotContain("flagword", _fixture.Log[1], Ordinal);
     }
 
     [AvaloniaFact]

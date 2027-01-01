@@ -65,6 +65,9 @@ public sealed class MacTraits : UnixTraits
     }
 
     /// <inheritdoc/>
+    public override string? KeepOutOfDumps() => CoreFile.Limit(0);
+
+    /// <inheritdoc/>
     public override bool HidesListeners => true;
 
     /// <inheritdoc/>

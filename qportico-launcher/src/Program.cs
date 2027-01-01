@@ -18,8 +18,7 @@ internal static class Program
         var names = new SecretNames();
         var errors = new UnhandledErrors(
             $"{AppInfo.Name} {AppInfo.Version}, {OsTraits.Description}, {OsTraits.Runtime}",
-            OsTraits.Current,
-            names
+            OsTraits.Current
         );
         errors.Register();
         return Run(arguments, names, Console.Out, Console.Error, commandLine =>

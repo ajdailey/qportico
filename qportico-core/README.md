@@ -4,11 +4,11 @@ Types with no user interface and no Avalonia reference.
 
 | Namespace | Contents |
 |---|---|
-| `Util.Os` | `OsTraits`: what differs by operating system, one class per system: settings folder, cursor, modifier key, fonts, input method, secure keyboard entry, SSH agent, file sharing, owner-only files and folders, regular files and who can read them. `OsTraits.Current` is the only reader of the running system's identity |
+| `Util.Os` | `OsTraits`: what differs by operating system, one class per system: settings folder, cursor, modifier key, fonts, input method, secure keyboard entry, SSH agent, file sharing, owner-only files and folders, regular files and who can read them. `LocalBus`: which addresses of a message bus are on this computer. `OsTraits.Current` is the only reader of the running system's identity |
 | `Util` | `HostText`: makes text from a host safe outside the terminal |
 | `Config` | `SettingsLocation`: which folder holds the settings |
-| `Concurrency` | `Workers`: starts, cancels and awaits every background task |
-| `Logging` | `LogHub` (the logger factory), `RecentLog`, `LogFile`, `SecretNames`, `UnhandledErrors` and its `CrashLog` |
+| `Concurrency` | `Workers`: starts, cancels and awaits every background task, and logs a failure without its message |
+| `Logging` | `LogHub` (the logger factory), `RecentLog`, `LogFile`, `SecretNames`, `UnhandledErrors` and its `CrashLog`. `FailureText`: an exception without its message, for code that handles texts of a host or of the user |
 | `IO` | `AtomicFile`: replaces a file as a whole; `Write` for the program's files, `WriteWithFolderAccess` for what the user saves. `PngWriter`: writes a picture as a PNG file, row by row, without metadata. `SafePath`, `ConfiguredPath`: see [Paths](#paths). `SteadyFile`: see [Files that others write](#files-that-others-write) |
 | `Ssh` | `ISshConnector` and what it returns, `ISshQuestions`, `SshException`; implemented by `qportico-ssh`. `HostPattern`, `HostName`: patterns of host names, and which texts are names |
 | `Ssh.Config` | `HostConfig`: what `~/.ssh/config` says about a host; see [OpenSSH configuration files](#openssh-configuration-files) |
@@ -154,6 +154,22 @@ old file as it was and throws, `LogFile` closes, and `CrashLog` returns null. Th
 `OsTraits.SurviveSizeLimit` first: Linux and macOS otherwise end a program that reaches the limit, with a copy of its
 memory on the drive.
 
+## Protection of the process
+
+`Gui` calls both before the toolkit starts and the first password is typed.
+
+| Call | What it does | What stays |
+|---|---|---|
+| `OsTraits.KeepOutOfDumps` | Linux: a limit of 1 byte for core files. At 0 the kernel still hands the memory to a crash service. macOS: a limit of 0. Windows: reports of this process leave out the heap | On Windows: stacks in a report, and full dumps that the computer is set to keep |
+| `OsTraits.RefuseRemoteBuses` | Linux: changes the variables with an address of D-Bus that is no socket of this computer, which the toolkit would connect to | |
+
+Both change what a program started from here inherits:
+
+- `StartProgram` gives a program the limit from before. It raises the limit of this process for the time of the start,
+  as Linux and macOS have no call that sets the limit of the new program alone. A crash in that moment can write the memory.
+- Read the environment for programs before `RefuseRemoteBuses`, as `Gui` does.
+- The browser and the file manager, which the toolkit starts on Linux, inherit both changes.
+
 ## Programs of the user
 
 `OsTraits.StartProgram` starts a program with three pipes and nothing else of ours: no other handle, no terminal, and
@@ -211,14 +227,15 @@ exception is indented. Long texts are cut.
 
 - `LogFile` writes `qportico.log`, or `qportico-<pid>.log` when another process uses that. A file past 10 MiB moves to
   `<name>.1`. A failed write closes the file.
-- `UnhandledErrors` writes the error that ends the program to `crash-<UTC time>-<pid>.log` and keeps the newest 10.
+- `UnhandledErrors` writes the error that ends the program to `crash-<UTC time>-<pid>.log`, keeps the newest 10, and
+  ends the program before .NET prints the error with its message. `FailureText` gives type, number and stack trace.
+- Log a failure with `FailureText.Quiet` where its message can quote output of a host, a key, a copied text or a path
+  that the user chose.
 - Never log a password, key or token, nor the user name of a host: it can be `name:password`. `SshTarget.Address` has
   the host and port alone.
-- `SecretNames` has the last 100 user names with something after a colon. `LogHub` and `UnhandledErrors` write `...` in
+- `SecretNames` has the last 100 user names with something after a colon. `LogHub` writes `...` in
   place of each, and of the part after the colon from 4 characters on. Call `AddDestination` or `Add` on a text before
   you read it. The program has one list, which `UserNameMask` adds to.
-- .NET prints an unhandled error as it is. When the error has such a name, or cannot be masked, `UnhandledErrors` ends
-  the program first. Without the mask only the types and stack traces are written.
 - `UserNameMask` keeps `%r` and `%j` in the paths of the configuration files. `ConfigQuery.LogMask` learns the paths, and
   `SshTarget.LogMask` takes them to the connection. Made without a `SecretNames`, it hides the names with a colon itself.
 - Cut a path for the log with `HostText.Line`: both find the start of a name only in front of `...`.

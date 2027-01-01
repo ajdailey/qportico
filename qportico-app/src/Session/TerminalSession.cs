@@ -4,6 +4,7 @@ using Microsoft.Extensions.Logging;
 using QPortico.App.Connection;
 using QPortico.App.Log;
 using QPortico.App.View;
+using QPortico.Core.Logging;
 using QPortico.Core.Ssh;
 using QPortico.Core.Terminal;
 
@@ -325,7 +326,12 @@ internal sealed class TerminalSession : IAttemptOwner
         }
         catch (Exception e) when (e is not OperationCanceledException)
         {
-            _log.LogError(e, "The terminal of {Destination} failed", _destination.Address);
+            // Without the message, which can quote output or a key.
+            _log.LogError(
+                FailureText.Quiet(e),
+                "The terminal of {Destination} failed",
+                _destination.Address
+            );
             Change(new SessionBroken());
         }
         finally

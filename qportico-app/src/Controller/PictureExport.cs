@@ -5,6 +5,7 @@ using QPortico.App.Connection;
 using QPortico.App.I18n;
 using QPortico.App.View;
 using QPortico.Core.IO;
+using QPortico.Core.Logging;
 using QPortico.Core.Terminal;
 using QPortico.Core.Util;
 
@@ -173,7 +174,8 @@ internal sealed class PictureExport(
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {
-            _log.LogWarning("Cannot copy or save a picture: {Reason}", e.Message);
+            // Without the message, which has the path.
+            _log.LogWarning(FailureText.Quiet(e), "Cannot copy or save a picture");
             return e switch
             {
                 UnauthorizedAccessException => Result.NotAllowed,
@@ -185,7 +187,7 @@ internal sealed class PictureExport(
         catch (Exception e)
         {
             // Such as a lack of memory. Without a result the next command would be refused for good.
-            _log.LogError(e, "Copying or saving a picture failed");
+            _log.LogError(FailureText.Quiet(e), "Copying or saving a picture failed");
             return Result.Failed;
         }
     }

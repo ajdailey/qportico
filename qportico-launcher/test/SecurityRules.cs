@@ -12,11 +12,16 @@ namespace QPortico.Launcher.Tests;
 public sealed class SecurityRules
 {
     private const string _files =
-        @"^System\.IO\.(File|Directory|FileInfo|DirectoryInfo|FileStream|RandomAccess|FileSystemWatcher|MemoryMappedFiles\.MemoryMappedFile|Compression\.ZipFile\w*)::|^System\.IO\.Stream(Reader|Writer)::\.ctor\(System\.String";
+        @"^System\.IO\.(File|Directory|FileInfo|DirectoryInfo|FileStream|RandomAccess|FileSystemWatcher|MemoryMappedFiles\.MemoryMappedFile|Compression\.ZipFile\w*)::|^System\.IO\.Stream(Reader|Writer)::\.ctor\(System\.String|"
+        + _byName;
+
+    /// <summary>Calls of other libraries that open or write a file when they get its name.</summary>
+    private const string _byName =
+        @"^System\.Xml\.(XmlReader|XmlWriter|Linq\.X(Document|Element))::(Create|Load|Save)\(System\.String|^System\.Xml\.(XmlDocument::(Load|Save)|Xml(Text)?(Reader|Writer)::\.ctor)\(System\.String|^Avalonia\.(Media\.Imaging\.\w*Bitmap|Controls\.WindowIcon)::(\.ctor|Save)\(System\.String|^Avalonia\.Platform\.Storage\.IStorage(File|Folder)::(Open|Create)|^System\.Xml\.Xsl\.XslCompiledTransform::Load\(System\.String|^System\.Data\.Data(Set|Table)::(Read|Write|Infer)Xml(Schema)?\(System\.String|^System\.Security\.Cryptography\.X509Certificates\.X509(Certificate(2|2Collection|Loader)?::(\w+File|Import\(System\.String|\.ctor\(System\.String))";
 
     /// <summary>Calls that create something every account may read, whatever the caller wants.</summary>
     private const string _openCreations =
-        @"^System\.IO\.(File::(WriteAll|AppendAll|AppendText|Create|Copy|OpenWrite|OpenHandle|Open\()|Directory(Info)?::Create|FileInfo::(Append|Copy|Create|Open)|Compression\.ZipFile\w*::(Extract|Create))|^System\.IO\.(StreamWriter::\.ctor\(System\.String|FileStream::\.ctor\(System\.String,System\.IO\.FileStreamOptions)";
+        @"^System\.IO\.(File::(WriteAll|AppendAll|AppendText|Create|Copy|OpenWrite|OpenHandle|Open\()|Directory(Info)?::Create|FileInfo::(Append|Copy|Create|Open)|Compression\.ZipFile\w*::(Extract|Create))|^System\.IO\.(StreamWriter::\.ctor\(System\.String|FileStream::\.ctor\(System\.String)|^System\.Xml\.(XmlWriter::Create|Linq\.X(Document|Element)::Save|XmlDocument::Save|XmlTextWriter::\.ctor)\(System\.String|^System\.Data\.Data(Set|Table)::WriteXml(Schema)?\(System\.String|^Avalonia\.(Media\.Imaging\.\w*Bitmap::Save\(System\.String|Platform\.Storage\.IStorage(File::OpenWrite|Folder::Create))";
 
     /// <summary>Calls that create a file others may read because its folder says so.</summary>
     private const string _folderAccess =
@@ -208,7 +213,7 @@ public sealed class SecurityRules
                             .OfType<MethodReference>()
                             .Select(target => new Call(
                                 Outermost(method.DeclaringType).FullName,
-                                method.Name,
+                                NameOf(method),
                                 Describe(target)
                             ))
                     )
@@ -216,6 +221,15 @@ public sealed class SecurityRules
             );
         }
         return calls;
+    }
+
+    /// <summary>The method in the source: the compiler puts an async body into a type of its own.</summary>
+    private static string NameOf(MethodDefinition method)
+    {
+        var type = method.DeclaringType.Name;
+        return method.Name == "MoveNext" && type.StartsWith('<')
+            ? type[1..type.IndexOf('>', StringComparison.Ordinal)]
+            : method.Name;
     }
 
     private static string Describe(MethodReference target)

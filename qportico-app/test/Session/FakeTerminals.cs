@@ -124,7 +124,8 @@ internal sealed class FakeEmulator(
             }
             else if (command == "break")
             {
-                throw new InvalidOperationException("broken");
+                // As an error that quotes output: it must not reach the log.
+                throw new InvalidOperationException("BLOCKTERM");
             }
         }
         _screen.Append(text);

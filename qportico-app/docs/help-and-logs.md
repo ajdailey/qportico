@@ -40,15 +40,17 @@ A result that arrives after the window has closed is dropped.
 - `BusyCoverageTests` in the launcher's tests lists every place that starts a task
   and what the user sees meanwhile.
 - `UiTasks` (`qportico-ui-avalonia`) starts the toolkit's tasks that belong to the UI
-  thread, such as the clipboard's. It logs a failure and calls back; a notice tells the
-  user when Copy fails.
+  thread, such as the clipboard's. It logs the type and place of a failure, without its message, and calls back; a
+  notice tells the user when Copy fails.
 
 ## Log lines for pictures
 
 | Line | Level | When |
 |---|---|---|
-| `Cannot copy or save a picture: <reason>` | WARN | The system refused the file. The reason is the system's message and can hold the path the user chose |
-| `Copying or saving a picture failed` | ERROR | Any other failure, such as a lack of memory, with the exception |
+| `Cannot copy or save a picture` | WARN | The system refused the file |
+| `Copying or saving a picture failed` | ERROR | Any other failure, such as a lack of memory |
+
+Each has the type, number and place of the exception, but not its message, which can hold the path the user chose.
 
 Both can follow **Copy Picture** and **Save Picture As...**. A failure of the clipboard or the save dialog is a line
 of `UiTasks`.

@@ -1,5 +1,6 @@
 using Microsoft.Extensions.Logging;
 using QPortico.App.View;
+using QPortico.Core.Logging;
 using QPortico.Core.Terminal;
 
 namespace QPortico.App.Session;
@@ -103,7 +104,7 @@ internal sealed class SessionFrames(IPictureCache pictures, ILogger log)
             {
                 // Once, because each later frame can fail too.
                 _hasFailed = true;
-                log.LogWarning(e, "A picture in the terminal cannot be drawn");
+                log.LogWarning(FailureText.Quiet(e), "A picture in the terminal cannot be drawn");
             }
         }
     }

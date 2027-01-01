@@ -11,10 +11,10 @@ namespace QPortico.Launcher.Tests;
 public sealed class CallRules
 {
     private const string _background =
-        @"^System\.(Threading\.(Tasks\.Task::Run|Tasks\.TaskFactory::StartNew|Thread::Start|ThreadPool::|(Periodic)?Timer::\.ctor)|Timers\.)";
+        @"^System\.(Threading\.(Tasks\.Task::Run|Tasks\.Task(`1)?(<.*>)?::(\.ctor|Start|RunSynchronously)|Tasks\.TaskFactory(`1)?::(StartNew|\.ctor)|Tasks\.Parallel::|Thread::(Unsafe)?Start|ThreadPool::|(Periodic)?Timer::\.ctor)|Timers\.|Linq\.ParallelEnumerable::AsParallel)";
 
     private const string _blocking =
-        @"^System\.(Threading\.Tasks\.(Value)?Task(`1)?(<.*>)?::(Wait|WaitAll|WaitAny|get_Result)|Threading\.(Thread::(Sleep|Join)|SemaphoreSlim::Wait|WaitHandle::(WaitOne|WaitAny|WaitAll|SignalAndWait)|ManualResetEventSlim::Wait|CountdownEvent::Wait|Barrier::SignalAndWait|Monitor::Wait)|Diagnostics\.Process::WaitForExit|Runtime\.CompilerServices\.[^:]*Awaiter[^:]*::GetResult)$";
+        @"^System\.(Threading\.Tasks\.(Value)?Task(`1)?(<.*>)?::(Wait|WaitAll|WaitAny|get_Result)|Threading\.(Thread::(Sleep|Join)|SemaphoreSlim::Wait|WaitHandle::(WaitOne|WaitAny|WaitAll|SignalAndWait)|ManualResetEventSlim::Wait|CountdownEvent::Wait|Barrier::SignalAndWait|Monitor::(Wait|Enter|TryEnter)|ReaderWriterLockSlim::(Try)?Enter\w+|ReaderWriterLock::(Acquire|UpgradeTo)\w+|SpinWait::\w+)|Diagnostics\.Process::WaitForExit|Runtime\.CompilerServices\.[^:]*Awaiter[^:]*::GetResult)$";
 
     private const string _files =
         @"^System\.IO\.(File::(Move|Delete|Replace)|FileInfo::(MoveTo|Delete|Replace)|Directory(Info)?::(Move|MoveTo|Delete)|FileSystemInfo::Delete)$";
@@ -31,6 +31,25 @@ public sealed class CallRules
 
     private const string _hiddenText =
         @"^Avalonia\.Controls\.TextBox::(set_)?(PasswordChar|RevealPassword)(Property)?$";
+
+    private const string _clipboard =
+        @"^Avalonia\.(Input\.Platform\.(IClipboard|ClipboardExtensions)::|Controls\.(TopLevel::(get_Clipboard|TryGetClipboard)|(TextBox|SelectableTextBlock)::(Copy|Cut)$)|Input\.DragDrop::DoDragDrop)";
+
+    private const string _bus = @"^Tmds\.DBus\.";
+
+    /// <summary>The launcher, and a button that calls it by itself when it has an address.</summary>
+    private const string _pages =
+        @"^Avalonia\.(Platform\.Storage\.(ILauncher|LauncherExtensions)::|Controls\.HyperlinkButton::(set_)?NavigateUri)";
+
+    /// <summary>
+    /// What opens an address or the name of another computer without a type of <c>System.Net</c>: the readers of
+    /// XML take an address for a path, and a pipe has a server.
+    /// </summary>
+    private const string _remote =
+        @"^System\.(Xml\.(XmlUrlResolver|XmlResolver|XmlSecureResolver)::|Xml\.XmlDocument::(Load|set_XmlResolver)$|Xml\.XPath\.XPathDocument::|Xml\.Linq\.(XDocument|XElement)::(Load|LoadAsync)$|Xml\.Xsl\.XslCompiledTransform::Load$|IO\.Pipes\.NamedPipeClientStream::)";
+
+    /// <summary>The kinds of addresses of D-Bus that are no socket on this computer.</summary>
+    private const string _remoteBus = "^(tcp|nonce-tcp|unixexec|autolaunch|launchd):";
 
     private static readonly Assembly[] _samples = [typeof(CallRuleSamples).Assembly];
 
@@ -123,6 +142,62 @@ public sealed class CallRules
         );
     }
 
+    /// <summary>
+    /// <c>Desktop</c> and <c>PictureClipboard</c> copy and paste what the user chose. The fields for answers
+    /// paste.
+    /// A new name here needs a review.
+    /// </summary>
+    [Fact]
+    public void Only_the_listed_types_use_the_clipboard() =>
+        Assert.Equal(
+            [
+                "Ui.Platform.Desktop",
+                "Ui.Platform.PictureClipboard",
+                "Ui.Secrets.SecretField",
+                "Ui.Secrets.SecretMouse",
+                "Ui.Session.AnswerField",
+            ],
+            Find(Shipped.All, _clipboard)
+                .Select(call => call.Site.Split('#')[0])
+                .Distinct()
+                .Order(StringComparer.Ordinal)
+        );
+
+    /// <summary>The library for D-Bus opens its own sockets. Only the toolkit uses it.</summary>
+    [Fact]
+    public void Nothing_connects_to_a_bus() => Assert.Empty(Find(Shipped.All, _bus));
+
+    [Fact]
+    public void No_address_of_a_bus_on_another_computer_is_in_the_code() =>
+        Assert.Empty(Shipped.All.SelectMany(each => Texts(each, _remoteBus)));
+
+    [Fact]
+    public void The_rule_on_addresses_finds_every_sample_that_breaks_it() =>
+        Assert.Equal(
+            ["TellsRemoteBus", "TellsRemoteBusInAsync"],
+            Texts(typeof(CallRuleSamples).Assembly, _remoteBus)
+                .Where(site => site.Contains("CallRuleSamples", StringComparison.Ordinal))
+                .Select(site => site.Split('#')[1])
+                .Distinct()
+                .Order(StringComparer.Ordinal)
+        );
+
+    /// <summary><c>WindowsAgent</c> names this computer as the server of its pipe.</summary>
+    [Fact]
+    public void Nothing_reaches_another_computer_through_a_reader_or_a_pipe() =>
+        Assert.Equal(
+            ["Ssh.Client.Agent.Platform.WindowsAgent"],
+            Find(Shipped.All, _remote).Select(call => call.Site.Split('#')[0]).Distinct()
+        );
+
+    /// <summary>A new name here needs a review of where its address comes from.</summary>
+    [Fact]
+    public void Only_the_desktop_opens_pages_and_folders() =>
+        Assert.Equal(
+            ["Ui.Platform.Desktop"],
+            Find(Shipped.All, _pages).Select(call => call.Site.Split('#')[0]).Distinct()
+        );
+
     [Fact]
     public void Only_an_event_handler_is_async_void() => Assert.Empty(AsyncVoid(Shipped.All));
 
@@ -137,6 +212,10 @@ public sealed class CallRules
     [InlineData(_pictures, "Pictures")]
     [InlineData(_pictureExports, "Exports")]
     [InlineData(_hiddenText, "Hides")]
+    [InlineData(_clipboard, "Shares")]
+    [InlineData(_bus, "Connects")]
+    [InlineData(_pages, "Opens")]
+    [InlineData(_remote, "Reaches")]
     public void Each_call_rule_finds_every_sample_that_breaks_it(string rule, string prefix) =>
         Assert.Equal(
             Samples(prefix),
@@ -165,6 +244,18 @@ public sealed class CallRules
             .SelectMany(CompiledCode.Calls)
             .Where(call => allowed.All(type => type.FullName != call.Type))
             .Where(call => Regex.IsMatch(call.Target, forbidden));
+
+    /// <summary>The places with a text of the source that matches.</summary>
+    private static IReadOnlyList<string> Texts(Assembly assembly, string forbidden) =>
+        CompiledCode.Read(assembly, methods =>
+            methods
+                .Where(method =>
+                    method.Body.Instructions.Any(each =>
+                        each.Operand is string text && Regex.IsMatch(text, forbidden)
+                    )
+                )
+                .Select(CompiledCode.SiteOf)
+        );
 
     private static IEnumerable<string> AsyncVoid(IEnumerable<Assembly> assemblies) =>
         assemblies

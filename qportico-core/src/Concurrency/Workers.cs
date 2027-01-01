@@ -1,4 +1,5 @@
 using Microsoft.Extensions.Logging;
+using QPortico.Core.Logging;
 
 namespace QPortico.Core.Concurrency;
 
@@ -6,7 +7,7 @@ namespace QPortico.Core.Concurrency;
 /// Owns every background task. A task that fails is logged; closing cancels all of them. Callable
 /// from any thread.
 /// </summary>
-/// <param name="log">Receives the failure of a task.</param>
+/// <param name="log">Receives the failure of a task, without its message: a task has texts of hosts at hand.</param>
 public sealed class Workers(ILogger log) : IDisposable
 {
     /// <summary>The longest <see cref="CloseAsync"/> waits for the tasks to end.</summary>
@@ -76,7 +77,7 @@ public sealed class Workers(ILogger log) : IDisposable
         }
         catch (Exception e)
         {
-            log.LogError(e, "Background task {Name} failed", name);
+            log.LogError(FailureText.Quiet(e), "Background task {Name} failed", name);
         }
         finally
         {

@@ -125,14 +125,17 @@ internal sealed class UnixProgram : LocalProgram
                 Require(UnixSpawn.SetUsualSignals(attributes, signals));
                 Require(UnixSpawn.SetHeldSignals(attributes, new byte[128]));
                 Require(UnixSpawn.SetFlags(attributes, _system.Flags));
+                var number = 0;
                 Require(
-                    UnixSpawn.Start(
-                        out var number,
-                        UnixCalls.Name(start.Path),
-                        actions,
-                        attributes,
-                        arguments,
-                        environment
+                    CoreFile.WithUsualLimit(() =>
+                        UnixSpawn.Start(
+                            out number,
+                            UnixCalls.Name(start.Path),
+                            actions,
+                            attributes,
+                            arguments,
+                            environment
+                        )
                     )
                 );
                 return number;

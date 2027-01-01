@@ -1,3 +1,4 @@
+using System.Data;
 using System.Diagnostics;
 using System.IO.Compression;
 using System.Linq.Expressions;
@@ -7,6 +8,10 @@ using System.Runtime.InteropServices;
 using System.Runtime.Intrinsics;
 using System.Security.Cryptography;
 using System.Security.Cryptography.X509Certificates;
+using System.Xml;
+using System.Xml.Xsl;
+using Avalonia.Media.Imaging;
+using Avalonia.Platform.Storage;
 
 namespace QPortico.Launcher.Tests;
 
@@ -22,7 +27,17 @@ internal static class SecurityRuleSamples
 
     internal static FileInfo FilesDescribed(string path) => new(path);
 
-    internal static FileStream FilesOpened(string path) => new(path, FileMode.Open);
+    internal static FileStream CreatesByMode(string path) => new(path, FileMode.Create);
+
+    internal static async Task CreatesInAsync(string path)
+    {
+        await using var file = new FileStream(
+            path,
+            FileMode.CreateNew,
+            FileAccess.Write,
+            FileShare.None
+        );
+    }
 
     internal static FileStream CreatesWithOptions(string path, FileStreamOptions options) =>
         new(path, options);
@@ -124,6 +139,57 @@ internal static class SecurityRuleSamples
 
     internal static StreamWriter CreatesWriterWithOptions(string path, FileStreamOptions options) =>
         new(path, options);
+
+    internal static async Task FilesByStyleSheetInAsync(string path)
+    {
+        await Task.Yield();
+        new XslCompiledTransform().Load(path);
+    }
+
+#pragma warning disable CA5366, CA2351, CA3075 // The defect the rule must find.
+    internal static void FilesByDataSet(DataSet data, string path) => data.ReadXml(path);
+
+    internal static void FilesByTable(DataTable data, string path) => data.ReadXmlSchema(path);
+#pragma warning restore CA5366, CA2351, CA3075
+
+    internal static void CreatesByDataSet(DataSet data, string path) => data.WriteXml(path);
+
+    internal static async Task<X509Certificate2> FilesByCertificateInAsync(string path)
+    {
+        await Task.Yield();
+        return X509CertificateLoader.LoadCertificateFromFile(path);
+    }
+
+    internal static object FilesByKeyStore(string path) =>
+        X509CertificateLoader.LoadPkcs12FromFile(path, null);
+
+    internal static object FilesByPem(string path) => X509Certificate2.CreateFromPemFile(path);
+
+#pragma warning disable SYSLIB0057 // The defect the rule must find.
+    internal static object FilesByOldCertificate(string path) => new X509Certificate2(path);
+#pragma warning restore SYSLIB0057
+
+    internal static XmlReader FilesByXml(string path) => XmlReader.Create(path);
+
+    internal static async Task<Bitmap> FilesByPictureInAsync(string path)
+    {
+        await Task.Yield();
+        return new Bitmap(path);
+    }
+
+    internal static async Task<Stream> FilesByChoice(IStorageFile file) =>
+        await file.OpenReadAsync();
+
+    internal static XmlWriter CreatesXml(string path) => XmlWriter.Create(path);
+
+    internal static void CreatesPicture(Bitmap picture, string path) =>
+        picture.Save(path, new PngBitmapEncoderOptions());
+
+    internal static async Task<Stream> CreatesByChoiceInAsync(IStorageFile file)
+    {
+        await Task.Yield();
+        return await file.OpenWriteAsync();
+    }
 
     internal static StreamReader AllowedText(Stream stream) => new(stream);
 

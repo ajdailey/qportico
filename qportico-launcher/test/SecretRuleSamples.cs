@@ -2,6 +2,7 @@ using Avalonia;
 using Avalonia.Controls;
 using QPortico.Core.Security;
 using QPortico.Core.Util.Os;
+using QPortico.Ui.Secrets;
 
 namespace QPortico.Launcher.Tests;
 
@@ -15,6 +16,28 @@ internal static class SecretRuleSamples
     {
         using var use = keyboard.Start(_ => { });
         builder.StartWithClassicDesktopLifetime([]);
+    }
+
+    internal static void AllowedLoopWithoutRemoteBus(
+        AppBuilder builder,
+        SecureKeyboard keyboard,
+        OsTraits os
+    )
+    {
+        os.RefuseRemoteBuses();
+        using var use = keyboard.Start(_ => { });
+        builder.StartWithClassicDesktopLifetime([]);
+    }
+
+    internal static void AllowedLoopBeforeRemoteBus(
+        AppBuilder builder,
+        SecureKeyboard keyboard,
+        OsTraits os
+    )
+    {
+        using var use = keyboard.Start(_ => { });
+        builder.StartWithClassicDesktopLifetime([]);
+        os.RefuseRemoteBuses();
     }
 
     internal static void AllowedOtherEnd(AppBuilder builder, SecureKeyboard keyboard)
@@ -119,4 +142,26 @@ internal static class SecretRuleSamples
     internal static SecretText AllowedSecret(TextBox box) => new(stackalloc char[box.CaretIndex]);
 
     internal static string? AllowedText(TextBox box) => box.Text;
+
+    internal static string MakesByToString(SecretText secret) => secret.Span.ToString();
+
+    internal static string MakesByConstructor(SecretBuffer secret) => new(secret.Span);
+
+    internal static string MakesOfMemory(SecretBuffer secret) => secret.Memory.ToString();
+
+    internal static string MakesByConcat(SecretText secret) => string.Concat("mock", secret.Span);
+
+    internal static string MakesByInterpolation(SecretText secret) => $"mock {secret.Span}";
+
+    internal static async Task<string> MakesInAsync(SecretText secret)
+    {
+        await Task.Yield();
+        return secret.Span.ToString();
+    }
+
+    internal static Func<string> MakesInLambda(SecretText secret) => () => secret.Span.ToString();
+
+    internal static int AllowedRead(SecretText secret) => secret.Span.Length;
+
+    internal static string AllowedString(ReadOnlySpan<char> text) => text.ToString();
 }

@@ -20,7 +20,7 @@ internal static class CrashLog
     /// <param name="folder">The log folder; created when missing.</param>
     /// <param name="os">Creates the folder and file for the user's account only.</param>
     /// <param name="heading">The first line, such as the program's version.</param>
-    /// <param name="error">The error, without the names of <see cref="SecretNames"/>.</param>
+    /// <param name="error">The error, as <see cref="FailureText"/> describes it.</param>
     /// <returns>The file, or null when it cannot be written.</returns>
     public static string? Write(string folder, OsTraits os, string heading, string error)
     {
@@ -74,8 +74,8 @@ internal static class CrashLog
         }
     }
 
-    /// <summary>An exception can quote text from a host.</summary>
-    internal static string Clean(string error) =>
+    /// <summary>A name in a library can have any character.</summary>
+    private static string Clean(string error) =>
         HostText
             .Clean(error, new(LongestError, Lines: true, Replacement: '_'))
             .ReplaceLineEndings();

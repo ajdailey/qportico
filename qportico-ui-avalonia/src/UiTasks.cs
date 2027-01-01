@@ -1,5 +1,6 @@
 using Microsoft.Extensions.Logging;
 using QPortico.App.Log;
+using QPortico.Core.Logging;
 
 namespace QPortico.Ui;
 
@@ -8,7 +9,7 @@ namespace QPortico.Ui;
 /// is logged; the task itself is not awaited by the caller.
 /// </summary>
 /// <param name="activity">The trail of UI operations.</param>
-/// <param name="log">Receives the failures.</param>
+/// <param name="log">Receives the failures, without their messages: a task has copied texts and chosen paths.</param>
 internal sealed class UiTasks(UiActivity activity, ILogger log)
 {
     /// <summary>Starts a task. Call on the UI thread.</summary>
@@ -29,7 +30,7 @@ internal sealed class UiTasks(UiActivity activity, ILogger log)
         }
         catch (Exception e)
         {
-            log.LogWarning(e, "The UI task {Name} failed", name);
+            log.LogWarning(FailureText.Quiet(e), "The UI task {Name} failed", name);
         }
         try
         {
@@ -37,7 +38,7 @@ internal sealed class UiTasks(UiActivity activity, ILogger log)
         }
         catch (Exception e)
         {
-            log.LogError(e, "Reporting the failure of {Name} failed", name);
+            log.LogError(FailureText.Quiet(e), "Reporting the failure of {Name} failed", name);
         }
     }
 }

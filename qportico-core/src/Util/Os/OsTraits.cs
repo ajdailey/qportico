@@ -226,12 +226,27 @@ public abstract class OsTraits
     public virtual void SurviveSizeLimit() { }
 
     /// <summary>
+    /// Keeps the memory of this process out of the files the system writes when a program crashes, as far as
+    /// a program can ask for that. Call it before the first secret. On Linux and macOS, programs started from here
+    /// inherit it, except those of <see cref="StartProgram"/>.
+    /// </summary>
+    /// <returns>Why the system refused, or null.</returns>
+    public virtual string? KeepOutOfDumps() => null;
+
+    /// <summary>
     /// Loads a library that comes with the program before the system can load its own version of it, where the
     /// two would get mixed up. Call it before the toolkit starts.
     /// </summary>
     /// <param name="name">Its name without an extension.</param>
     /// <returns>Why it was not loaded, or null.</returns>
     public virtual string? LoadAhead(string name) => null;
+
+    /// <summary>
+    /// Takes every message bus that can be on another computer out of the environment. The toolkit and
+    /// other libraries connect to what it names. Call it before the toolkit starts.
+    /// </summary>
+    /// <returns>The names of the variables that were changed.</returns>
+    public virtual IReadOnlyList<string> RefuseRemoteBuses() => [];
 
     /// <summary>
     /// Makes a held key repeat. macOS offers accents for it otherwise, and a terminal gets the key once. Call it before

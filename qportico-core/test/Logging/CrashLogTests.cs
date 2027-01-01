@@ -10,15 +10,13 @@ public sealed class CrashLogTests : IDisposable
     public void Dispose() => _folder.Dispose();
 
     [Fact]
-    public void Text_of_a_host_in_the_error_is_cleaned()
+    public void Unsafe_characters_in_the_error_are_cleaned()
     {
-        var error = new IOException("one\u001b[2J\u202e", new IOException("two"));
-
-        var lines = Write($"{error}");
+        var lines = Write("one\u001b[2J\u202e\ntwo");
 
         Assert.Equal("QPortico 1", lines[0]);
         Assert.Contains("one_[2J_", lines[1], StringComparison.Ordinal);
-        Assert.True(lines.Length > 2);
+        Assert.Equal("two", lines[2]);
         Assert.DoesNotContain(string.Concat(lines), char.IsControl);
     }
 

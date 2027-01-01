@@ -118,7 +118,10 @@ public sealed class SessionPicturesTests : IDisposable, ISessionListener
         _services.Ui.RunUntil(() => _frame?.Row(0)[0].Text == "xy");
 
         Assert.IsType<SessionConnected>(_state);
-        Assert.Single(_services.App.Recent.Snapshot(), line => line.Contains("cannot be drawn"));
+        var line = Assert.Single(_services.App.Recent.Snapshot(), line =>
+            line.Contains("cannot be drawn")
+        );
+        Assert.DoesNotContain("no picture", line, StringComparison.Ordinal);
     }
 
     [Theory]
