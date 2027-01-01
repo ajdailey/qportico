@@ -272,7 +272,9 @@ QPortico starts the program without a shell. Follow these rules for the line:
   name of the program.
 - A user name with a domain, such as `CORP\ann`, works in `%r`. It cannot be inside a script between quotation marks.
   Give it to the script as a value: `sh -c 'first-program -u "$1" "$2"' sh %r %h`.
-- Do not write a password in the line. The program can show it in its errors, and other programs on the computer can see it.
+- Do not write a password in the line. Other programs on the computer can see it. QPortico replaces the words of the line
+  with `...` in the errors of the program, but not words of up to 3 letters, and not what a script changes or puts
+  together.
 
 A jump host can have a `ProxyCommand` too. QPortico then asks for the jump host. Kerberos stays off for a host behind a
 program.
@@ -428,7 +430,7 @@ who can change `known_hosts`.
 | Someone who records a connection without post-quantum protection | Possibly its contents, later. QPortico shows a warning for such a connection | Ask the administrator to update the SSH server |
 | A jump host | The name and port of the next host, and when and how much you send. It cannot read or change the connection, but it can end it | Use jump hosts that you trust. Read which host a password question names |
 | The program of a `ProxyCommand` | The same as a jump host. Other programs can see its command line | Write no password in the line |
-| A reader of your log files | Names of hosts and users, addresses and paths | Read a log before you give it to someone |
+| A reader of your log files | Names of hosts, addresses, the errors of a `ProxyCommand` program, and paths, which can have your user name on this computer in them. In a path from `~/.ssh/config`, `%r` stays in place of your user name on a host. If you type `name:password@host` by mistake, `...` stands for the name and password, in crash files too | Read a log before you give it to someone |
 
 After **Allow Always**, QPortico does not notice when the program file itself changes. Let only administrators or your
 account change the file.

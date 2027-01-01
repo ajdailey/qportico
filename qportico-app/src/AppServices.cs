@@ -19,6 +19,7 @@ namespace QPortico.App;
 /// <param name="Recent">The recent log lines.</param>
 /// <param name="LogFile">The debug log file.</param>
 /// <param name="Logs">Creates loggers.</param>
+/// <param name="Names">Hides the names of users in the log that <paramref name="Logs"/> writes.</param>
 /// <param name="Sessions">What sessions need.</param>
 /// <param name="Os">The operating system's values.</param>
 public sealed record AppServices(
@@ -30,6 +31,7 @@ public sealed record AppServices(
     RecentLog Recent,
     LogFile LogFile,
     ILoggerFactory Logs,
+    SecretNames Names,
     SessionServices Sessions,
     OsTraits Os
 );

@@ -121,8 +121,15 @@ meanwhile.
   closed session keep their own reason.
 - `ProgramErrors` reads the error output to its end, logs at most 100 lines an hour, and keeps the last 2,000 characters
   for `SshException.ProgramErrors`. The text is untrusted.
+- `ProgramMask` puts `...` in place of each argument in these errors, and of each part of one between two separators, from
+  4 characters on. The host, port and user of the destination stay. A part that a script changes, joins or quotes in
+  pieces is not found.
 - `LoginAttempt` and `Connection` dispose the dialer after the link, on every path. That ends the program.
 - The log names the program by the line number of its `ProxyCommand` alone.
+- Log lines and messages of exceptions name a host by `SshTarget.Address`, without the user: in `name:password@host` the
+  user name holds a password.
+- `ClientLog` passes each line through the `UserNameMask` of the target. The messages of exceptions have the paths as they
+  are; the caller applies `SshTarget.LogMask` before it logs one.
 
 ## Jump hosts
 

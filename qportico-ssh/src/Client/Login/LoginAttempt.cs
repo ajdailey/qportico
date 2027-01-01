@@ -92,7 +92,7 @@ internal sealed class LoginAttempt(SshTarget target, ISshQuestions questions, Lo
                     throw;
                 }
             case SshProgram named:
-                var program = new ProgramDialer(named, asked, parts);
+                var program = new ProgramDialer(named, target, asked, parts);
                 try
                 {
                     var login = await ConnectAsync(program, asked, decision, timer)

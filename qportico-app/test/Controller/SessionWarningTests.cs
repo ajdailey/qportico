@@ -365,9 +365,7 @@ public sealed class SessionWarningTests : IDisposable
         {
             Tab.Input.Choose(MessageAction.Dismiss);
         }
-        var pending = _services.Ssh.NextConnection().Shell;
-        _services.Ui.RunUntil(() => pending.IsCompletedSuccessfully);
-        var shell = await pending;
+        var shell = await _services.Ssh.NextConnection().Shell;
         if (lost)
         {
             shell.Lose();

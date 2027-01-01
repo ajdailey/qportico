@@ -8,27 +8,24 @@ namespace QPortico.Ssh.Client.Login;
 
 /// <summary>
 /// Reads what a program writes as errors, up to its end however much that is. Logs the first lines and keeps the end.
-/// A shell repeats a script that it cannot read, and the script can hold a password, so <c>...</c> stands for it.
+/// A program can repeat its arguments, and those can hold a password, so the lines go through a mask first.
 /// </summary>
 /// <param name="log">Takes the lines, cleaned.</param>
 /// <param name="time">Bounds the lines.</param>
 /// <param name="name">Names the program in the log.</param>
-/// <param name="arguments">Those of the program; one with a blank is a script.</param>
+/// <param name="mask">Hides the arguments of the program.</param>
 internal sealed class ProgramErrors(
     IClientLog log,
     TimeProvider time,
     string name,
-    IEnumerable<string> arguments
+    ProgramMask mask
 )
 {
     /// <summary>The most characters of <see cref="Text"/>.</summary>
     internal const int Longest = 2000;
 
-    /// <summary>The most characters of a line that are read: a script that starts in the first half is whole.</summary>
+    /// <summary>The most characters of a line that are read: an argument that starts in the first half is whole.</summary>
     private const int _longestLine = 2 * ProxyCommandLine.Longest;
-
-    /// <summary>The most characters of a line for the log, which cleans and shortens it.</summary>
-    private const int _longestLogged = 1000;
 
     private const string _cut = "...";
 
@@ -36,10 +33,6 @@ internal sealed class ProgramErrors(
     private readonly Lock _lock = new();
     private readonly StringBuilder _end = new();
     private readonly StringBuilder _line = new();
-    private readonly string[] _scripts =
-    [
-        .. arguments.Where(each => each.Trim().Contains(' ', StringComparison.Ordinal)),
-    ];
     private bool _isCut;
 
     /// <summary>The end of the lines that came so far, untrusted. It starts with <c>...</c> when that was more.</summary>
@@ -106,20 +99,13 @@ internal sealed class ProgramErrors(
         {
             return;
         }
-        var text = _line.ToString();
-        foreach (var script in _scripts)
-        {
-            text = text.Replace(script, _cut, StringComparison.Ordinal);
-        }
-        if (_line.Length == _longestLine)
-        {
-            // The rest can be the first part of a script.
-            text = text[..Math.Min(text.Length, _longestLine / 2)];
-        }
-        _line.Clear();
-        _log.Information(
-            $"The {name} wrote: {ShownText.Of(text[..Math.Min(text.Length, _longestLogged)])}"
+        // The second half of a line that was cut can end with the first part of an argument.
+        var text = mask.Apply(
+            _line.ToString(),
+            _line.Length == _longestLine ? _longestLine / 2 : _line.Length
         );
+        _line.Clear();
+        _log.Information($"The {name} wrote: {ShownText.Of(text)}");
         lock (_lock)
         {
             _end.Append(text).Append('\n');

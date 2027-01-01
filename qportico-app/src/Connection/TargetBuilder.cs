@@ -14,7 +14,13 @@ namespace QPortico.App.Connection;
 /// <param name="services">The user, this computer and the reader of the files.</param>
 /// <param name="os">The operating system's values.</param>
 /// <param name="log">Gets each line of the files that has no effect.</param>
-internal sealed class TargetBuilder(SessionServices services, OsTraits os, ILogger log)
+/// <param name="mask">Learns the names of the users, for <paramref name="log"/> and the connection.</param>
+internal sealed class TargetBuilder(
+    SessionServices services,
+    OsTraits os,
+    ILogger log,
+    UserNameMask mask
+)
 {
     /// <summary>The longest time to connect or between two checks. Timers do not take every longer one.</summary>
     internal static readonly TimeSpan LongestTime = TimeSpan.FromDays(1);
@@ -47,13 +53,14 @@ internal sealed class TargetBuilder(SessionServices services, OsTraits os, ILogg
             var notes = new NoteList();
             var config = await ReadAsync(destination, notes, cancel);
             var target = Target(destination, config.Host, config);
-            var hosts = new SshRouteHosts(target.ToString());
+            var hosts = new SshRouteHosts(target.Address);
             hosts.Add(target);
             target = target with
             {
                 Route = await RouteAsync(config, target, destination.Host, hosts, notes, cancel),
                 Variables = Variables(config),
                 StartCommand = Command(config),
+                LogMask = mask,
             };
             Log(notes);
             return new HostPlan(target)
@@ -86,6 +93,7 @@ internal sealed class TargetBuilder(SessionServices services, OsTraits os, ILogg
             UserNumber = services.UserNumber,
             Environment = services.Environment,
             Addresses = services.Addresses,
+            LogMask = mask,
             Os = os,
         };
         var config = await HostConfig.ReadAsync(query, services.ConfigFiles(os), cancel);
@@ -137,6 +145,7 @@ internal sealed class TargetBuilder(SessionServices services, OsTraits os, ILogg
         SshRoute? route = null;
         for (var at = 0; at < jumps.Value.Count; at++)
         {
+            mask.AddDestination(jumps.Value[at]);
             var host = JumpName.Parse(jumps.Value[at])
                 ?? throw ConfigPaths.Damaged(jumps.Source, "ProxyJump: it names no host");
             var own = await ReadAsync(host, notes, cancel);
@@ -159,11 +168,9 @@ internal sealed class TargetBuilder(SessionServices services, OsTraits os, ILogg
     private SshTarget Target(Destination typed, string host, HostConfig config)
     {
         var usual = new SshTarget(host, "") { KnownHosts = [] };
-        return new SshTarget(
-            host,
-            typed.User ?? config.User ?? services.LocalUser,
-            typed.Port ?? config.Port ?? SshTarget.DefaultPort
-        )
+        var user = typed.User ?? config.User ?? services.LocalUser;
+        mask.AddUser(user);
+        return new SshTarget(host, user, typed.Port ?? config.Port ?? SshTarget.DefaultPort)
         {
             Credentials = new LoginWays(services, os, _paths).For(config),
             Certificates = _paths.Usable(config.CertificateFiles),

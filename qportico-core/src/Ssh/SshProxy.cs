@@ -80,7 +80,7 @@ public sealed record SshProxy : SshRoute
 
     /// <summary>Checks and creates a proxy.</summary>
     /// <param name="kind">What it speaks.</param>
-    /// <param name="host">Its name or address.</param>
+    /// <param name="host">Its name or address; an IPv6 address without brackets.</param>
     /// <param name="port">Its port.</param>
     /// <param name="user">The user name on the proxy; null for a proxy without a login.</param>
     /// <exception cref="ArgumentException">A value is not allowed.</exception>
@@ -90,7 +90,7 @@ public sealed record SshProxy : SshRoute
         {
             throw new ArgumentException("Not a kind of proxy.", nameof(kind));
         }
-        if (!IsText(host) || host.Any(char.IsWhiteSpace))
+        if (!IsText(host) || !HostName.IsHost(host))
         {
             throw new ArgumentException("Not the name of a proxy.", nameof(host));
         }
@@ -118,7 +118,7 @@ public sealed record SshProxy : SshRoute
     /// <summary>What it speaks.</summary>
     public SshProxyKind Kind { get; }
 
-    /// <summary>Its name or address.</summary>
+    /// <summary>Its name or address; an IPv6 address without brackets.</summary>
     public string Host { get; }
 
     /// <summary>Its port.</summary>

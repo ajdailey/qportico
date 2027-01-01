@@ -60,9 +60,9 @@ public sealed class ConfigException : Exception
 
     private static string Describe(string path, int line, string reason)
     {
-        var shown = HostText.Clean(path, new(_longestShown, Replacement: '_'));
+        var shown = HostText.Line(path, _longestShown);
         // The text of a system's exception can have the path in it.
-        reason = HostText.Clean(reason, new(_longestShown, Replacement: '_'));
+        reason = HostText.Line(reason, _longestShown);
         return line == 0 ? $"{shown}: {reason}" : $"{shown}, line {line}: {reason}";
     }
 }

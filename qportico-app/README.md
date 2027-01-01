@@ -11,7 +11,7 @@ reference.
 | `Connection` | `Destination`: `[user@]host[:port]`; `TargetBuilder`: how a host is reached; `SessionServices`; `HostTextLength` |
 | `Config` | `Settings` and `SettingsStore`: `qportico.conf` |
 | `Controller` | `MainController` and `HelpController`: the main window's commands; `SessionsController` and `SessionController`: the tabs; `DriveCheck`; `BusyWork` |
-| `Log` | `EventLoopWatchdog`, and `UiActivity`, the trail of UI operations it logs |
+| `Log` | `EventLoopWatchdog`, and `UiActivity`, the trail of UI operations it logs; `MaskedLog`, which hides the user names of hosts in paths |
 | `Session` | `TerminalSession`: a terminal and its connection |
 | `Theme` | `ColorSchemes`, `Contrast` |
 | `View` | `IMainView`, `ISessionView` and `IUiDispatcher`, implemented by `qportico-ui-avalonia` |
@@ -26,6 +26,9 @@ Commands, background work, the settings file and logs are in
 `TerminalSession` is a worker that alone calls the emulator. Keys, text, sizes and
 commands reach it as messages from any thread.
 
+- A session logs through its `MaskedLog` alone. The texts of exceptions can have a user name in a path.
+- Before the command line, the Connect dialog or a jump host is read as a `Destination`, its text goes to
+  `AppServices.Names`, which hides `name:password` in every line of the log.
 - `SshAttempt` is one connection: a worker logs in and reads, another writes. A host
   that does not read holds up neither output nor keys.
 - Output that waits is bounded; then the reader stops. Input is never dropped. The terminal's own answers to the program

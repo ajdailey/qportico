@@ -33,8 +33,10 @@ internal sealed class WindowFixture : IDisposable
     /// <param name="terminals">Creates the emulators; <see cref="Terminals"/> by default.</param>
     internal WindowFixture(OsTraits? os = null, ITerminalEmulatorFactory? terminals = null)
     {
+        // A test can take longer between two keys than a system between two repeats.
+        HeldKey.Clock = KeyClock;
         var file = new LogFile(Path.Combine(_folder, "logs"), OsTraits.Current);
-        Logs = new LogHub(TextWriter.Null, LogLevel.Warning, _recent, file);
+        Logs = new LogHub(TextWriter.Null, LogLevel.Warning, _recent, file, Names);
         _workers = new Workers(Logs.CreateLogger<Workers>());
         Settings = new SettingsStore(_folder, OsTraits.Current, Logs.CreateLogger<SettingsStore>());
         Window = new MainWindow(os ?? new LinuxTraits(), Activity, Logs);
@@ -49,6 +51,7 @@ internal sealed class WindowFixture : IDisposable
                 _recent,
                 file,
                 Logs,
+                Names,
                 new SessionServices(
                     Ssh,
                     terminals ?? Terminals,
@@ -63,6 +66,11 @@ internal sealed class WindowFixture : IDisposable
     }
 
     internal UiActivity Activity { get; } = new();
+
+    /// <summary>Tells how long a key has not repeated.</summary>
+    internal StoppedClock KeyClock { get; } = new();
+
+    internal SecretNames Names { get; } = new();
 
     internal LogHub Logs { get; }
 

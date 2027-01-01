@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Net.Sockets;
 using System.Text;
 using QPortico.Core.Security;
@@ -107,6 +108,12 @@ public sealed record SshTarget(string Host, string User, int Port = SshTarget.De
     /// </summary>
     public TimeSpan KeepAlive { get; init; } = TimeSpan.FromSeconds(30);
 
+    /// <summary>
+    /// Hides the user names of this host and of its jump hosts in the log; null hides only names that can have a
+    /// password in them. That of a jump host is not asked.
+    /// </summary>
+    public UserNameMask? LogMask { get; init; }
+
     /// <summary>What the tunnels of the connection allow.</summary>
     public SshTunnelLimits Tunnels { get; init; } = new();
 
@@ -137,7 +144,31 @@ public sealed record SshTarget(string Host, string User, int Port = SshTarget.De
         init => field = value is null ? null : Check(value);
     }
 
-    /// <summary>Returns the address only: a command can hold a secret.</summary>
+    /// <summary>
+    /// The host and port, for the log and for messages of exceptions. The user name is left out, because in
+    /// <c>name:password@host</c> it holds a password.
+    /// </summary>
+    public string Address =>
+        string.Create(
+            CultureInfo.InvariantCulture,
+            $"{(Host.Contains(':', StringComparison.Ordinal) ? $"[{Host}]" : Host)}:{Port}"
+        );
+
+    /// <summary>Returns <see cref="LogMask"/>, or a new one, with the users of this host and of its jump hosts.</summary>
+    public UserNameMask MaskForLog()
+    {
+        var mask = LogMask ?? new UserNameMask();
+        for (var host = this; host is not null; host = (host.Route as SshJump)?.Host)
+        {
+            mask.AddUser(host.User);
+        }
+        return mask;
+    }
+
+    /// <summary>
+    /// Returns the user, host and port: a command can hold a secret. Show it in the window alone, and use
+    /// <see cref="Address"/> for the log.
+    /// </summary>
     public override string ToString() => $"{User}@{Host}:{Port}";
 
     private static SshVariable[] Check(IReadOnlyList<SshVariable> variables)

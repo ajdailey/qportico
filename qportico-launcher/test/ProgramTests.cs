@@ -37,9 +37,19 @@ public sealed class ProgramTests : IDisposable
         Assert.Empty(_output.ToString());
     }
 
+    [Theory]
+    [InlineData("me:flagword@two words")]
+    [InlineData("--me:flagword@river")]
+    public void An_error_shows_no_name_that_can_have_a_password(string argument)
+    {
+        Assert.Equal(Program.UsageError, Run(argument));
+        Assert.Contains(": ...", _error.ToString(), StringComparison.Ordinal);
+        Assert.DoesNotContain("flagword", _error.ToString(), StringComparison.Ordinal);
+    }
+
     [Fact]
     public void Without_options_the_window_decides_the_status() =>
-        Assert.Equal(7, Program.Run([], _output, _error, _ => 7));
+        Assert.Equal(7, Program.Run([], new(), _output, _error, _ => 7));
 
     [Theory]
     [InlineData(false)]
@@ -161,7 +171,7 @@ public sealed class ProgramTests : IDisposable
     }
 
     private int Run(string argument) =>
-        Program.Run([argument], _output, _error, _ =>
+        Program.Run([argument], new(), _output, _error, _ =>
             throw new InvalidOperationException("A window was opened")
         );
 }

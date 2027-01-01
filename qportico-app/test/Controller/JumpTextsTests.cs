@@ -137,10 +137,9 @@ public sealed class JumpTextsTests : IDisposable
     public async Task A_lost_jump_host_is_named()
     {
         Open();
-        var pending = _services.Ssh.NextConnection().Shell;
-        _services.Ui.RunUntil(() => pending.IsCompletedSuccessfully);
+        var shell = await _services.Ssh.NextConnection().Shell;
 
-        (await pending).Lose(new SshException(SshFailure.ConnectionLost, "detail").At(_jump));
+        shell.Lose(new SshException(SshFailure.ConnectionLost, "detail").At(_jump));
 
         _services.Ui.RunUntil(() => Tab.Message?.Severity == MessageSeverity.Error);
         Assert.Equal(

@@ -81,7 +81,8 @@ dotnet qportico-ssh\test\bin\Release\net10.0\QPortico.Ssh.Tests.dll -class '*Win
 ```
 
 Afterwards run the script with `remove C:\qportico-test` as an administrator. It ends the service and deletes the test
-account, its profile and the folder.
+account, its profile and the folder. Windows can hold the profile for longer. The script then disables the account and
+says so: restart Windows and run `remove` again.
 
 - The server listens on 127.0.0.1 at a free port. The script makes no firewall rule and does not change an installed server.
 - The default shell of OpenSSH must be `cmd`, which it is unless `DefaultShell` is set in the registry.
@@ -221,7 +222,8 @@ own encoding and ciphers, so it cannot find an error both sides share; the recor
 ## Programs that connect
 
 - `TestProgram` in `qportico-core/test/Support` is the test assembly itself, started with a mark. It prints what it got,
-  relays to a port, or misbehaves in one of several ways. Use it in place of a tool of the system.
+  relays to a port, or misbehaves in one of several ways. Use it in place of a tool of the system. Give it the text of an
+  error through `TestProgram.Hidden`: QPortico masks arguments in the errors.
 - `ProgramRunTests` checks after every test that each program has ended and its pipes are closed.
 - `OpenSsh/ProxyCommandTests` logs in to a real `sshd` through a relay, also as the first of two hosts.
 

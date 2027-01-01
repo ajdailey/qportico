@@ -1,6 +1,7 @@
 using Microsoft.Extensions.Logging;
 using QPortico.App.Connection;
 using QPortico.App.I18n;
+using QPortico.Core.Logging;
 using QPortico.Core.Util;
 
 namespace QPortico.App.Cli;
@@ -25,7 +26,8 @@ public sealed record CommandLine(
     /// Parses the arguments. The first error, <c>--help</c> or <c>--version</c> decides the action.
     /// </summary>
     /// <param name="arguments">The arguments, without the program name.</param>
-    public static CommandLine Parse(IReadOnlyList<string> arguments)
+    /// <param name="names">Learns the users of the hosts, before anything can fail.</param>
+    public static CommandLine Parse(IReadOnlyList<string> arguments, SecretNames names)
     {
         var parsed = new CommandLine(CommandAction.OpenWindow);
         for (var i = 0; i < arguments.Count; i++)
@@ -43,7 +45,7 @@ public sealed record CommandLine(
                 case "-d" or "--debug" or "--settings":
                     if (i + 1 == arguments.Count || arguments[i + 1].Length == 0)
                     {
-                        return Fail(UiText.CliMissingValue, argument);
+                        return Fail(UiText.CliMissingValue, argument, names);
                     }
                     var value = arguments[++i];
                     if (argument == "--settings")
@@ -56,19 +58,20 @@ public sealed record CommandLine(
                     }
                     else
                     {
-                        return Fail(UiText.CliBadLevel, value);
+                        return Fail(UiText.CliBadLevel, value, names);
                     }
                     break;
                 case ['-', ..]:
-                    return Fail(UiText.CliUnknownOption, argument);
+                    return Fail(UiText.CliUnknownOption, argument, names);
                 default:
                     if (parsed.Destination is not null)
                     {
-                        return Fail(UiText.CliUnexpectedArgument, argument);
+                        return Fail(UiText.CliUnexpectedArgument, argument, names);
                     }
+                    names.AddDestination(argument);
                     if (Destination.Parse(argument) is not { } destination)
                     {
-                        return Fail(UiText.CliBadDestination, argument);
+                        return Fail(UiText.CliBadDestination, argument, names);
                     }
                     parsed = parsed with { Destination = destination };
                     break;
@@ -77,15 +80,21 @@ public sealed record CommandLine(
         return parsed;
     }
 
-    /// <summary>Names an argument without the characters that would control the terminal.</summary>
-    private static CommandLine Fail(UiText text, string argument) =>
-        new(
+    /// <summary>
+    /// Names an argument without a user that can have a password, and without the characters that would control the
+    /// terminal.
+    /// </summary>
+    private static CommandLine Fail(UiText text, string argument, SecretNames names)
+    {
+        names.AddDestination(argument);
+        return new(
             CommandAction.Fail,
             Error: Messages.Format(
                 text,
-                HostText.Clean(argument, new(HostTextLength.Name, Replacement: '_'))
+                HostText.Clean(names.Apply(argument), new(HostTextLength.Name, Replacement: '_'))
             )
         );
+    }
 
     private static LogLevel? ParseLevel(string value) =>
         value switch

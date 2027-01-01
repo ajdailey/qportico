@@ -30,11 +30,7 @@ public sealed class JumpFailureTests : IDisposable
         var e = await scene.Way.FailAsync(SshFailure.LoginRefused);
 
         Assert.Equal("mock.example", e.JumpHost?.Host);
-        Assert.StartsWith(
-            "The jump host someone@mock.example:22: ",
-            e.Message,
-            StringComparison.Ordinal
-        );
+        Assert.StartsWith("The jump host mock.example:22: ", e.Message, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -320,7 +316,7 @@ public sealed class JumpFailureTests : IDisposable
         time.Advance(_limit);
 
         var e = await FailAsync(scene, SshFailure.TimedOut, isJumpHost: false);
-        Assert.Contains("someone@mock.example:22", e.Message, StringComparison.Ordinal);
+        Assert.Contains("jump host mock.example:22 had", e.Message, StringComparison.Ordinal);
         Assert.Equal(_limit, e.Limit);
     }
 

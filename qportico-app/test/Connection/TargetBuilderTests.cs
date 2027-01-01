@@ -301,7 +301,8 @@ public sealed class TargetBuilderTests : IDisposable
             new TargetBuilder(
                 new SessionServices(null!, null!, home, "local", new Dictionary<string, string>()),
                 new LinuxTraits(),
-                _fixture.Log
+                _fixture.Log,
+                new()
             ).BuildAsync(Destination.Parse("river")!, TestContext.Current.CancellationToken)
         );
 

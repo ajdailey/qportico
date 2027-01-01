@@ -44,7 +44,7 @@ internal sealed class ConfigScene : IDisposable
     internal void End()
     {
         var shell = Services.Ssh.NextConnection().Shell;
-        Until(() => shell.IsCompleted);
+        // Nothing runs on the UI thread for it, so Until could wait for a task that never comes.
         shell.GetAwaiter().GetResult().End(null);
         Until(() => Text.StartsWith(Messages.Get(UiText.SessionEnded), StringComparison.Ordinal));
     }

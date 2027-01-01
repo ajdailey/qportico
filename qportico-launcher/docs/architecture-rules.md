@@ -44,6 +44,7 @@ prove that it finds them.
 | `SslStream`, its options and `X509ChainPolicy` only in `Client.Crypto.TlsClient` | One class sets the versions and forbids downloads |
 | `Marshal`, `NativeLibrary`, `Unsafe`, vector loads and stores without a bounds check, and other native memory only in `QPortico.Core.Util.Os` and namespaces ending in `.Platform` | Lengths are checked in one place |
 | `Memory.Pin`, `MemoryHandle`, `MemoryManager`, typed GC handles and `fixed` only there too (`PinRules`) | A pin that is not released, or a pointer past its end, breaks memory without an error |
+| `SecretNames` is created only in `Program` and `UserNameMask` | A second list would leave a `name:password` in the log or a crash file |
 | No code loaded, created or called by name | A name from data could choose it, and a native build cannot run it |
 
 `SshClientRules` checks `qportico-ssh` and the parts of its client, `QPortico.Ssh.Client`:

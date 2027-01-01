@@ -73,7 +73,7 @@ internal sealed class ConfigPaths(string home, OsTraits os, ILogger log)
 
     /// <summary>Names a line for the log.</summary>
     internal static string Shown(ConfigSource source) =>
-        $"{HostText.Clean(source.Path, new(_longestShown, Replacement: '_'))}, line {source.Line}";
+        $"{HostText.Line(source.Path, _longestShown)}, line {source.Line}";
 
     /// <summary>A line that cannot be used. The reason must not have its value.</summary>
     internal static ConfigException Damaged(

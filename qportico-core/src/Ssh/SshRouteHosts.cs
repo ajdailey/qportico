@@ -3,7 +3,7 @@ namespace QPortico.Core.Ssh;
 /// <summary>
 /// The hosts on the route to a destination, so that a loop ends while the route is built. Not safe for several threads.
 /// </summary>
-/// <param name="destination">The end of the route, for the log. <see cref="Add"/> it too.</param>
+/// <param name="destination">The <see cref="SshTarget.Address"/> of its end, for the log. <see cref="Add"/> it too.</param>
 public sealed class SshRouteHosts(string destination)
 {
     private readonly HashSet<(string Host, int Port, string User)> _seen = [];
@@ -33,7 +33,7 @@ public sealed class SshRouteHosts(string destination)
         {
             throw new SshException(
                 SshFailure.JumpLoop,
-                $"The route to {destination} has {host} twice."
+                $"The route to {destination} has {host.Address} twice."
             )
             {
                 JumpHost = host,

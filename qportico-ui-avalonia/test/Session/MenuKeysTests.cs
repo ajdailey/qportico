@@ -118,11 +118,9 @@ public sealed class MenuKeysTests : IDisposable
         Item(CommandId.SelectAll).Focus();
         Window.KeyPressQwerty(PhysicalKey.Enter, RawInputModifiers.None);
         await Wait.Until(() => _fixture.Terminal.IsFocused);
-        var other = new Window();
-        other.Show();
-        other.Activate();
-        other.Close();
-        Window.Activate();
+        // What the system tells the window.
+        Window.PlatformImpl!.Deactivated!();
+        Window.PlatformImpl!.Activated!();
         await Wait.Until(() => _fixture.Terminal.IsFocused);
 
         Window.KeyPressQwerty(PhysicalKey.Enter, RawInputModifiers.None);

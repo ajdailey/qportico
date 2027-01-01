@@ -19,9 +19,10 @@ internal sealed class Services : IDisposable
     /// <param name="os">What the controllers see; the running system by default.</param>
     internal Services(OsTraits? os = null)
     {
+        var names = new SecretNames();
         var recent = new RecentLog();
         var file = new LogFile(_folder.File("settings", "logs"), OsTraits.Current);
-        _logs = new LogHub(TextWriter.Null, LogLevel.Warning, recent, file);
+        _logs = new LogHub(TextWriter.Null, LogLevel.Warning, recent, file, names);
         Settings = _folder.File("settings");
         Config = new MockConfigFiles(Home);
         App = new AppServices(
@@ -35,6 +36,7 @@ internal sealed class Services : IDisposable
             recent,
             file,
             _logs,
+            names,
             new SessionServices(Ssh, Terminals, Home, "me", new Dictionary<string, string>())
             {
                 ComputerFolder = MockConfigFiles.Computer,

@@ -39,6 +39,9 @@ public sealed record ConfigQuery(string Host, string Home, string LocalUser)
     /// </summary>
     public Func<IReadOnlyList<IPAddress>> Addresses { get; init; } = () => [];
 
+    /// <summary>Learns the names of users, and the paths that get the one of the host; null where nothing is logged.</summary>
+    public UserNameMask? LogMask { get; init; }
+
     /// <summary>Tells which texts are names of files.</summary>
     public OsTraits Os { get; init; } = OsTraits.Current;
 

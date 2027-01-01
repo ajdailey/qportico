@@ -173,12 +173,7 @@ public sealed class LogFileTests : IDisposable
             File.WriteAllText(_folder.File($"crash-20200101T00000000{i}Z-1.log"), "");
         }
 
-        var path = CrashLog.Write(
-            _folder.Path,
-            OsTraits.Current,
-            "heading",
-            new InvalidOperationException("cause")
-        );
+        var path = CrashLog.Write(_folder.Path, OsTraits.Current, "heading", "cause");
 
         Assert.Contains("cause", File.ReadAllText(path!), StringComparison.Ordinal);
         Assert.Equal(CrashLog.Kept, Directory.GetFiles(_folder.Path, "crash-*").Length);

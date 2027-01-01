@@ -17,7 +17,7 @@ internal sealed class JumpLog : IClientLog
     {
         // One mark is enough: a chain has every host once.
         _log = log is JumpLog behind ? behind._log : log;
-        _mark = $"Jump host {ShownText.Of(host.ToString())}: ";
+        _mark = $"Jump host {ShownText.Of(host.Address)}: ";
     }
 
     public void Information(string text) => _log.Information(_mark + text);

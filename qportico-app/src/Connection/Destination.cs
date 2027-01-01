@@ -72,15 +72,23 @@ public sealed record Destination(string Host, string? User, int? Port = null)
     /// Names the destination as <see cref="Parse"/> reads it, without the default port. Titles and questions show it,
     /// and a configuration file can have named the user, so it is cleaned.
     /// </summary>
-    public override string ToString()
+    public override string ToString() => (User is null ? "" : Clean(User) + "@") + Address;
+
+    /// <summary>
+    /// The same without the user, for the log: in <c>name:password@host</c> the user name holds a password.
+    /// </summary>
+    public string Address
     {
-        var isUsual = Port is null or SshTarget.DefaultPort;
-        var host =
-            isUsual ? Host
-            : Host.Contains(':', StringComparison.Ordinal) ? $"[{Host}]"
-            : Host;
-        var port = isUsual ? "" : string.Create(CultureInfo.InvariantCulture, $":{Port}");
-        return (User is null ? "" : Clean(User) + "@") + Clean(host) + port;
+        get
+        {
+            var isUsual = Port is null or SshTarget.DefaultPort;
+            var host =
+                isUsual ? Host
+                : Host.Contains(':', StringComparison.Ordinal) ? $"[{Host}]"
+                : Host;
+            var port = isUsual ? "" : string.Create(CultureInfo.InvariantCulture, $":{Port}");
+            return Clean(host) + port;
+        }
     }
 
     private static string Clean(string text) =>

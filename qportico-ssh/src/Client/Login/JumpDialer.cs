@@ -47,7 +47,7 @@ internal sealed class JumpDialer(
             // Of the host behind: the login on the jump host has succeeded.
             throw new SshException(
                 SshFailure.TimedOut,
-                $"The jump host {jump} had no connection to {host} port {port} in time.",
+                $"The jump host {jump.Address} had no connection to {host} port {port} in time.",
                 e
             )
             {
@@ -56,7 +56,7 @@ internal sealed class JumpDialer(
         }
         return new Dialed(
             new JumpStream(_channel, jump),
-            $"{ShownText.Of(host)} port {port} through {ShownText.Of(jump.ToString())}",
+            $"{ShownText.Of(host)} port {port} through {ShownText.Of(jump.Address)}",
             Peer: null
         );
     }

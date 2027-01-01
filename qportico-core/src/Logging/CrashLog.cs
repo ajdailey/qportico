@@ -5,8 +5,8 @@ using QPortico.Core.Util.Os;
 
 namespace QPortico.Core.Logging;
 
-/// <summary>Writes the error that ends the program to its own file.</summary>
-public static class CrashLog
+/// <summary>Writes the error that ends the program to its own file, for <see cref="UnhandledErrors"/>.</summary>
+internal static class CrashLog
 {
     /// <summary>The number of crash files kept.</summary>
     public const int Kept = 10;
@@ -20,9 +20,9 @@ public static class CrashLog
     /// <param name="folder">The log folder; created when missing.</param>
     /// <param name="os">Creates the folder and file for the user's account only.</param>
     /// <param name="heading">The first line, such as the program's version.</param>
-    /// <param name="error">The error.</param>
+    /// <param name="error">The error, without the names of <see cref="SecretNames"/>.</param>
     /// <returns>The file, or null when it cannot be written.</returns>
-    public static string? Write(string folder, OsTraits os, string heading, object error)
+    public static string? Write(string folder, OsTraits os, string heading, string error)
     {
         try
         {
@@ -40,7 +40,7 @@ public static class CrashLog
             using (var writer = new StreamWriter(os.OpenOwnerOnly(path, options)))
             {
                 writer.WriteLine(heading);
-                writer.WriteLine(Clean($"{error}"));
+                writer.WriteLine(Clean(error));
             }
             var old = Directory
                 .EnumerateFiles(folder, "crash-*.log")
@@ -75,7 +75,7 @@ public static class CrashLog
     }
 
     /// <summary>An exception can quote text from a host.</summary>
-    private static string Clean(string error) =>
+    internal static string Clean(string error) =>
         HostText
             .Clean(error, new(LongestError, Lines: true, Replacement: '_'))
             .ReplaceLineEndings();

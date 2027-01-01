@@ -369,7 +369,11 @@ public sealed class QuestionPanelTests : IDisposable
         Assert.Equal("mock", taken.Span);
     }
 
-    private void Enter() => _window.KeyPressQwerty(PhysicalKey.Enter, RawInputModifiers.None);
+    private void Enter()
+    {
+        _window.KeyPressQwerty(PhysicalKey.Enter, RawInputModifiers.None);
+        _window.KeyReleaseQwerty(PhysicalKey.Enter, RawInputModifiers.None);
+    }
 
     private string? Notice =>
         Password

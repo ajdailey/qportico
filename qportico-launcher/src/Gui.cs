@@ -23,8 +23,10 @@ internal static class Gui
 {
     /// <summary>Runs until the main window has closed.</summary>
     /// <param name="commandLine">The parsed command line.</param>
+    /// <param name="names">Hides the names of users in the log.</param>
+    /// <param name="errors">Gets the folder of the crash files.</param>
     /// <returns>The exit status.</returns>
-    internal static int Run(CommandLine commandLine)
+    internal static int Run(CommandLine commandLine, SecretNames names, UnhandledErrors errors)
     {
         var os = OsTraits.Current;
         os.SurviveSizeLimit();
@@ -53,15 +55,9 @@ internal static class Gui
         }
         var recent = new RecentLog();
         var file = new LogFile(Path.Combine(location.Folder, "logs"), os);
-        using var logs = new LogHub(Console.Error, commandLine.Level, recent, file);
+        using var logs = new LogHub(Console.Error, commandLine.Level, recent, file, names);
         var log = logs.CreateLogger(nameof(Gui));
-        AppDomain.CurrentDomain.UnhandledException += (_, crash) =>
-            CrashLog.Write(
-                file.Folder,
-                os,
-                $"{AppInfo.Name} {AppInfo.Version}, {OsTraits.Description}, {OsTraits.Runtime}",
-                crash.ExceptionObject
-            );
+        errors.Folder = file.Folder;
         var settings = new SettingsStore(location.Folder, os, logs.CreateLogger<SettingsStore>());
         if (settings.Load().DebugLogFile || commandLine.DebugLogFile)
         {
@@ -84,6 +80,7 @@ internal static class Gui
             recent,
             file,
             logs,
+            names,
             new SessionServices(
                 new SshConnector(logs.CreateLogger<SshConnector>(), workers),
                 new EngineEmulatorFactory(),

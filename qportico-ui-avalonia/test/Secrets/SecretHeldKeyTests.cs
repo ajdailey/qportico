@@ -80,7 +80,7 @@ public sealed class SecretHeldKeyTests : IDisposable
     [AvaloniaFact]
     public void A_press_that_comes_too_late_for_a_repeat_is_a_new_one()
     {
-        var clock = new Clock();
+        var clock = new StoppedClock();
         var line = new Border { Focusable = true };
         _ = new SecretHeldKey(line, new(line), new(new()), clock);
         _mac.Panel.Children.Add(line);
@@ -149,15 +149,6 @@ public sealed class SecretHeldKeyTests : IDisposable
         linux.Press(PhysicalKey.E);
 
         Assert.False(_taken);
-    }
-
-    private sealed class Clock : TimeProvider
-    {
-        internal TimeSpan Now { get; set; }
-
-        public override long TimestampFrequency => TimeSpan.TicksPerSecond;
-
-        public override long GetTimestamp() => Now.Ticks;
     }
 
     private void Listen(SecretFieldFixture fixture) =>

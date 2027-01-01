@@ -38,7 +38,7 @@ internal sealed class BuilderFixture : IDisposable
             ComputerFolder = Computer,
             ConfigFiles = _ => Files,
         };
-        return await new TargetBuilder(services, new LinuxTraits(), Log).BuildAsync(
+        return await new TargetBuilder(services, new LinuxTraits(), Log, new()).BuildAsync(
             Destination.Parse(destination)!,
             TestContext.Current.CancellationToken
         );

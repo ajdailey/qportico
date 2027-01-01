@@ -106,7 +106,10 @@ public sealed class ProxyCommandTests() : SshContract(Subject.Own)
     {
         OpenSshHost.SkipWhereMissing();
         await using var host = await OpenSshHost.StartAsync(Folder.File("host"));
-        var target = Through(host, KnownHosts, "mock-hint") with { Credentials = [] };
+        var target = Through(host, KnownHosts, TestProgram.Hidden("mock-hint")) with
+        {
+            Credentials = [],
+        };
 
         var failure = await Assert.ThrowsAsync<SshException>(() =>
             Connector.ConnectAsync(target, User(), CancellationToken.None)
@@ -125,7 +128,7 @@ public sealed class ProxyCommandTests() : SshContract(Subject.Own)
         OpenSshHost.SkipWhereMissing();
         await using var host = await OpenSshHost.StartAsync(Folder.File("host"));
         await using var connection = await Connector.ConnectAsync(
-            Through(host, KnownHosts, "mock-hint"),
+            Through(host, KnownHosts, TestProgram.Hidden("mock-hint")),
             User(),
             CancellationToken.None
         );

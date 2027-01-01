@@ -8,7 +8,7 @@ Types with no user interface and no Avalonia reference.
 | `Util` | `HostText`: makes text from a host safe outside the terminal |
 | `Config` | `SettingsLocation`: which folder holds the settings |
 | `Concurrency` | `Workers`: starts, cancels and awaits every background task |
-| `Logging` | `LogHub` (the logger factory), `RecentLog`, `LogFile`, `CrashLog` |
+| `Logging` | `LogHub` (the logger factory), `RecentLog`, `LogFile`, `SecretNames`, `UnhandledErrors` and its `CrashLog` |
 | `IO` | `AtomicFile`: replaces a file as a whole; `Write` for the program's files, `WriteWithFolderAccess` for what the user saves. `PngWriter`: writes a picture as a PNG file, row by row, without metadata. `SafePath`, `ConfiguredPath`: see [Paths](#paths). `SteadyFile`: see [Files that others write](#files-that-others-write) |
 | `Ssh` | `ISshConnector` and what it returns, `ISshQuestions`, `SshException`; implemented by `qportico-ssh`. `HostPattern`, `HostName`: patterns of host names, and which texts are names |
 | `Ssh.Config` | `HostConfig`: what `~/.ssh/config` says about a host; see [OpenSSH configuration files](#openssh-configuration-files) |
@@ -211,9 +211,17 @@ exception is indented. Long texts are cut.
 
 - `LogFile` writes `qportico.log`, or `qportico-<pid>.log` when another process uses that. A file past 10 MiB moves to
   `<name>.1`. A failed write closes the file.
-- `CrashLog` writes the error that ends the program to
-  `crash-<UTC time>-<pid>.log` and keeps the newest 10.
-- Never log a password, key or token.
+- `UnhandledErrors` writes the error that ends the program to `crash-<UTC time>-<pid>.log` and keeps the newest 10.
+- Never log a password, key or token, nor the user name of a host: it can be `name:password`. `SshTarget.Address` has
+  the host and port alone.
+- `SecretNames` has the last 100 user names with something after a colon. `LogHub` and `UnhandledErrors` write `...` in
+  place of each, and of the part after the colon from 4 characters on. Call `AddDestination` or `Add` on a text before
+  you read it. The program has one list, which `UserNameMask` adds to.
+- .NET prints an unhandled error as it is. When the error has such a name, or cannot be masked, `UnhandledErrors` ends
+  the program first. Without the mask only the types and stack traces are written.
+- `UserNameMask` keeps `%r` and `%j` in the paths of the configuration files. `ConfigQuery.LogMask` learns the paths, and
+  `SshTarget.LogMask` takes them to the connection. Made without a `SecretNames`, it hides the names with a colon itself.
+- Cut a path for the log with `HostText.Line`: both find the start of a name only in front of `...`.
 
 ## Text from a host
 

@@ -14,7 +14,7 @@ public sealed class CrashLogTests : IDisposable
     {
         var error = new IOException("one\u001b[2J\u202e", new IOException("two"));
 
-        var lines = Write(error);
+        var lines = Write($"{error}");
 
         Assert.Equal("QPortico 1", lines[0]);
         Assert.Contains("one_[2J_", lines[1], StringComparison.Ordinal);
@@ -45,7 +45,7 @@ public sealed class CrashLogTests : IDisposable
         Assert.Equal(1, os.Refused);
     }
 
-    private string[] Write(object error)
+    private string[] Write(string error)
     {
         var path = CrashLog.Write(_folder.File("logs"), OsTraits.Current, "QPortico 1", error);
         Assert.NotNull(path);

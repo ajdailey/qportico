@@ -121,6 +121,13 @@ public sealed class SshTargetTests
         Assert.Equal("TOKEN", target.Variables[0].ToString());
     }
 
+    /// <summary>The user of <c>name:password@host</c> holds a password.</summary>
+    [Theory]
+    [InlineData("river", "river:2222")]
+    [InlineData("2001:db8::1", "[2001:db8::1]:2222")]
+    public void The_address_for_the_log_has_no_user(string host, string address) =>
+        Assert.Equal(address, new SshTarget(host, "me:flagword", 2222) { KnownHosts = [] }.Address);
+
     [Theory]
     [InlineData(null, true)]
     [InlineData(AddressFamily.InterNetwork, true)]

@@ -42,6 +42,8 @@ public sealed class SecurityRules
     private const string _dynamicCode =
         @"^System\.(Activator::CreateInstance\((System\.Type|System\.String)|Type::(GetType\(System\.String|InvokeMember)|Reflection\.(Assembly::(Load|UnsafeLoad)|Emit\.|MethodBase::Invoke|ConstructorInfo::Invoke)|Runtime\.Loader\.|Linq\.Expressions\..*::Compile)";
 
+    private const string _names = @"^QPortico\.Core\.Logging\.SecretNames::\.ctor";
+
     /// <summary>A new name here needs a review of where its paths come from.</summary>
     private static readonly string[] _fileTypes =
     [
@@ -133,6 +135,17 @@ public sealed class SecurityRules
     [Fact]
     public void Native_memory_and_libraries_stay_in_platform_namespaces() =>
         Assert.DoesNotContain(Find(Shipped.All, _native), call => !IsPlatform(call));
+
+    /// <summary>
+    /// The program has one list of names, which the log and the crash files hide. A connection without an application
+    /// around it makes its own.
+    /// </summary>
+    [Fact]
+    public void The_names_to_hide_are_one_list() =>
+        Assert.Equal(
+            ["QPortico.Core.Ssh.UserNameMask", "QPortico.Launcher.Program"],
+            Find(Shipped.All, _names).Select(call => call.Type).Distinct().Order()
+        );
 
     [Fact]
     public void No_code_is_loaded_or_called_by_name() =>

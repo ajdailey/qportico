@@ -50,7 +50,7 @@ public sealed class SshExceptionTests
     [Fact]
     public void The_first_jump_host_that_is_named_stays()
     {
-        var failed = new SshTarget("mock-one", "me") { KnownHosts = [] };
+        var failed = new SshTarget("mock-one", "me:flagword") { KnownHosts = [] };
         var original = new SshException(SshFailure.TimedOut, "mock detail")
         {
             Limit = TimeSpan.FromSeconds(3),
@@ -61,7 +61,7 @@ public sealed class SshExceptionTests
 
         Assert.Null(original.JumpHost);
         Assert.Same(failed, named.JumpHost);
-        Assert.Equal("The jump host me@mock-one:22: mock detail", named.Message);
+        Assert.Equal("The jump host mock-one:22: mock detail", named.Message);
         Assert.Equal((original.Failure, original.Limit), (named.Failure, named.Limit));
         Assert.NotSame(named, again);
         Assert.Equal((named.Message, named.JumpHost), (again.Message, again.JumpHost));

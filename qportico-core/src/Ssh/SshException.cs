@@ -115,7 +115,9 @@ public sealed class SshException(SshFailure failure, string detail, Exception? c
     /// <summary>Returns an equal exception that names a jump host, unless this one names another already.</summary>
     /// <param name="host">The jump host at which it failed.</param>
     public SshException At(SshTarget host) =>
-        JumpHost is null ? With($"The jump host {host}: {Message}", host, ProgramErrors) : Copy();
+        JumpHost is null
+            ? With($"The jump host {host.Address}: {Message}", host, ProgramErrors)
+            : Copy();
 
     private SshException With(string message, SshTarget? jumpHost, string? errors) =>
         new(Failure, message, InnerException)

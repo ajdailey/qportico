@@ -55,6 +55,18 @@ internal sealed class ConfigTokens(
     /// <summary>The longest path; Windows throws an exception for one of 32,768.</summary>
     internal const int LongestPath = 16_384;
 
+    /// <summary>
+    /// What stands in a path for the user name on the host, and for a <c>ProxyJump</c> that has one. Both are private
+    /// characters, and one that is in the configuration file too does no harm: the mask then hides the whole path.
+    /// </summary>
+    private readonly NameMark[] _marks =
+    [
+        new('\uE000', user, "%r"),
+        .. jump.Contains('@', StringComparison.Ordinal)
+            ? [new('\uE001', jump, "%j")]
+            : Array.Empty<NameMark>(),
+    ];
+
     /// <summary>Fills in a text.</summary>
     /// <param name="text">The text.</param>
     /// <param name="allowed">The letters of the tokens it can have.</param>
@@ -65,7 +77,7 @@ internal sealed class ConfigTokens(
         string allowed,
         bool variables,
         out string result
-    ) => Expand(text, allowed, variables, inPath: false, out result);
+    ) => Expand(text, allowed, variables, inPath: false, [], out result);
 
     /// <summary>
     /// Fills in a path and makes it a full one. <c>~</c> in front is the user's home folder. A token must be
@@ -87,7 +99,7 @@ internal sealed class ConfigTokens(
             start = query.Home;
             text = text[1..];
         }
-        var expansion = Expand(text, OfMost, variables: true, inPath: true, out result);
+        var expansion = Expand(text, OfMost, variables: true, inPath: true, [], out result);
         if (expansion != ConfigExpansion.Done)
         {
             return expansion;
@@ -107,15 +119,65 @@ internal sealed class ConfigTokens(
             result = "";
             return ConfigExpansion.Damaged;
         }
-        result = folder is null ? Path.GetFullPath(result) : Path.GetFullPath(result, folder);
+        result = Full(result, folder);
+        if (query.LogMask is { } mask)
+        {
+            mask.AddPath(result, Marked(start, text, folder), _marks);
+        }
         return ConfigExpansion.Done;
     }
+
+    /// <summary>Tells the log mask about a file that a pattern of <see cref="ExpandPath"/> has found.</summary>
+    /// <param name="text">The pattern as written.</param>
+    /// <param name="folder">Where a relative one starts.</param>
+    /// <param name="pattern">The pattern as filled in.</param>
+    /// <param name="path">The file.</param>
+    internal void Found(string text, string? folder, string pattern, string path)
+    {
+        if (query.LogMask is not { } mask || path == pattern)
+        {
+            return;
+        }
+        var (start, rest) = text.StartsWith('~') ? (query.Home, text[1..]) : ("", text);
+        var marked = Marked(start, rest, folder).Split(Path.DirectorySeparatorChar);
+        var filled = pattern.Split(Path.DirectorySeparatorChar);
+        var found = path.Split(Path.DirectorySeparatorChar);
+        if (marked.Length != found.Length || filled.Length != found.Length)
+        {
+            return;
+        }
+        for (var i = 0; i < found.Length; i++)
+        {
+            if (marked[i] == filled[i])
+            {
+                marked[i] = found[i];
+            }
+            else if (filled[i] != found[i])
+            {
+                // A wildcard beside the name.
+                marked[i] = found[i]
+                    .Replace(user, $"{_marks[0].Character}", StringComparison.Ordinal);
+            }
+        }
+        mask.AddPath(path, string.Join(Path.DirectorySeparatorChar, marked), _marks);
+    }
+
+    /// <summary>Fills in a path that can be filled in, with the marks in place of the names.</summary>
+    private string Marked(string start, string text, string? folder)
+    {
+        Expand(text, OfMost, variables: true, inPath: true, _marks, out var marked);
+        return Full(start + marked, folder);
+    }
+
+    private static string Full(string path, string? folder) =>
+        folder is null ? Path.GetFullPath(path) : Path.GetFullPath(path, folder);
 
     private ConfigExpansion Expand(
         string text,
         string allowed,
         bool variables,
         bool inPath,
+        NameMark[] marks,
         out string result
     )
     {
@@ -131,7 +193,10 @@ internal sealed class ConfigTokens(
                 {
                     return ConfigExpansion.Damaged;
                 }
-                value = Token(text[at]);
+                value = marks.FirstOrDefault(mark => mark.Token[1] == text[at])
+                    is { Name: not null } mark
+                    ? $"{mark.Character}"
+                    : Token(text[at]);
                 if (inPath && value is not null && !(text[at] is '%' or 'd'))
                 {
                     value = query.Os.IsFileName(value) ? value : null;

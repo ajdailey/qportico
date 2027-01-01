@@ -56,11 +56,11 @@ public sealed class JumpLoginTests : IDisposable
             login.Protection.HostKey.Fingerprint
         );
         Assert.Contains(
-            $"Connected to {JumpScene.Name} port {JumpScene.Port} through someone@mock.example:22",
+            $"Connected to {JumpScene.Name} port {JumpScene.Port} through mock.example:22",
             scene.Way.Log.Lines
         );
         Assert.Contains(
-            "Jump host someone@mock.example:22: Its key exchange has no post-quantum protection: "
+            "Jump host mock.example:22: Its key exchange has no post-quantum protection: "
                 + "curve25519-sha256",
             scene.Way.Log.Warnings
         );

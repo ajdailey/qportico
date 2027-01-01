@@ -130,7 +130,7 @@ public sealed class LocalProgramTests : IDisposable
         await using var program = Start(
             "exit",
             code.ToString(CultureInfo.InvariantCulture),
-            "mock reason"
+            TestProgram.Hidden("mock reason")
         );
         using var errors = new StreamReader(program.Errors);
 

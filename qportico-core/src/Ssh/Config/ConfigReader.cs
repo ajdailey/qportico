@@ -262,8 +262,33 @@ internal sealed class ConfigReader(ConfigQuery query, IConfigFiles files)
             throw TooMuch(source, "too many lines add to one list");
         }
         var entry = new ConfigEntry(keyword, line.Value, source, stamp);
+        Learn(entry);
         found.Add(entry);
         Order.Add(entry);
+    }
+
+    /// <summary>
+    /// Tells the log mask the names in a line. The tokens in them are not filled in yet, and a failure can come before
+    /// they are.
+    /// </summary>
+    private void Learn(ConfigEntry entry)
+    {
+        if (query.LogMask is not { } mask || entry.Keyword.Name is not ("User" or "ProxyJump"))
+        {
+            return;
+        }
+        foreach (var word in ConfigText.Words(entry.Value) ?? [entry.Value])
+        {
+            if (entry.Keyword.Name == "User")
+            {
+                mask.AddUser(word);
+                continue;
+            }
+            foreach (var host in word.Split(','))
+            {
+                mask.AddDestination(host);
+            }
+        }
     }
 
     private IEnumerable<string> Included(
@@ -279,12 +304,10 @@ internal sealed class ConfigReader(ConfigQuery query, IConfigFiles files)
             CurrentUser(),
             query.Port ?? ConfigValues.Port(First("Port")) ?? SshTarget.DefaultPort
         );
+        var folder = Path.GetDirectoryName(start);
         foreach (var word in Words(line, source))
         {
-            if (
-                tokens.ExpandPath(word, Path.GetDirectoryName(start), out var pattern)
-                != ConfigExpansion.Done
-            )
+            if (tokens.ExpandPath(word, folder, out var pattern) != ConfigExpansion.Done)
             {
                 throw Damaged(source, "the path of an include cannot be filled in");
             }
@@ -294,6 +317,7 @@ internal sealed class ConfigReader(ConfigQuery query, IConfigFiles files)
             }
             foreach (var path in files.Find(pattern, cancel))
             {
+                tokens.Found(word, folder, pattern, path);
                 yield return path;
             }
         }

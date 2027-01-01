@@ -27,17 +27,12 @@ internal sealed class ProgramRun : IAsyncDisposable
     /// <summary>Takes over a program that has just been started.</summary>
     /// <param name="program">The program.</param>
     /// <param name="name">Names it in the log.</param>
-    /// <param name="arguments">Its arguments, which its errors can repeat.</param>
+    /// <param name="mask">Hides its arguments in its errors.</param>
     /// <param name="parts">Reads its errors.</param>
-    internal ProgramRun(
-        LocalProgram program,
-        string name,
-        IEnumerable<string> arguments,
-        LoginParts parts
-    )
+    internal ProgramRun(LocalProgram program, string name, ProgramMask mask, LoginParts parts)
     {
         (_program, _time) = (program, parts.Time);
-        Errors = new ProgramErrors(parts.Log, parts.Time, name, arguments);
+        Errors = new ProgramErrors(parts.Log, parts.Time, name, mask);
         Stream = new ProgramStream(program, this, parts.Time, _over.Token);
         if (!parts.Workers.TryStart("proxy-command", _ => WatchAsync()))
         {

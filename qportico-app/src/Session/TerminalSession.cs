@@ -2,6 +2,7 @@ using System.Collections.Concurrent;
 using System.Threading.Channels;
 using Microsoft.Extensions.Logging;
 using QPortico.App.Connection;
+using QPortico.App.Log;
 using QPortico.App.View;
 using QPortico.Core.Ssh;
 using QPortico.Core.Terminal;
@@ -34,6 +35,7 @@ internal sealed class TerminalSession : IAttemptOwner
     private readonly AppServices _services;
     private readonly Destination _destination;
     private readonly ISessionListener _listener;
+    private readonly UserNameMask _mask;
     private readonly ILogger _log;
     private readonly UpdateHold _hold;
     private readonly HiddenOutputWatch _hidden;
@@ -77,7 +79,9 @@ internal sealed class TerminalSession : IAttemptOwner
         _services = services;
         _destination = destination;
         _listener = listener;
-        _log = services.Logs.CreateLogger<TerminalSession>();
+        _mask = new UserNameMask(services.Names);
+        _mask.AddUser(destination.User ?? "");
+        _log = new MaskedLog(services.Logs.CreateLogger<TerminalSession>(), _mask);
         clock ??= TimeProvider.System;
         _hold = new UpdateHold(services.Workers, clock, Wake);
         _hidden = new HiddenOutputWatch(services.Workers, clock, Wake, hidden =>
@@ -321,7 +325,7 @@ internal sealed class TerminalSession : IAttemptOwner
         }
         catch (Exception e) when (e is not OperationCanceledException)
         {
-            _log.LogError(e, "The terminal of {Destination} failed", _destination);
+            _log.LogError(e, "The terminal of {Destination} failed", _destination.Address);
             Change(new SessionBroken());
         }
         finally
@@ -428,7 +432,8 @@ internal sealed class TerminalSession : IAttemptOwner
             _services.Os,
             _services.Workers,
             this,
-            _log
+            _log,
+            _mask
         );
 #pragma warning restore CA2000
         // Both before the start: a quick login already reports its banner and notices during it, and the state

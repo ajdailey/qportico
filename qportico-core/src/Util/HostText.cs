@@ -34,6 +34,16 @@ public static class HostText
             ? Replace(text, options, replacement)
             : Tidy(text, options);
 
+    /// <summary>Cleans a text for a line of the log: <c>_</c> for an unsafe character, and <c>...</c> after a cut.</summary>
+    /// <param name="text">The text.</param>
+    /// <param name="length">The most UTF-16 units to keep of it.</param>
+    public static string Line(string text, int length)
+    {
+        // Each character gives as many units as it has, or one.
+        var clean = Clean(text, new(int.MaxValue, Replacement: '_'));
+        return clean.Length <= length ? clean : Clean(clean, new(length, Replacement: '_')) + "...";
+    }
+
     /// <summary>
     /// Puts a cleaned text in quotation marks, with a backslash before each one inside, so that it cannot end
     /// before its end.

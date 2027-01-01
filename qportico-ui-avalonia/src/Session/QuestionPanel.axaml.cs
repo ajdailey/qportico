@@ -3,17 +3,22 @@ using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Input;
+using Avalonia.Interactivity;
 using Avalonia.Media;
+using Avalonia.VisualTree;
 using QPortico.App.I18n;
 using QPortico.App.View;
 using QPortico.Core.Security;
+using QPortico.Ui.Platform;
 using QPortico.Ui.Secrets;
 
 namespace QPortico.Ui.Session;
 
 /// <summary>
 /// A question over a terminal. Enter takes the default button and Escape declines, also in one of
-/// several tabs with a question. What was typed leaves the fields with the answer.
+/// several tabs with a question. What was typed leaves the fields with the answer. Only a fresh press of Enter
+/// or Escape counts, or of Space on a button: a held key can have been meant for the terminal or for the question
+/// before. The repeats of a key that was pressed here do not reach the terminal.
 /// </summary>
 internal sealed partial class QuestionPanel : UserControl
 {
@@ -26,7 +31,11 @@ internal sealed partial class QuestionPanel : UserControl
     private bool _acceptWaits;
 
     /// <summary>Creates a panel without a question, for the designer.</summary>
-    public QuestionPanel() => InitializeComponent();
+    public QuestionPanel()
+    {
+        InitializeComponent();
+        AddHandler(KeyDownEvent, TakeOnce, RoutingStrategies.Tunnel);
+    }
 
     /// <summary>Creates a panel.</summary>
     /// <param name="form">The question.</param>
@@ -163,6 +172,26 @@ internal sealed partial class QuestionPanel : UserControl
         }
     }
 
+    /// <summary>Keeps the repeats of a held key from the buttons and from <see cref="OnKeyDown"/>.</summary>
+    private static void TakeOnce(object? sender, KeyEventArgs e)
+    {
+        var decides =
+            e.Key is Key.Enter or Key.Escape
+            || (
+                e.Key == Key.Space
+                && (e.Source as Visual)?.FindAncestorOfType<Button>(includeSelf: true) is not null
+            );
+        if (decides && HeldKey.IsRepeat)
+        {
+            e.Handled = true;
+        }
+        else if (decides)
+        {
+            // Now, as the answer can wait for a paste and the key can go up and down meanwhile.
+            HeldKey.Spend();
+        }
+    }
+
     private void TakeFocus(bool can)
     {
         foreach (
@@ -252,6 +281,8 @@ internal sealed partial class QuestionPanel : UserControl
 
     private void Answer(IReadOnlyList<SecretText>? answers)
     {
+        // Also an access key.
+        HeldKey.Spend();
         _acceptWaits = false;
         _answered?.Invoke(answers);
     }

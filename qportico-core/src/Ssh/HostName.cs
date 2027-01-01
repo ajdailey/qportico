@@ -12,12 +12,7 @@ public static class HostName
     /// </summary>
     /// <param name="host">The text; an IPv6 address without brackets.</param>
     public static bool IsHost(string host) =>
-        IsIPv6(host)
-        || (
-            host.Length > 0
-            && host[0] != '-'
-            && host.All(each => char.IsLetterOrDigit(each) || each is '.' or '-' or '_')
-        );
+        IsIPv6(host) || (host.Length > 0 && host[0] != '-' && host.All(IsPlain));
 
     /// <summary>Reports whether a text can be a user name.</summary>
     /// <param name="user">The text.</param>
@@ -28,6 +23,11 @@ public static class HostName
     public static bool IsIPv6(string host) =>
         host.Contains(':', StringComparison.Ordinal)
         && !host.Contains('[', StringComparison.Ordinal)
+        // The parser takes any text for the name of the interface.
+        && host.SkipWhile(each => each != '%').Skip(1).All(IsPlain)
         && IPAddress.TryParse(host, out var address)
         && address.AddressFamily == AddressFamily.InterNetworkV6;
+
+    private static bool IsPlain(char letter) =>
+        char.IsLetterOrDigit(letter) || letter is '.' or '-' or '_';
 }

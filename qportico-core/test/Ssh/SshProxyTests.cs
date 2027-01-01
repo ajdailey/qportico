@@ -26,6 +26,14 @@ public sealed class SshProxyTests
     [InlineData(SshProxyKind.Http, "", 1, null)]
     [InlineData(SshProxyKind.Http, "mock host", 1, null)]
     [InlineData(SshProxyKind.Http, "mock\nhost", 1, null)]
+    [InlineData(SshProxyKind.Http, "alice:flagword@mock.example", 1, null)]
+    [InlineData(SshProxyKind.Http, "alice@mock.example", 1, null)]
+    [InlineData(SshProxyKind.Http, "mock.example:3128", 1, null)]
+    [InlineData(SshProxyKind.Http, "http://mock.example", 1, null)]
+    [InlineData(SshProxyKind.Http, "-mock", 1, null)]
+    [InlineData(SshProxyKind.Http, "[2001:db8::1]", 1, null)]
+    [InlineData(SshProxyKind.Http, "2001:db8::1%mock host", 1, null)]
+    [InlineData(SshProxyKind.Http, "2001:db8::1%alice:flagword@mock", 1, null)]
     [InlineData(SshProxyKind.Http, "mock", 0, null)]
     [InlineData(SshProxyKind.Http, "mock", 65_536, null)]
     [InlineData(SshProxyKind.Http, "mock", 1, "")]
@@ -37,7 +45,13 @@ public sealed class SshProxyTests
         string host,
         int port,
         string? user
-    ) => Assert.Throws<ArgumentException>(() => new SshProxy(kind, host, port, user));
+    )
+    {
+        var refusal = Assert.Throws<ArgumentException>(() => new SshProxy(kind, host, port, user));
+
+        Assert.DoesNotContain("flagword", refusal.ToString(), StringComparison.Ordinal);
+        Assert.DoesNotContain("alice", refusal.ToString(), StringComparison.Ordinal);
+    }
 
     [Fact]
     public void A_name_has_at_most_255_bytes()

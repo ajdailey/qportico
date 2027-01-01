@@ -37,6 +37,7 @@ internal sealed class RealWindow : IAsyncDisposable
     private readonly string _folder;
     private readonly OpenSshHost _host;
     private readonly RecentLog _recent = new();
+    private readonly SecretNames _names = new();
     private readonly LogHub _logs;
     private readonly Workers _workers;
     private readonly LogFile _file;
@@ -47,7 +48,7 @@ internal sealed class RealWindow : IAsyncDisposable
         _folder = folder;
         _host = host;
         _file = new LogFile(Path.Combine(Settings, "logs"), OsTraits.Current);
-        _logs = new LogHub(TextWriter.Null, LogLevel.Warning, _recent, _file);
+        _logs = new LogHub(TextWriter.Null, LogLevel.Warning, _recent, _file, _names);
         _workers = new Workers(_logs.CreateLogger<Workers>());
     }
 
@@ -67,6 +68,7 @@ internal sealed class RealWindow : IAsyncDisposable
                 _recent,
                 _file,
                 _logs,
+                _names,
                 new SessionServices(
                     new PatientConnector(
                         new SshConnector(_logs.CreateLogger<SshConnector>(), _workers)

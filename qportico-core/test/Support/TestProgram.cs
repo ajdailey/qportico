@@ -5,6 +5,8 @@ using System.Net.Sockets;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text;
+using QPortico.Core.Logging;
+using QPortico.Core.Util.Os;
 
 namespace QPortico.Testing;
 
@@ -28,6 +30,12 @@ internal static class TestProgram
             System.IO.Path.GetFileNameWithoutExtension(Path) == "dotnet" ? [assembly] : [];
         return [.. start, _mark, .. what];
     }
+
+    /// <summary>
+    /// Makes an argument of a text that <c>exit</c> or <c>relay</c> writes as an error. It does not hold the text
+    /// itself, because QPortico masks arguments in the errors.
+    /// </summary>
+    internal static string Hidden(string text) => Convert.ToHexString(Encoding.UTF8.GetBytes(text));
 
     /// <summary>The environment it needs: its runtime, and a folder for what the runtime writes.</summary>
     /// <param name="folder">A folder of the test.</param>
@@ -84,7 +92,7 @@ internal static class TestProgram
                 Print(output, [Environment.CurrentDirectory]);
                 return 0;
             case "exit":
-                Console.Error.Write(arguments.ElementAtOrDefault(2) ?? "");
+                WriteHidden(arguments);
                 return int.Parse(arguments[1], CultureInfo.InvariantCulture);
             case "errors":
                 WriteErrors(int.Parse(arguments[1], CultureInfo.InvariantCulture));
@@ -103,6 +111,9 @@ internal static class TestProgram
                     Announce(output, arguments);
                     Thread.Sleep(Timeout.Infinite);
                 }
+                return 0;
+            case "crash":
+                Crash(arguments[1], arguments[2]);
                 return 0;
             case "parent":
                 StartChild(arguments[1..]);
@@ -133,7 +144,7 @@ internal static class TestProgram
     /// <summary>Copies between its own pipes and a port of this computer, and ends when the port closes.</summary>
     private static int Relay(Stream output, string[] arguments)
     {
-        Console.Error.Write(arguments.ElementAtOrDefault(2) ?? "");
+        WriteHidden(arguments);
         using var input = Console.OpenStandardInput();
         using var socket = new TcpClient();
         socket.Connect(IPAddress.Loopback, int.Parse(arguments[1], CultureInfo.InvariantCulture));
@@ -169,6 +180,33 @@ internal static class TestProgram
             CultureInfo.InvariantCulture
         );
     }
+
+    /// <summary>
+    /// Ends on an error about a name. The end is an exit: with the real one, some systems write a report of their own
+    /// outside the folder of the test.
+    /// </summary>
+    private static void Crash(string name, string folder)
+    {
+        var user = Encoding.UTF8.GetString(Convert.FromHexString(name));
+        var names = new SecretNames();
+        names.Add(user);
+        new UnhandledErrors("QPortico 1", OsTraits.Current, names)
+        {
+            Folder = folder,
+            End = text =>
+            {
+                Console.Error.Write(text);
+                Environment.Exit(6);
+            },
+        }.Register();
+        throw new InvalidOperationException("outer", new IOException($"No /x/{user}_key"));
+    }
+
+    /// <summary>Writes the text of <see cref="Hidden"/> as an error, when there is one.</summary>
+    private static void WriteHidden(string[] arguments) =>
+        Console.Error.Write(
+            Encoding.UTF8.GetString(Convert.FromHexString(arguments.ElementAtOrDefault(2) ?? ""))
+        );
 
     private static void WriteErrors(int lines)
     {

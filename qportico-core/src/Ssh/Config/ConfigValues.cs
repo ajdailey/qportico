@@ -24,6 +24,7 @@ internal sealed class ConfigValues
         _user = reader.First("User") is { } user
             ? Filled(user, user.Word(), before, ConfigTokens.OfUser)
             : null;
+        query.LogMask?.AddUser(_user ?? "");
         if (_user is not null && !HostName.IsUser(_user))
         {
             throw reader.First("User")!.Damaged("it is no user name");

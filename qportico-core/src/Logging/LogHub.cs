@@ -13,8 +13,14 @@ namespace QPortico.Core.Logging;
 /// <param name="level">The level the user asked for on standard error.</param>
 /// <param name="recent">Keeps the lines Show Log shows.</param>
 /// <param name="file">The debug log file.</param>
-public sealed class LogHub(TextWriter error, LogLevel level, RecentLog recent, LogFile file)
-    : ILoggerFactory
+/// <param name="names">Hides the names of users.</param>
+public sealed class LogHub(
+    TextWriter error,
+    LogLevel level,
+    RecentLog recent,
+    LogFile file,
+    SecretNames names
+) : ILoggerFactory
 {
     /// <summary>The length a message, and each line of an exception, is cut at.</summary>
     internal const int LongestLine = 4096;
@@ -48,7 +54,7 @@ public sealed class LogHub(TextWriter error, LogLevel level, RecentLog recent, L
     /// <summary>
     /// Formats a record: time, level, thread, category and message, then the exception. Text from
     /// a host cannot imitate a record: an unsafe character, a line end in the message included,
-    /// becomes <c>_</c>, and each line of the exception is indented. <c>...</c> marks a cut.
+    /// becomes <c>_</c>, and each line of the exception is indented. <c>...</c> marks a cut or a hidden name.
     /// </summary>
     internal static string Format(
         DateTime time,
@@ -56,7 +62,8 @@ public sealed class LogHub(TextWriter error, LogLevel level, RecentLog recent, L
         int thread,
         string category,
         string message,
-        Exception? exception
+        Exception? exception,
+        SecretNames names
     )
     {
         var line = new StringBuilder()
@@ -64,12 +71,12 @@ public sealed class LogHub(TextWriter error, LogLevel level, RecentLog recent, L
             .Append(' ')
             .Append(Name(level).PadRight(5))
             .Append(CultureInfo.InvariantCulture, $" [{thread}] {category} - ")
-            .Append(Clean(message));
+            .Append(Clean(names.Apply(Cut(message, LongestLine))));
         if (exception?.ToString() is { } details)
         {
-            foreach (
-                var part in Cut(details, LongestException).ReplaceLineEndings("\n").Split('\n')
-            )
+            // As a whole: a name can have a line end in it.
+            var masked = names.Apply(Cut(details, LongestException));
+            foreach (var part in masked.ReplaceLineEndings("\n").Split('\n'))
             {
                 line.Append(Environment.NewLine).Append(_indent).Append(Clean(part));
             }
@@ -81,7 +88,7 @@ public sealed class LogHub(TextWriter error, LogLevel level, RecentLog recent, L
         // After the cut, as it can leave half a character.
         HostText.Clean(Cut(text, LongestLine), new(int.MaxValue, Replacement: '_'));
 
-    private static string Cut(string text, int length) =>
+    internal static string Cut(string text, int length) =>
         text.Length > length ? text[..length] + "..." : text;
 
     private static string Name(LogLevel level) =>
@@ -104,7 +111,8 @@ public sealed class LogHub(TextWriter error, LogLevel level, RecentLog recent, L
             Environment.CurrentManagedThreadId,
             category,
             message,
-            exception
+            exception,
+            names
         );
         if (record >= level)
         {

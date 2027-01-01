@@ -258,7 +258,7 @@ public sealed class SettingsStoreTests : IDisposable
         Write("version=1\nui.theme=" + new string('x', 10_000) + "\n");
         var recent = new RecentLog();
         var file = new LogFile(_folder.File("logs"), OsTraits.Current);
-        using var logs = new LogHub(TextWriter.Null, LogLevel.Warning, recent, file);
+        using var logs = new LogHub(TextWriter.Null, LogLevel.Warning, recent, file, new());
 
         new SettingsStore(_folder.Path, OsTraits.Current, logs.CreateLogger("test")).Load();
 

@@ -139,7 +139,11 @@ public sealed class ProgramRunTests : IAsyncLifetime
     public async Task A_program_that_ends_is_the_reason_with_its_code_and_errors(int code)
     {
         var failure = await Fail(
-            Target("exit", code.ToString(CultureInfo.InvariantCulture), "no\u001b route\nsecond")
+            Target(
+                "exit",
+                code.ToString(CultureInfo.InvariantCulture),
+                TestProgram.Hidden("no\u001b route\nsecond")
+            )
         );
 
         Assert.Equal(SshFailure.ProgramEnded, failure.Failure);
@@ -153,23 +157,34 @@ public sealed class ProgramRunTests : IAsyncLifetime
         Assert.DoesNotContain("flagword", failure.ToString(), StringComparison.Ordinal);
     }
 
-    /// <summary>A shell repeats a script that it cannot read, and the script can hold a password.</summary>
-    [Fact]
-    public async Task A_script_that_the_errors_repeat_is_left_out()
+    /// <summary>An argument can hold a password.</summary>
+    [Theory]
+    [InlineData("mock --password flagword", "line 1: `mock --password flagword'", "line 1: `...'")]
+    [InlineData("--login=alice:flagword", "bad password: flagword", "bad password: ...")]
+    [InlineData(
+        "flagword",
+        "river.example:22 refused me: flagword",
+        "river.example:22 refused me: ..."
+    )]
+    public async Task An_argument_that_the_errors_repeat_is_left_out(
+        string argument,
+        string line,
+        string shown
+    )
     {
-        const string script = "mock --password flagword";
-        var target = Target("exit", "2", $"line 1: `{script}'\nsecond");
+        var target = Target("exit", "2", TestProgram.Hidden($"{line}\nsecond"));
         var route = (SshProgram)target.Route!;
 
         // The program takes no notice of the argument at the end.
         var failure = await Fail(
             target with
             {
-                Route = route with { Arguments = [.. route.Arguments, script] },
+                Route = route with { Arguments = [.. route.Arguments, argument] },
             }
         );
 
-        Assert.Equal("line 1: `...'\nsecond", failure.ProgramErrors);
+        Assert.Equal($"{shown}\nsecond", failure.ProgramErrors);
+        Assert.Contains($"The ProxyCommand from line 7 wrote: {shown}", _log.Lines);
         Assert.DoesNotContain(_log.Lines, line =>
             line.Contains("flagword", StringComparison.Ordinal)
         );

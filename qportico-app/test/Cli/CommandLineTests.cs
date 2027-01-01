@@ -3,14 +3,17 @@ using Microsoft.Extensions.Logging;
 using QPortico.App.Cli;
 using QPortico.App.Connection;
 using QPortico.App.I18n;
+using QPortico.Core.Logging;
 
 namespace QPortico.App.Tests.Cli;
 
 public sealed class CommandLineTests
 {
+    private readonly SecretNames _names = new();
+
     [Fact]
     public void No_arguments_open_the_window() =>
-        Assert.Equal(new CommandLine(CommandAction.OpenWindow), CommandLine.Parse([]));
+        Assert.Equal(new CommandLine(CommandAction.OpenWindow), CommandLine.Parse([], _names));
 
     [Theory]
     [InlineData("-h", CommandAction.ShowHelp)]
@@ -18,12 +21,12 @@ public sealed class CommandLineTests
     [InlineData("-v", CommandAction.ShowVersion)]
     [InlineData("--version", CommandAction.ShowVersion)]
     public void Information_options_choose_the_action(string option, CommandAction action) =>
-        Assert.Equal(action, CommandLine.Parse([option]).Action);
+        Assert.Equal(action, CommandLine.Parse([option], _names).Action);
 
     [Fact]
     public void Settings_takes_a_folder_with_spaces()
     {
-        var parsed = CommandLine.Parse(["--settings", "my folder"]);
+        var parsed = CommandLine.Parse(["--settings", "my folder"], _names);
 
         Assert.Equal(new CommandLine(CommandAction.OpenWindow, "my folder"), parsed);
     }
@@ -36,22 +39,22 @@ public sealed class CommandLineTests
     [InlineData("2", LogLevel.Debug)]
     [InlineData("trace", LogLevel.Trace)]
     public void Debug_sets_the_level(string value, LogLevel level) =>
-        Assert.Equal(level, CommandLine.Parse(["-d", value]).Level);
+        Assert.Equal(level, CommandLine.Parse(["-d", value], _names).Level);
 
     [Fact]
     public void Log_writes_the_debug_log_file() =>
-        Assert.True(CommandLine.Parse(["--log"]).DebugLogFile);
+        Assert.True(CommandLine.Parse(["--log"], _names).DebugLogFile);
 
     [Fact]
     public void A_destination_opens_a_session()
     {
-        var parsed = CommandLine.Parse(["--log", "me@river:2222"]);
+        var parsed = CommandLine.Parse(["--log", "me@river:2222"], _names);
 
         Assert.Equal(CommandAction.OpenWindow, parsed.Action);
         Assert.Equal(new Destination("river", "me", 2222), parsed.Destination);
         Assert.StartsWith(
             "Unexpected argument: b\n",
-            CommandLine.Parse(["a", "b"]).Error,
+            CommandLine.Parse(["a", "b"], _names).Error,
             StringComparison.Ordinal
         );
     }
@@ -61,14 +64,14 @@ public sealed class CommandLineTests
     public void An_error_shows_no_control_characters_of_the_argument() =>
         Assert.StartsWith(
             "Unexpected argument: b_[31m_\n",
-            CommandLine.Parse(["a", "b\e[31m\u202e"]).Error,
+            CommandLine.Parse(["a", "b\e[31m\u202e"], _names).Error,
             StringComparison.Ordinal
         );
 
     [Fact]
     public void An_unknown_level_is_an_error_that_names_the_levels()
     {
-        var error = CommandLine.Parse(["-d", "loud"]).Error;
+        var error = CommandLine.Parse(["-d", "loud"], _names).Error;
 
         Assert.StartsWith(
             "Unknown log level: loud\nUse error, warn, info, debug or trace, or 1 (info), 2 (debug) or 3 (trace).\n",
@@ -76,7 +79,7 @@ public sealed class CommandLineTests
             StringComparison.Ordinal
         );
         string[] levels = ["error", "warn", "info", "debug", "trace", "1", "2", "3"];
-        Assert.All(levels, level => Assert.Null(CommandLine.Parse(["-d", level]).Error));
+        Assert.All(levels, level => Assert.Null(CommandLine.Parse(["-d", level], _names).Error));
     }
 
     [Fact]
@@ -91,9 +94,9 @@ public sealed class CommandLineTests
             .Groups[1]
             .Value;
 
-        var named = CommandLine.Parse(["-d", name]);
+        var named = CommandLine.Parse(["-d", name], _names);
         Assert.Null(named.Error);
-        Assert.Equal(CommandLine.Parse([]).Level, named.Level);
+        Assert.Equal(CommandLine.Parse([], _names).Level, named.Level);
     }
 
     [Theory]
@@ -105,7 +108,7 @@ public sealed class CommandLineTests
     [InlineData("--debug", "loud")]
     public void An_error_names_the_argument_and_the_help(params string[] arguments)
     {
-        var parsed = CommandLine.Parse(arguments);
+        var parsed = CommandLine.Parse(arguments, _names);
 
         Assert.Equal(CommandAction.Fail, parsed.Action);
         Assert.Contains(
@@ -119,7 +122,7 @@ public sealed class CommandLineTests
     [Fact]
     public void A_text_that_is_no_host_is_an_error_that_names_it()
     {
-        var parsed = CommandLine.Parse(["two words"]);
+        var parsed = CommandLine.Parse(["two words"], _names);
 
         Assert.Equal(CommandAction.Fail, parsed.Action);
         Assert.Contains("two words", parsed.Error, StringComparison.Ordinal);

@@ -325,6 +325,9 @@ internal sealed class SessionsController
     /// </summary>
     private string? Submit(ConnectForm fields)
     {
+        var user = fields.User.Trim();
+        _services.Names.Add(user);
+        _services.Names.AddDestination(fields.Host.Trim());
         if (Destination.Parse(fields.Host.Trim()) is not { } host)
         {
             return Messages.Get(UiText.ConnectBadHost);
@@ -335,7 +338,6 @@ internal sealed class SessionsController
         {
             return Messages.Get(UiText.ConnectBadPort);
         }
-        var user = fields.User.Trim();
         if (host.User is null && user.Length > 0 && !Destination.IsUser(user))
         {
             return Messages.Get(UiText.ConnectBadUser);

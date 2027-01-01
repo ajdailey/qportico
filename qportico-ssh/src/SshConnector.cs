@@ -14,8 +14,6 @@ namespace QPortico.Ssh;
 /// <param name="workers">Run the login's slow parts, the connection and its tunnels.</param>
 public sealed class SshConnector(ILogger log, Workers workers) : ISshConnector
 {
-    private readonly ClientLog _log = new(log);
-
     /// <summary>The clock of a connection made after it was set.</summary>
     internal TimeProvider Time { get; set; } = TimeProvider.System;
 
@@ -36,7 +34,8 @@ public sealed class SshConnector(ILogger log, Workers workers) : ISshConnector
     )
     {
         var time = Time;
-        var parts = new LoginParts(workers, _log)
+        var lines = new ClientLog(log, target);
+        var parts = new LoginParts(workers, lines)
         {
             Time = time,
             Os = Os,
@@ -49,7 +48,7 @@ public sealed class SshConnector(ILogger log, Workers workers) : ISshConnector
         return Connection.Start(
             login,
             target,
-            _log,
+            lines,
             workers,
             time,
             agent: new AgentAccess(questions) { Os = Os }

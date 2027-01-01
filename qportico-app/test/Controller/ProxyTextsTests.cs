@@ -9,7 +9,7 @@ namespace QPortico.App.Tests.Controller;
 /// <summary>What the user reads about a proxy.</summary>
 public sealed class ProxyTextsTests : IDisposable
 {
-    private static readonly SshProxy _http = new(SshProxyKind.Http, "mock\u202eproxy", 3128, "me");
+    private static readonly SshProxy _http = new(SshProxyKind.Http, "mock-proxy", 3128, "m\u202ee");
     private static readonly SshProxy _socks = new(SshProxyKind.Socks5, "mock", 1080);
 
     private static readonly SshProxy _https = new(SshProxyKind.Https, "mock", 443, "me");

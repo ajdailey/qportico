@@ -38,8 +38,11 @@ the tabs and what a tab shows, `Dialogs` the Connect and close dialogs and `Mess
   goes with a key only when that key alone types it.
 - `KeyMapper.LeftOptionAsAlt` makes the left Option key of macOS Alt. The press must be handled then: an unhandled one
   types a character or starts an accent.
-- `MenuKeys` gives all keys to an open menu. Register it before every other class handler for keys, or shortcuts run
-  behind the menu.
+- `HeldKey` tells a repeat from a press for `MenuKeys` and `QuestionPanel`. Register it first: it has to see every key.
+  It drops the repeats of a key that answered a question or closed a dialog until the key goes up, so that they do not
+  reach the terminal.
+- `MenuKeys` gives all keys to an open menu. Register it right after `HeldKey` and before every other class handler for
+  keys, or shortcuts run behind the menu.
 - `AltTap` gives Alt to that program, except for a tap of the left Alt key alone,
   which opens the menu bar. It is a class handler, because the toolkit's own
   access key handler listens on the window too.
@@ -48,8 +51,9 @@ the tabs and what a tab shows, `Dialogs` the Connect and close dialogs and `Mess
   `SecureKeyboard.Start`, without which typed passwords are not protected on macOS.
 - `QuestionPanel` uses a `SecretField` for each secret answer and shows below it why a
   text was refused, that Caps Lock is on and that the text has characters the user
-  cannot see. Enter waits for a paste that has not ended. Do not type a secret into a `TextBox`,
-  which keeps it in strings. An answer that is no secret is typed into one; `SessionView`
+  cannot see. Enter waits for a paste that has not ended. A repeat of a held Enter or Escape, or of Space on a
+  button, does nothing: the key can have been pressed for the terminal, a dialog or the question before.
+  Do not type a secret into a `TextBox`, which keeps it in strings. An answer that is no secret is typed into one; `SessionView`
   empties it at once.
 - `src/icons/` holds the PNG files `tools/icons.sh` renders. `AboutDialog` shows
   the dark or light logo for the theme in use.

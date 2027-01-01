@@ -47,6 +47,13 @@ public sealed class DestinationTests
     public void The_text_reads_back(string text) =>
         Assert.Equal(text, Destination.Parse(text)!.ToString());
 
+    [Theory]
+    [InlineData("me:flagword@river", "river")]
+    [InlineData("me:flagword@river:2222", "river:2222")]
+    [InlineData("me:flagword@[::1]:2222", "[::1]:2222")]
+    public void The_address_for_the_log_has_no_user(string text, string address) =>
+        Assert.Equal(address, Destination.Parse(text)!.Address);
+
     /// <summary>A mark that turns the text around could show another host in a question.</summary>
     [Fact]
     public void A_user_from_a_file_cannot_forge_the_text() =>

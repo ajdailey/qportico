@@ -10,13 +10,14 @@ public sealed class LogHubTests : IDisposable
     private readonly StringWriter _error = new();
     private readonly RecentLog _recent = new();
     private readonly LogFile _file;
+    private readonly SecretNames _names = new();
     private readonly LogHub _hub;
     private readonly ILogger _log;
 
     public LogHubTests()
     {
         _file = new LogFile(_folder.File("logs"), OsTraits.Current);
-        _hub = new LogHub(_error, LogLevel.Warning, _recent, _file);
+        _hub = new LogHub(_error, LogLevel.Warning, _recent, _file, _names);
         _log = _hub.CreateLogger("QPortico.Core.Sample");
     }
 
@@ -58,7 +59,8 @@ public sealed class LogHubTests : IDisposable
             12,
             "Sample",
             "one\r\ntwo\u001b[31m",
-            null
+            null,
+            new()
         );
 
         Assert.Equal("2026-12-23 09:05:07,045 WARN  [12] Sample - one__two_[31m", line);
@@ -111,6 +113,39 @@ public sealed class LogHubTests : IDisposable
         Assert.Equal("    ...", parts[^1]);
     }
 
+    /// <summary>Every destination, the exceptions inside the exception, and a name before a cut.</summary>
+    [Fact]
+    public void A_name_with_a_colon_is_hidden()
+    {
+        _names.Add("me:flag\u2028word");
+        var path = _file.Open();
+        var long1 = new string('x', LogHub.LongestLine - 5) + "me:flag\u2028word";
+        var long2 = new string('x', LogHub.LongestException) + "me:flag\u2028word";
+        var cause = new AggregateException(
+            new IOException("No me:flag\u2028word"),
+            new IOException(long2[30..])
+        );
+
+        _log.LogWarning(new IOException("outer", cause), "for me:flag\u2028word at river");
+        _log.LogWarning("{Text}", long1);
+        _file.Close();
+
+        string[] all =
+        [
+            _error.ToString(),
+            File.ReadAllText(path),
+            string.Concat(_recent.Snapshot()),
+        ];
+        Assert.All(all, text =>
+        {
+            Assert.Contains("for ... at river", text, StringComparison.Ordinal);
+            Assert.DoesNotContain("me:", text, StringComparison.Ordinal);
+            Assert.DoesNotContain("flag", text, StringComparison.Ordinal);
+            Assert.DoesNotContain("word", text, StringComparison.Ordinal);
+        });
+        Assert.Contains("No ...", all[0], StringComparison.Ordinal);
+    }
+
     private static string Format(string message, Exception? exception) =>
         LogHub.Format(
             new DateTime(2026, 12, 23, 9, 5, 7, 45),
@@ -118,7 +153,8 @@ public sealed class LogHubTests : IDisposable
             12,
             "Sample",
             message,
-            exception
+            exception,
+            new()
         );
 
     private static int Lines(string text) => text.Count(c => c == '\n');

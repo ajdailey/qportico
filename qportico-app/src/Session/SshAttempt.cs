@@ -52,6 +52,7 @@ internal sealed class SshAttempt : IAsyncDisposable
     private readonly Workers _workers;
     private readonly IAttemptOwner _owner;
     private readonly ILogger _log;
+    private readonly UserNameMask _mask;
     private ITerminalChannel? _shell;
     private Task _canceling = Task.CompletedTask;
 
@@ -60,7 +61,8 @@ internal sealed class SshAttempt : IAsyncDisposable
         OsTraits os,
         Workers workers,
         IAttemptOwner owner,
-        ILogger log
+        ILogger log,
+        UserNameMask mask
     )
     {
         _services = services;
@@ -68,6 +70,7 @@ internal sealed class SshAttempt : IAsyncDisposable
         _workers = workers;
         _owner = owner;
         _log = log;
+        _mask = mask;
     }
 
     /// <summary>The output. It completes at the end.</summary>
@@ -128,14 +131,18 @@ internal sealed class SshAttempt : IAsyncDisposable
         }
         catch (PlanException e)
         {
-            _log.LogInformation("{Destination}: not connected, {Reason}", destination, e.Message);
+            _log.LogInformation(
+                "{Destination}: not connected, {Reason}",
+                destination.Address,
+                e.Message
+            );
             End = new SessionNotStarted(e);
         }
         catch (SshException e)
         {
             _log.LogInformation(
                 "{Destination}: {Failure}, {Reason}",
-                destination,
+                destination.Address,
                 e.Failure,
                 e.Message
             );
@@ -143,7 +150,7 @@ internal sealed class SshAttempt : IAsyncDisposable
         }
         catch (Exception e)
         {
-            _log.LogError(e, "Connecting to {Destination} failed", destination);
+            _log.LogError(e, "Connecting to {Destination} failed", destination.Address);
             End = new SessionFailed(new SshException(SshFailure.Other, e.Message, e));
         }
         finally
@@ -161,7 +168,10 @@ internal sealed class SshAttempt : IAsyncDisposable
         CancellationToken cancel
     )
     {
-        var plan = await new TargetBuilder(_services, _os, _log).BuildAsync(destination, cancel);
+        var plan = await new TargetBuilder(_services, _os, _log, _mask).BuildAsync(
+            destination,
+            cancel
+        );
         questions.ShowPlan(plan);
         if (plan.Doubt is { } doubt && !await questions.AllowRouteAsync(doubt, cancel))
         {
@@ -205,7 +215,11 @@ internal sealed class SshAttempt : IAsyncDisposable
         }
         catch (IOException e)
         {
-            _log.LogInformation("{Destination}: connection lost, {Reason}", destination, e.Message);
+            _log.LogInformation(
+                "{Destination}: connection lost, {Reason}",
+                destination.Address,
+                e.Message
+            );
             return new SessionLost((e as SshException)?.JumpHost)
             {
                 Program = e is SshException { Failure: SshFailure.ProgramEnded } end ? end : null,

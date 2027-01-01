@@ -50,6 +50,19 @@ public sealed class OpenSshTests() : OpenSshProgramTests(Subject.Own)
         Assert.Equal(["passphrase 1 user_key"], questions.Asked);
     }
 
+    /// <summary>The same for a tunnel.</summary>
+    [Fact]
+    public async Task New_keys_lose_nothing_of_a_tunnel()
+    {
+        await using var host = await StartAsync("RekeyLimit 1M");
+        await using var echo = new EchoServer();
+        await using var connection = await ConnectAsync(Target(host));
+        await using var tunnel = await TunnelClient.OpenAsync(connection, "local", echo.Address);
+        using var client = await TunnelClient.DialAsync(tunnel, "local", echo.Address);
+
+        await LongTransfer.RunAsync(client);
+    }
+
     /// <summary>A killed test process would otherwise leave its server running.</summary>
     [Fact]
     public async Task The_server_ends_with_the_tests()

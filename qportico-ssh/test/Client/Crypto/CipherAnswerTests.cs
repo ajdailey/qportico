@@ -43,12 +43,17 @@ public sealed class CipherAnswerTests
         Assert.Equal(plain[5..^6], receiver.Receive(7, expected, out _));
     }
 
-    /// <summary>NIST SP 800-38A Sec F.5.1 and F.5.5.</summary>
+    /// <summary>NIST SP 800-38A Sec F.5.1, F.5.3 and F.5.5.</summary>
     [Theory]
     [InlineData(
         "2b7e151628aed2a6abf7158809cf4f3c",
         "874d6191b620e3261bef6864990db6ce9806f66b7970fdff8617187bb9fffdff"
             + "5ae4df3edbd5d35e5b4f09020db03eab1e031dda2fbe03d1792170a0f3009cee"
+    )]
+    [InlineData(
+        "8e73b0f7da0e6452c810f32b809079e562f8ead2522c6b7b",
+        "1abc932417521ca24f2b0459fe7e6e0b090339ec0aa6faefd5ccc2c6f4ce8e94"
+            + "1e36b26bd1ebc670d1bd1d665620abf74f78a7f6d29809585a97daec58c6b050"
     )]
     [InlineData(
         "603deb1015ca71be2b73aef0857d77811f352c073b6108d72d9810a30914dff4",

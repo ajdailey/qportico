@@ -1,5 +1,8 @@
+using System.Net.Sockets;
 using System.Security.Cryptography;
+using System.Text;
 using QPortico.Core.Ssh;
+using QPortico.Ssh.Tests.Fixture;
 
 namespace QPortico.Ssh.Tests.OpenSsh;
 
@@ -25,10 +28,39 @@ internal static class LongTransfer
     internal static async Task RunAsync(ISshCommand command)
     {
         var input = RandomNumberGenerator.GetBytes(_many);
-        var writing = WriteAsync(command, input);
-        var reading = CompareAsync(command, input);
-        await await Task.WhenAny(writing, reading);
-        await Task.WhenAll(writing, reading);
+        await BothAsync(
+            WriteAsync(command, input),
+            CompareAsync(
+                async buffer => (await command.ReadAsync(buffer, CancellationToken.None)).Count,
+                input
+            )
+        );
+    }
+
+    /// <summary>The same through a tunnel to an <see cref="EchoServer"/>.</summary>
+    internal static async Task RunAsync(TcpClient client)
+    {
+        var input = RandomNumberGenerator.GetBytes(_many);
+        var stream = client.GetStream();
+        await BothAsync(
+            SendAsync(),
+            CompareAsync(
+                buffer => stream.ReadAsync(buffer, CancellationToken.None).AsTask(),
+                [.. input, .. Encoding.ASCII.GetBytes(EchoServer.Goodbye)]
+            )
+        );
+
+        async Task SendAsync()
+        {
+            for (var at = 0; at < input.Length; at += _part)
+            {
+                await stream
+                    .WriteAsync(input.AsMemory(at, _part), CancellationToken.None)
+                    .AsTask()
+                    .Bounded();
+            }
+            client.Client.Shutdown(SocketShutdown.Send);
+        }
     }
 
     /// <summary>Only sends the data, to a program that reads all of it and prints nothing.</summary>
@@ -42,6 +74,13 @@ internal static class LongTransfer
         Assert.Equal(0, count);
     }
 
+    /// <summary>The first failure shows, also while the other direction still waits.</summary>
+    private static async Task BothAsync(Task writing, Task reading)
+    {
+        await await Task.WhenAny(writing, reading);
+        await Task.WhenAll(writing, reading);
+    }
+
     private static async Task WriteAsync(ISshCommand command, byte[] input)
     {
         for (var at = 0; at < input.Length; at += _part)
@@ -52,19 +91,19 @@ internal static class LongTransfer
         command.CloseInput();
     }
 
-    private static async Task CompareAsync(ISshCommand command, byte[] input)
+    private static async Task CompareAsync(Func<byte[], Task<int>> read, byte[] input)
     {
         var buffer = new byte[100_000];
         var at = 0;
         while (true)
         {
-            var next = command.ReadAsync(buffer, CancellationToken.None).AsTask();
-            var (count, _) = await next.Bounded();
+            var count = await read(buffer).Bounded();
             if (count == 0)
             {
                 Assert.Equal(input.Length, at);
                 return;
             }
+            Assert.InRange(count, 0, input.Length - at);
             var isSame = input.AsSpan(at, count).SequenceEqual(buffer.AsSpan(0, count));
             Assert.True(isSame, $"The output differs after {at} bytes.");
             at += count;

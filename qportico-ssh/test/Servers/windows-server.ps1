@@ -31,17 +31,22 @@ if ($Action -eq 'remove') {
     }
     $user = Get-LocalUser $name -ErrorAction SilentlyContinue
     if ($user) {
+        Disable-LocalUser $name
         Get-Process -IncludeUserName | Where-Object UserName -eq "$env:COMPUTERNAME\$name" | Stop-Process -Force
-        # Windows lets go of the profile a moment after its last process.
-        $profiles = { Get-CimInstance Win32_UserProfile -Filter "SID='$($user.SID)'" }
-        for ($i = 0; $i -lt 60 -and (& $profiles | Where-Object Loaded); $i++) { Start-Sleep -Milliseconds 500 }
-        & $profiles | Remove-CimInstance
-        Remove-LocalUser $name
     }
     if (Test-Path $marker) {
         $isOurs = (Get-Content $marker) -eq 'shared' -and -not (Test-Path "$shared\sshd_config")
         if ($isOurs -and (Test-Path $shared)) { Remove-Item $shared -Recurse -Force }
         Remove-Item $Folder -Recurse -Force
+    }
+    if ($user) {
+        # Windows lets go of the profile a moment after its last process.
+        $profiles = { Get-CimInstance Win32_UserProfile -Filter "SID='$($user.SID)'" }
+        for ($i = 0; $i -lt 60 -and (& $profiles | Where-Object Loaded); $i++) { Start-Sleep -Milliseconds 500 }
+        # The account stays while its profile does: the next run finds the profile by the account.
+        try { & $profiles | Remove-CimInstance }
+        catch { throw "Windows still holds the profile of $name. Restart Windows, then run remove again. The account is disabled, all else is removed. $_" }
+        Remove-LocalUser $name
     }
     'Removed.'
     return

@@ -11,11 +11,15 @@ namespace QPortico.Ssh.Client.Login;
 /// uses it, for one login. Dispose it after the last stream it gave.
 /// </summary>
 /// <param name="program">What to start.</param>
+/// <param name="target">The host it leads to. Its address and user stay readable in the errors.</param>
 /// <param name="questions">Asks the user; the clock stands still meanwhile.</param>
 /// <param name="parts">Starts the program and reads its errors.</param>
-internal sealed class ProgramDialer(SshProgram program, ISshQuestions questions, LoginParts parts)
-    : IDialer,
-        IAsyncDisposable
+internal sealed class ProgramDialer(
+    SshProgram program,
+    SshTarget target,
+    ISshQuestions questions,
+    LoginParts parts
+) : IDialer, IAsyncDisposable
 {
     private bool _isAllowed;
     private ProgramRun? _run;
@@ -43,7 +47,12 @@ internal sealed class ProgramDialer(SshProgram program, ISshQuestions questions,
         await DisposeAsync().ConfigureAwait(false);
         _run = null;
         cancel.ThrowIfCancellationRequested();
-        _run = new ProgramRun(Start(), program.ToString(), program.Arguments, parts);
+        _run = new ProgramRun(
+            Start(),
+            program.ToString(),
+            new ProgramMask(program.Arguments, target),
+            parts
+        );
         return new Dialed(
             _run.Stream,
             $"{ShownText.Of(host)} port {port} through the {program}",
