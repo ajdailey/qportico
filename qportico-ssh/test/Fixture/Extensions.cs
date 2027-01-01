@@ -75,6 +75,16 @@ internal static class Extensions
         return await flow.Bounded();
     }
 
+    /// <inheritdoc cref="Beside{T}"/>
+    internal static async Task Beside(this Task flow, Task other)
+    {
+        if (await Task.WhenAny(flow, other).Bounded() == other)
+        {
+            await other;
+        }
+        await flow.Bounded();
+    }
+
     /// <summary>Waits for a cancellation.</summary>
     internal static async Task WaitAsync(this CancellationToken token)
     {

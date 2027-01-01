@@ -28,6 +28,9 @@ The server library lacks these, so the fixture or the OpenSSH tests cover them:
 - Error text, banners and window-size requests: `HostMessages`.
 - A tunnel that refuses a target or ends one direction: `HostTunnels`.
 - New keys that the client asks for. With `NewKeysAfter` the server asks for them itself.
+- A right count of the client's window. When the client grants more while the server sends, the server can stop for ever
+  or send too much. A test lets it send at most `ManagedHost.MostOutput` on a channel; longer transfers are in
+  `LongTransferTests`, whose host is `HostEcho`.
 
 ## OpenSshHost
 

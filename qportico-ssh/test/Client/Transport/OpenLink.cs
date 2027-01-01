@@ -59,6 +59,7 @@ internal sealed class OpenLink : IAsyncDisposable
             await open._attempt.RequestServiceAsync().Beside(playing);
             await playing.Bounded();
             open.Link.LoggedIn();
+            host.LoggedIn();
             return open;
         }
         catch

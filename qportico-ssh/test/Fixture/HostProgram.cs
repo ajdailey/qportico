@@ -1,5 +1,6 @@
 using System.Collections.Concurrent;
 using System.Globalization;
+using System.Security.Cryptography;
 using System.Text;
 using Microsoft.DevTunnels.Ssh;
 using Microsoft.DevTunnels.Ssh.Events;
@@ -20,7 +21,7 @@ namespace QPortico.Ssh.Tests.Fixture;
 /// <item><term>signal NAME</term><description>ends by a signal</description></item>
 /// <item><term>vanish</term><description>ends without a status</description></item>
 /// <item><term>wait</term><description>does nothing</description></item>
-/// <item><term>hold</term><description>takes no input until <see cref="Release"/>, then is cat</description></item>
+/// <item><term>hold</term><description>takes no input until <see cref="Release"/>, then prints the hash of all input at its end</description></item>
 /// </list>
 /// </summary>
 internal sealed class HostProgram
@@ -28,7 +29,7 @@ internal sealed class HostProgram
     private readonly SshChannel _channel;
     private readonly bool _refuse;
     private readonly Lock _lock = new();
-    private readonly List<byte[]> _held = [];
+    private readonly List<byte> _held = [];
     private readonly TaskCompletionSource _closed = new(
         TaskCreationOptions.RunContinuationsAsynchronously
     );
@@ -37,6 +38,7 @@ internal sealed class HostProgram
     private bool _isShell;
     private bool _echoes;
     private bool _holds;
+    private bool _keeps;
 
     internal HostProgram(SshChannel channel, bool refuse)
     {
@@ -59,11 +61,7 @@ internal sealed class HostProgram
         lock (_lock)
         {
             _holds = false;
-            foreach (var data in _held)
-            {
-                Echo(data);
-            }
-            _held.Clear();
+            _channel.AdjustWindow((uint)_held.Count);
         }
     }
 
@@ -96,8 +94,8 @@ internal sealed class HostProgram
                 break;
             case ChannelRequestTypes.Command:
                 var words = e.Request.ConvertTo<CommandRequestMessage>().Command!.Split(' ', 2);
-                _echoes = words[0] is "cat" or "hold";
-                _holds = words[0] == "hold";
+                _echoes = words[0] == "cat";
+                _holds = _keeps = words[0] == "hold";
                 e.ResponseContinuation = _ => RunAsync(words[0], words[^1]);
                 break;
         }
@@ -146,13 +144,26 @@ internal sealed class HostProgram
     {
         lock (_lock)
         {
-            if (_holds)
+            if (_keeps)
             {
-                _held.Add(data);
+                Keep(data);
                 return;
             }
         }
         Echo(data);
+    }
+
+    private void Keep(byte[] data)
+    {
+        _held.AddRange(data);
+        if (data.Length == 0)
+        {
+            _ = SendAndExitAsync(SHA256.HashData([.. _held]));
+        }
+        else if (!_holds)
+        {
+            _channel.AdjustWindow((uint)data.Length);
+        }
     }
 
     private void Echo(byte[] data)

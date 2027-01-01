@@ -9,6 +9,9 @@ internal static class HostTunnel
 {
     internal const string Address = "mock.address";
 
+    /// <summary>The data the host takes at first on its connection.</summary>
+    internal const int Window = 1 << 20;
+
     internal static async Task<ISshTunnel> OpenAsync(
         ChannelScene scene,
         int port = 4_000,
@@ -94,7 +97,7 @@ internal static class HostTunnel
                 {
                     Type = "forwarded-tcpip",
                     Sender = sender,
-                    Window = 1 << 20,
+                    Window = Window,
                     MaximumPacket = most,
                     Data = damaged ? data.AsSpan(1) : data,
                 }.Write(ref writer)

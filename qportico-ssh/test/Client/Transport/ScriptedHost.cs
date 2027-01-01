@@ -283,6 +283,9 @@ internal sealed class ScriptedHost : IDisposable
 
     internal Task SendRawAsync(byte[] bytes) => _stream.WriteAsync(bytes).AsTask().Bounded();
 
+    /// <summary>Its reader, which is the client's, takes any number of messages from here on.</summary>
+    internal void LoggedIn() => _reader.LoggedIn = true;
+
     /// <summary>Reads the client's next message, which must be of a type.</summary>
     internal async Task<byte[]> ReadAsync(byte type)
     {

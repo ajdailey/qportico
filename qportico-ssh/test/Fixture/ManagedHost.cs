@@ -18,6 +18,12 @@ namespace QPortico.Ssh.Tests.Fixture;
 /// </summary>
 internal sealed class ManagedHost : IAsyncDisposable
 {
+    /// <summary>
+    /// The most a test lets it send on one channel. After this much read data the client grants more, and the server
+    /// library counts wrong when a grant comes while it sends: it then stops for ever, or sends too much.
+    /// </summary>
+    internal const int MostOutput = 1_000_000;
+
     private static readonly ClaimsPrincipal _user = new(new ClaimsIdentity("test"));
 
     private readonly HostBehavior _behavior;

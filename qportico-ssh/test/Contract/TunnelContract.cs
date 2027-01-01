@@ -31,10 +31,12 @@ public abstract class TunnelContract(Subject subject) : SshContract(subject)
         );
     }
 
-    /// <summary>Both directions at once, more than all buffers on the way hold, and the end behind it.</summary>
+    /// <summary>
+    /// Both directions at once, and the end behind it. <see cref="Client.Channels.LongTransferTests"/> send more.
+    /// </summary>
     [Theory]
     [MemberData(nameof(Kinds))]
-    public async Task Much_data_arrives_whole_in_both_directions(string kind)
+    public async Task Data_arrives_whole_in_both_directions(string kind)
     {
         await using var echo = new EchoServer();
         await using var host = CreateHost();
@@ -42,7 +44,7 @@ public abstract class TunnelContract(Subject subject) : SshContract(subject)
         await using var tunnel = await OpenAsync(connection, kind, echo.Address);
         using var client = await DialAsync(tunnel, kind, echo.Address);
         var stream = client.GetStream();
-        var data = RandomNumberGenerator.GetBytes(8_000_000);
+        var data = RandomNumberGenerator.GetBytes(ManagedHost.MostOutput / 2);
         using var received = new MemoryStream();
 
         await Extensions.Together(
@@ -58,37 +60,6 @@ public abstract class TunnelContract(Subject subject) : SshContract(subject)
         {
             await stream.WriteAsync(data, CancellationToken.None);
             client.Client.Shutdown(SocketShutdown.Send);
-        }
-    }
-
-    /// <summary>Its data fills every buffer on the way.</summary>
-    [Theory]
-    [MemberData(nameof(Kinds))]
-    public async Task A_client_that_does_not_read_holds_up_no_other(string kind)
-    {
-        await using var echo = new EchoServer();
-        await using var host = CreateHost();
-        await using var connection = await ConnectAsync(host);
-        await using var tunnel = await OpenAsync(connection, kind, echo.Address);
-        using var stuck = await DialAsync(tunnel, kind, echo.Address);
-        var writing = FillAsync(stuck.GetStream());
-
-        using var client = await DialAsync(tunnel, kind, echo.Address);
-        Assert.Equal("text" + EchoServer.Goodbye, await TunnelClient.TalkAsync(client));
-
-        Assert.False(writing.IsCompleted);
-        stuck.Client.Close();
-        var end = await Record.ExceptionAsync(() => writing.Bounded());
-        Assert.True(end is IOException or ObjectDisposedException, $"{end}");
-
-        // In pieces: Windows takes a single write of any size at once while its buffer has room.
-        static async Task FillAsync(NetworkStream stream)
-        {
-            var piece = new byte[64 * 1024];
-            for (var i = 0; i < 1_000; i++)
-            {
-                await stream.WriteAsync(piece, CancellationToken.None);
-            }
         }
     }
 

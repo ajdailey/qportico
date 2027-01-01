@@ -178,20 +178,20 @@ public abstract class ProgramContract(Subject subject) : SshContract(subject)
         );
     }
 
-    /// <summary>More than any window, so the reader's progress has to reach the host.</summary>
+    /// <summary>Many packets. <see cref="Client.Channels.LongTransferTests"/> send more.</summary>
     [Fact]
     public async Task A_long_output_arrives_complete()
     {
         await using var host = CreateHost();
         await using var connection = await ConnectAsync(host);
         await using var command = await connection.StartCommandAsync(
-            "bytes 5000000",
+            $"bytes {ManagedHost.MostOutput}",
             CancellationToken.None
         );
 
         var (output, _) = await command.ReadToEndAsync();
 
-        Assert.Equal(5_000_000, output.Length);
+        Assert.Equal(ManagedHost.MostOutput, output.Length);
         Assert.True(output.Index().All(at => at.Item == (byte)at.Index));
     }
 
@@ -235,7 +235,7 @@ public abstract class ProgramContract(Subject subject) : SshContract(subject)
         command.CloseInput();
 
         var (output, _) = await reading;
-        Assert.Equal([.. input, .. "end"u8], output);
+        Assert.Equal(SHA256.HashData([.. input, .. "end"u8]), output);
     }
 
     [Fact]
