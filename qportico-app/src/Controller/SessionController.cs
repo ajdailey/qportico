@@ -287,6 +287,7 @@ internal sealed class SessionController : ISessionInput, ISessionListener
         {
             return;
         }
+        var isLogin = state is SessionConnected && State is not SessionConnected;
         State = state;
         _isStateRead = false;
         if (!state.IsLive)
@@ -306,6 +307,10 @@ internal sealed class SessionController : ISessionInput, ISessionListener
         }
         ShowMessage();
         _owner.Changed();
+        if (isLogin)
+        {
+            _owner.HasLoggedIn(_request);
+        }
     }
 
     public void Asked(SessionQuestion question)

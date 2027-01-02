@@ -1,0 +1,138 @@
+<UserControl
+  xmlns="https://github.com/avaloniaui"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:platform="using:QPortico.Ui.Platform"
+  x:Class="QPortico.Ui.Hosts.HostsPanel"
+  Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+>
+  <Grid ColumnDefinitions="*,Auto">
+    <DockPanel>
+      <DockPanel DockPanel.Dock="Top" Margin="8,8,3,8">
+        <Button
+          x:Name="AddButton"
+          DockPanel.Dock="Right"
+          Margin="8,0,0,0"
+          Padding="0"
+          Width="32"
+          VerticalAlignment="Stretch"
+          HorizontalContentAlignment="Center"
+          VerticalContentAlignment="Center"
+        >
+          <Path
+            Data="M 0,5 H 10 M 5,0 V 10"
+            Stroke="{DynamicResource SystemControlForegroundBaseHighBrush}"
+            StrokeThickness="1.5"
+          />
+        </Button>
+        <!-- The color of the toolkit is too weak for the only name that the field shows. -->
+        <TextBox
+          x:Name="SearchBox"
+          PlaceholderForeground="{DynamicResource SystemControlForegroundBaseHighBrush}"
+        >
+          <TextBox.Styles>
+            <Style Selector="TextBox:empty /template/ TextBlock#PART_Placeholder">
+              <Setter Property="Opacity" Value="0.7" />
+            </Style>
+          </TextBox.Styles>
+        </TextBox>
+      </DockPanel>
+      <platform:LiveArea x:Name="WarningArea" DockPanel.Dock="Top">
+        <Border
+          Margin="12,4,7,12"
+          Padding="8,0,0,0"
+          BorderThickness="3,0,0,0"
+          BorderBrush="{DynamicResource SystemControlErrorTextForegroundBrush}"
+        >
+          <StackPanel Spacing="8">
+            <TextBlock
+              x:Name="WarningText"
+              TextWrapping="Wrap"
+              AutomationProperties.LiveSetting="Polite"
+            />
+            <Button x:Name="CheckedButton" IsVisible="False" />
+          </StackPanel>
+        </Border>
+      </platform:LiveArea>
+      <platform:LiveArea x:Name="NoteArea" DockPanel.Dock="Top">
+        <StackPanel Margin="12,4,7,12" Spacing="12">
+          <TextBlock
+            x:Name="NoteText"
+            TextWrapping="Wrap"
+            AutomationProperties.LiveSetting="Polite"
+          />
+          <StackPanel x:Name="NoteButtons" Spacing="8" />
+        </StackPanel>
+      </platform:LiveArea>
+      <ListBox
+        x:Name="List"
+        Background="Transparent"
+        SelectionMode="Single"
+        ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+      >
+        <ListBox.Styles>
+          <Style Selector="ListBoxItem">
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="BorderThickness" Value="2" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="FocusAdorner" Value="{x:Null}" />
+          </Style>
+          <!-- The toolkit shows no focus after an arrow key. The selection looks the same without the focus. -->
+          <Style Selector="ListBoxItem:focus /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="BorderThickness" Value="2" />
+            <Setter
+              Property="BorderBrush"
+              Value="{DynamicResource SystemControlForegroundBaseHighBrush}"
+            />
+          </Style>
+          <Style Selector="TextBlock.detail">
+            <Setter Property="Opacity" Value="0.7" />
+          </Style>
+          <!-- Muted text on the selection would be too weak. -->
+          <Style Selector="ListBoxItem:selected TextBlock.detail">
+            <Setter Property="Opacity" Value="1" />
+          </Style>
+          <Style Selector="Path.arrow">
+            <Setter
+              Property="Stroke"
+              Value="{DynamicResource SystemControlForegroundBaseHighBrush}"
+            />
+          </Style>
+          <Style Selector="Ellipse.mark">
+            <Setter
+              Property="Fill"
+              Value="{DynamicResource SystemControlForegroundBaseHighBrush}"
+            />
+          </Style>
+        </ListBox.Styles>
+      </ListBox>
+    </DockPanel>
+    <!-- After the list, so that Tab gets there last. -->
+    <Thumb x:Name="Edge" Grid.Column="1" Width="5" Cursor="SizeWestEast" Focusable="True">
+      <Thumb.Styles>
+        <Style Selector="Thumb">
+          <Setter Property="FocusAdorner" Value="{x:Null}" />
+          <Setter
+            Property="BorderBrush"
+            Value="{DynamicResource SystemControlForegroundBaseLowBrush}"
+          />
+          <Setter Property="Background" Value="Transparent" />
+        </Style>
+        <Style Selector="Thumb:focus">
+          <Setter
+            Property="Background"
+            Value="{DynamicResource SystemControlForegroundBaseHighBrush}"
+          />
+        </Style>
+      </Thumb.Styles>
+      <Thumb.Template>
+        <ControlTemplate>
+          <Border
+            Background="{TemplateBinding Background}"
+            BorderThickness="0,0,1,0"
+            BorderBrush="{TemplateBinding BorderBrush}"
+          />
+        </ControlTemplate>
+      </Thumb.Template>
+    </Thumb>
+  </Grid>
+</UserControl>

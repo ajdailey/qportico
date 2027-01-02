@@ -37,6 +37,9 @@ public sealed partial class MainWindow : Window, IMainView
     private bool _closeNow;
     private SessionView? _menuOwner;
 
+    /// <summary>Whether the panel with the hosts had the focus last. A menu does not count.</summary>
+    private bool _isInHosts;
+
     static MainWindow()
     {
         HeldKey.Register();
@@ -103,7 +106,27 @@ public sealed partial class MainWindow : Window, IMainView
                 MenuBar.Open
             );
         }
-        Activated += (_, _) => FocusSession();
+        AddHandler(GotFocusEvent, (_, e) =>
+        {
+            if (e.Source is Visual focused && focused.FindAncestorOfType<Menu>(true) is null)
+            {
+                _isInHosts = HostsView.IsVisualAncestorOf(focused);
+            }
+        });
+        HostsView.Open = ShowOver;
+        HostsView.Leave = () =>
+        {
+            _isInHosts = false;
+            Tabs.Current?.FocusInput();
+        };
+        SizeChanged += (_, e) => HostsView.LimitWidth(e.NewSize.Width);
+        // Some systems do not say that a new window is active.
+        Opened += (_, _) => HostsView.Activate();
+        Activated += (_, _) =>
+        {
+            FocusSession();
+            HostsView.Activate();
+        };
         PropertyChanged += (_, change) =>
         {
             if (change.Property == IsActiveProperty)
@@ -141,6 +164,9 @@ public sealed partial class MainWindow : Window, IMainView
 
     /// <inheritdoc/>
     public ISessionView? SelectedSession => Tabs.Current;
+
+    /// <inheritdoc/>
+    public IHostsView Hosts => HostsView;
 
     /// <inheritdoc/>
     public string Toolkit { get; } =
@@ -194,6 +220,9 @@ public sealed partial class MainWindow : Window, IMainView
         Tabs.IsVisible = Tabs.Current is not null;
         EmptyText.IsVisible = !Tabs.IsVisible;
     }
+
+    /// <inheritdoc/>
+    public void SelectSession(ISessionView session) => Tabs.Select((SessionView)session);
 
     /// <inheritdoc/>
     public void SelectNeighbor(int places) => Tabs.SelectNeighbor(places);
@@ -326,7 +355,9 @@ public sealed partial class MainWindow : Window, IMainView
     private void ShowOver(Window dialog)
     {
         _busyCursor.Apply(dialog);
-        _tasks.Start("dialog", () => Modal.Open(dialog, this));
+        // A question about an edit window belongs over that one.
+        var owner = OwnedWindows.OfType<HostDialog>().LastOrDefault() ?? (Window)this;
+        _tasks.Start("dialog", () => Modal.Open(dialog, owner));
     }
 
     private ContextMenu TerminalMenu()
@@ -363,19 +394,18 @@ public sealed partial class MainWindow : Window, IMainView
         {
             // Also while the item is disabled: a shortcut never reaches the program.
             e.Handled = true;
-            if (MenuBar.IsEnabled(command))
+            if (MenuBar.IsEnabled(command) || (_isInHosts && IsForField(command)))
             {
                 Choose(command);
             }
         }
     }
 
-    /// <summary>Gives the focus back to the session, unless something else has it.</summary>
+    /// <summary>Gives the focus back to the session or the panel with the hosts, unless something else has it.</summary>
     private void FocusSession()
     {
         if (
             IsActive
-            && Tabs.Current is { } session
             && (
                 FocusManager.GetFocusedElement() is not Visual focused
                 || focused.FindAncestorOfType<Menu>(includeSelf: true) is not null
@@ -383,16 +413,42 @@ public sealed partial class MainWindow : Window, IMainView
             )
         )
         {
-            session.FocusInput();
+            if (_isInHosts && HostsView.IsVisible)
+            {
+                HostsView.FocusAgain();
+            }
+            else
+            {
+                Tabs.Current?.FocusInput();
+            }
         }
     }
 
-    /// <summary>Runs a command; with a question open, the Edit menu works on its fields.</summary>
+    private static bool IsForField(CommandId command) =>
+        command is CommandId.Copy or CommandId.Paste or CommandId.SelectAll;
+
+    /// <summary>
+    /// Runs a command. With the focus in the panel with the hosts, or with a question open, the Edit menu works on their
+    /// fields.
+    /// </summary>
     private void Choose(CommandId command)
     {
         var field = Tabs.Current?.Question?.EditField;
+        var isInHosts = _isInHosts && HostsView.IsVisible;
         switch (command)
         {
+            case CommandId.Copy when isInHosts:
+                if (HostsView.SearchSelection is { Length: > 0 } text)
+                {
+                    CopyFromDialog(text);
+                }
+                break;
+            case CommandId.Paste when isInHosts:
+                ReadClipboard(HostsView.Insert);
+                break;
+            case CommandId.SelectAll when isInHosts:
+                HostsView.SelectSearch();
+                break;
             case CommandId.Copy when field is not null:
                 field.Copy();
                 break;

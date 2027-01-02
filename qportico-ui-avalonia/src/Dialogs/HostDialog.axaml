@@ -1,0 +1,105 @@
+<Window
+  xmlns="https://github.com/avaloniaui"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:platform="using:QPortico.Ui.Platform"
+  x:Class="QPortico.Ui.Dialogs.HostDialog"
+  Icon="avares://QPortico.Ui.Avalonia/icons/qportico.ico"
+  Width="480"
+  SizeToContent="Height"
+  CanResize="False"
+  ShowInTaskbar="False"
+  WindowStartupLocation="CenterOwner"
+>
+  <Window.Styles>
+    <Style Selector="TextBlock.source">
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="Opacity" Value="0.75" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+      <Setter Property="Margin" Value="0,4,0,0" />
+    </Style>
+    <Style Selector=":is(Control).flawed">
+      <Setter
+        Property="(TemplatedControl.BorderBrush)"
+        Value="{DynamicResource SystemControlErrorTextForegroundBrush}"
+      />
+    </Style>
+  </Window.Styles>
+  <DockPanel>
+    <!-- Below the scrolled part, so that a small screen cuts neither off. -->
+    <StackPanel DockPanel.Dock="Bottom">
+      <platform:LiveArea x:Name="ErrorArea">
+        <TextBlock
+          x:Name="ErrorText"
+          TextWrapping="Wrap"
+          Foreground="{DynamicResource SystemControlErrorTextForegroundBrush}"
+          Margin="20,8,20,0"
+          AutomationProperties.LiveSetting="Assertive"
+        />
+      </platform:LiveArea>
+      <StackPanel
+        Orientation="Horizontal"
+        HorizontalAlignment="Right"
+        Spacing="8"
+        Margin="20,8,20,20"
+      >
+        <Button x:Name="SaveButton" IsDefault="True" Classes="accent" />
+        <Button x:Name="CancelButton" IsCancel="True" />
+      </StackPanel>
+    </StackPanel>
+    <ScrollViewer>
+      <StackPanel Margin="20,20,20,12" Spacing="10">
+        <Grid
+          ColumnDefinitions="Auto,*"
+          RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto"
+          RowSpacing="10"
+          ColumnSpacing="12"
+        >
+          <Label x:Name="NameLabel" Target="NameBox" Margin="0,6" VerticalAlignment="Top" />
+          <TextBox x:Name="NameBox" Grid.Column="1" />
+          <Label
+            x:Name="GroupLabel"
+            Grid.Row="1"
+            Target="GroupBox"
+            Margin="0,6"
+            VerticalAlignment="Top"
+          />
+          <ComboBox x:Name="GroupBox" Grid.Row="1" Grid.Column="1" HorizontalAlignment="Stretch" />
+          <CheckBox x:Name="FavoriteBox" Grid.Row="2" Grid.Column="1" />
+          <Label
+            x:Name="AddressLabel"
+            Grid.Row="3"
+            Target="AddressBox"
+            Margin="0,6"
+            VerticalAlignment="Top"
+          />
+          <StackPanel x:Name="AddressArea" Grid.Row="3" Grid.Column="1">
+            <TextBox x:Name="AddressBox" />
+            <TextBlock x:Name="AddressSource" Classes="source" />
+          </StackPanel>
+          <Label
+            x:Name="UserLabel"
+            Grid.Row="4"
+            Target="UserBox"
+            Margin="0,6"
+            VerticalAlignment="Top"
+          />
+          <StackPanel Grid.Row="4" Grid.Column="1">
+            <TextBox x:Name="UserBox" />
+            <TextBlock x:Name="UserSource" Classes="source" />
+          </StackPanel>
+          <Label
+            x:Name="PortLabel"
+            Grid.Row="5"
+            Target="PortBox"
+            Margin="0,6"
+            VerticalAlignment="Top"
+          />
+          <StackPanel Grid.Row="5" Grid.Column="1">
+            <TextBox x:Name="PortBox" Width="100" HorizontalAlignment="Left" />
+            <TextBlock x:Name="PortSource" Classes="source" />
+          </StackPanel>
+        </Grid>
+      </StackPanel>
+    </ScrollViewer>
+  </DockPanel>
+</Window>

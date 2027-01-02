@@ -116,9 +116,94 @@ future quantum computers. When the host offers no such method, QPortico connects
 and shows a warning. It also warns when the connection uses weak algorithms. To hide a
 warning, select **View > Dismiss Message**.
 
+## Keep a list of your hosts
+
+The panel at the left of the window shows your hosts:
+
+| Group | Hosts |
+|---|---|
+| **Favorites** | The hosts you marked as a favorite. They stay in their own group too |
+| Your groups, **No group** | The hosts you saved |
+| **From ~/.ssh/config** | The names of the `Host` lines of your SSH configuration file, without those with a pattern |
+| **Recent** | The hosts of your last 20 logins |
+
+Each saved host has its address below the name. A dot and a number show its connected sessions. To show or hide the
+panel, select **View > Hosts Panel**. To change its width, drag its right edge, or press `Tab` until the edge shows a bar
+and then `Left` or `Right`.
+
+### Find a host and connect
+
+1. Select **File > Open Saved Host...**.
+2. Type parts of the name, the address, the user or the group. A host has to contain each word you type.
+3. Press `Enter` to connect to the first host, or select one and press `Enter` or double-click it.
+
+Each time opens a new tab. To return to an open session, right-click the host and select **Go to Session**.
+
+### Save a host
+
+1. Select the **+** button and then **New Host...**.
+2. Enter a name and the host.
+3. Enter a user and a port only if this host needs its own. The line below each field says which value counts while the
+   field is empty, and where it comes from.
+4. Select **Save**.
+
+To start from a host that you have already used, right-click it under **Recent** and select **Save...**. To start from a
+name in your SSH configuration file, right-click it and select **Copy to Saved Hosts...**.
+
+A name can't contain what looks like an address with a user or port, such as `ann@db` or `db:22`. QPortico does not save
+passwords, and it refuses a user name with a colon, because that can hold one.
+
+### Share settings in a group
+
+A group gives its user and port to each of its hosts that has none of its own.
+
+1. Select the **+** button and then **New Group...**.
+2. Enter a name, and the user and the port that the hosts share.
+3. Right-click a host, select **Move to Group** and select the group.
+
+If you delete a group, its hosts stay and keep these settings as their own.
+
+### Know which setting counts
+
+The first of these that has a user or a port gives it:
+
+1. What you typed, on the command line or under **File > Connect**
+2. The saved host
+3. Its group
+4. `~/.ssh/config`
+5. The SSH configuration file of the computer
+6. Your user name on this computer, and port 22
+
+All other settings, such as jump hosts and key files, come from your SSH configuration file. Its `Host` lines apply to the
+address of the saved host.
+
+If you change a host while it has a session, a message in the tab says that the change applies when you connect again.
+
+### Forget the recent hosts
+
+- To clear the list, right-click **Recent** and select **Clear**.
+- To keep no list, clear **File > Preferences... > Remember the hosts of the last logins**. QPortico then deletes the file with the
+  list.
+
+Anyone who sees the window or can read your files learns which hosts you used, and when.
+
+### Resolve a problem with the list
+
+| Problem | What to do |
+|---|---|
+| The panel says that QPortico cannot use the file with your hosts | QPortico changes nothing in the file. Correct it and select **Try Again**, or restore it from a backup. To begin without it, select **Start a New List**: the old file stays in the [settings folder](#settings-folder) under another name |
+| A warning says that other accounts can change the file with your hosts, or may have changed it | Your hosts still work. Check their addresses: someone could send you to another computer. Then select **I Checked the Addresses**. If others can still change the file, the warning returns when it changes and when you start QPortico again |
+| Other accounts can still change the file | Save a change to any host or group. QPortico then writes the file so that only your account can change it. On a drive without access rights, such as a FAT memory stick, this has no effect: choose another [settings folder](#settings-folder) |
+| QPortico refuses a name | Names such as `user:password@host` can hold a password, and the list is not a safe place for it. Enter another name |
+| A host or group shows **(no name)** | Its name is missing or can't be used. Right-click it, select **Edit...** and enter a name |
+| A newer version wrote the file | Use that version. This one does not change the file |
+| A host is **Damaged** | Right-click it and select **Edit...**. Correct the marked fields and save |
+| A host **Needs a newer version of QPortico** | Use that version for this host |
+| QPortico says that another window has changed the entry | To keep the other change, select **Cancel** in both windows. To keep yours, select **Replace** |
+
 ## Work with sessions
 
-- A tab shows the title the program sets, or the user and host. Point at the tab
+- A tab shows the title the program sets, the name of the saved host, or the user and host. Point at the tab
   to see both.
 - An orange dot marks a tab that is not selected and rang the bell, has a
   question or has ended.
@@ -370,6 +455,7 @@ Two preferences limit the tunnels of your SSH configuration file. To change one,
 
 | Preference | Choices |
 |---|---|
+| **Remember the hosts of the last logins** | On or off. See [Forget the recent hosts](#forget-the-recent-hosts) |
 | **Most connections of a tunnel** | 8 to 1024 at a time. The default is 256. Each connection can take 2 MB of memory |
 | **Time for a SOCKS request** | 5 to 300 seconds. A program has this time to tell a SOCKS tunnel where to connect. The default is 30 |
 
@@ -458,12 +544,14 @@ with a letter or the comma need `Shift`.
 | Command | Windows and Linux | macOS |
 |---|---|---|
 | Connect | `Ctrl+Shift+N` | `Cmd+N` |
+| Open Saved Host | `Ctrl+Shift+O` | `Cmd+O` |
 | Close Tab | `Ctrl+Shift+W` | `Cmd+W` |
 | Preferences | `Ctrl+Shift+,` | `Cmd+,` |
 | Exit | `Ctrl+Shift+Q` | `Cmd+Q` (Quit) |
 | Copy | `Ctrl+Shift+C` | `Cmd+C` |
 | Paste | `Ctrl+Shift+V` | `Cmd+V` |
 | Select All | `Ctrl+Shift+A` | `Cmd+A` |
+| Hosts Panel | `Ctrl+Shift+B` | `Cmd+B` |
 | Zoom In | `Ctrl+=`, `Ctrl++`, `Ctrl`+keypad `+` | `Cmd+=`, `Cmd++`, `Cmd`+keypad `+` |
 | Zoom Out | `Ctrl+-`, `Ctrl`+keypad `-` | `Cmd+-`, `Cmd`+keypad `-` |
 | Reset Zoom | `Ctrl+0` | `Cmd+0` |
@@ -476,6 +564,20 @@ On Windows and Linux, `Alt` with a letter goes to the program in the terminal. T
 open a menu from the keyboard, press and release the left `Alt` key alone, then
 press the underlined letter. `Escape` or `Alt` returns to the terminal. While a menu
 is open, a letter selects its command, and no key goes to the terminal.
+
+In the panel with the hosts:
+
+| Key | Effect |
+|---|---|
+| `Down`, `Up` | Move to the list and through it |
+| `Enter` | Connect, or open or close a group |
+| `Left`, `Right` | Close or open a group. `Left` on a host goes to its group |
+| `F2`, `Delete` | Edit or delete |
+| `Left`, `Right` on the right edge | Change the width |
+| `Shift+F10` | Open the menu |
+| `Escape` | Return to the search, clear it, and then return to the terminal |
+
+A letter you type in the list goes to the search, not to the host.
 
 ### Use Option as Alt on macOS
 
@@ -555,6 +657,9 @@ The folder holds:
 |---|---|
 | `qportico.conf` | Settings, written the first time you change one |
 | `qportico.conf.<time>.invalid` | A settings file that QPortico could not read, or that a newer version wrote. You can delete it |
+| `hosts.json` | Your saved hosts and groups |
+| `hosts.json.<time>.invalid` | A damaged list, renamed by **Start a New List** |
+| `recent.json` | The hosts of your last 20 logins |
 | `settings.lock` | Empty. QPortico locks it while it saves, so that several QPortico windows keep each other's changes |
 | `logs` | Debug log files and crash files |
 

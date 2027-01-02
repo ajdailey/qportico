@@ -6,6 +6,9 @@ public enum CommandId
     /// <summary>Asks for a host and opens a session.</summary>
     Connect,
 
+    /// <summary>Shows the saved hosts, ready for a search.</summary>
+    OpenSavedHost,
+
     /// <summary>Connects the ended session again.</summary>
     ConnectAgain,
 
@@ -35,6 +38,9 @@ public enum CommandId
 
     /// <summary>Ends what a program turned on in the terminal and did not turn off.</summary>
     ResetTerminal,
+
+    /// <summary>Shows or hides the panel with the hosts.</summary>
+    HostsPanel,
 
     /// <summary>Follows the system's light or dark mode.</summary>
     ThemeSystem,

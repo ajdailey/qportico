@@ -1,6 +1,7 @@
 <Window
   xmlns="https://github.com/avaloniaui"
   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:hosts="using:QPortico.Ui.Hosts"
   xmlns:session="using:QPortico.Ui.Session"
   x:Class="QPortico.Ui.MainWindow"
   Icon="avares://QPortico.Ui.Avalonia/icons/qportico.ico"
@@ -38,6 +39,7 @@
         />
       </DockPanel>
     </Border>
+    <hosts:HostsPanel x:Name="HostsView" DockPanel.Dock="Left" />
     <Panel>
       <TextBlock
         x:Name="EmptyText"

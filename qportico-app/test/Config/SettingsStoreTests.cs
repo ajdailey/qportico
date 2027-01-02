@@ -57,6 +57,34 @@ public sealed class SettingsStoreTests : IDisposable
     }
 
     [Fact]
+    public async Task The_look_of_the_panel_with_the_hosts_survives_a_restart()
+    {
+        var look = new HostPanelSettings
+        {
+            IsShown = false,
+            Width = 300,
+            Closed = default(ClosedGroups).With(":recent", true).With("aaaaaaaaaaaaaaaa", true),
+            KeepsRecent = false,
+        };
+
+        Assert.True(await Create().UpdateAsync(settings => settings with { Hosts = look }));
+
+        Assert.Equal(look, Create().Load().Hosts);
+    }
+
+    [Theory]
+    [InlineData("hosts.width=179")]
+    [InlineData("hosts.width=481")]
+    [InlineData("hosts.closed=:none,:other")]
+    [InlineData("hosts.closed=a b")]
+    public void A_damaged_look_of_the_panel_gives_the_default(string line)
+    {
+        Write($"version=1\n{line}\nhosts.panel=false\n");
+
+        Assert.Equal(new HostPanelSettings { IsShown = false }, Create().Load().Hosts);
+    }
+
+    [Fact]
     public async Task The_left_Option_key_types_until_the_file_says_Alt()
     {
         Assert.False(Create().Load().LeftOptionAsAlt);

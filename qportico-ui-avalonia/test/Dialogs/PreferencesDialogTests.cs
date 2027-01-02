@@ -39,6 +39,8 @@ public sealed class PreferencesDialogTests
         Box(dialog, "SocksBox").SelectedItem = "60 seconds";
         Check(dialog, "PicturesBox").IsChecked = false;
         Check(dialog, "PreviewBox").IsChecked = true;
+        Assert.True(Check(dialog, "RecentBox").IsChecked);
+        Check(dialog, "RecentBox").IsChecked = false;
         Check(dialog, "DebugBox").IsChecked = true;
         Ok(dialog);
 
@@ -51,6 +53,7 @@ public sealed class PreferencesDialogTests
                 Pictures: false,
                 LeftOptionAsAlt: false,
                 PreviewIcon: true,
+                RecentHosts: false,
                 new TunnelSettings(64, 60),
                 DebugLogFile: true
             ),

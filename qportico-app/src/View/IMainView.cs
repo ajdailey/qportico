@@ -32,6 +32,9 @@ public interface IMainView
     /// <summary>The selected tab, or null without one.</summary>
     ISessionView? SelectedSession { get; }
 
+    /// <summary>The panel with the hosts.</summary>
+    IHostsView Hosts { get; }
+
     /// <summary>The UI toolkit's name and version, for the About dialog.</summary>
     string Toolkit { get; }
 
@@ -66,6 +69,10 @@ public interface IMainView
     /// <summary>Removes a tab.</summary>
     /// <param name="session">The tab.</param>
     void RemoveSession(ISessionView session);
+
+    /// <summary>Selects a tab, which gets the focus.</summary>
+    /// <param name="session">The tab.</param>
+    void SelectSession(ISessionView session);
 
     /// <summary>Selects the tab some places further, going around at the end.</summary>
     /// <param name="places">1 for the next, -1 for the previous.</param>

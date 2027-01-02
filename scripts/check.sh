@@ -35,9 +35,10 @@ fi
 dotnet test qportico-launcher/test/QPortico.Launcher.Tests.csproj --no-build -c Release \
     --filter "FullyQualifiedName~ArchitectureTests|FullyQualifiedName~Rules"
 rm -rf dist/coverage
+# The XAML compiler gives the class of a template a name with control characters, which the report cannot hold.
 dotnet test QPortico.slnx --no-build -c Release \
     --filter "FullyQualifiedName!~Launcher.Tests|(FullyQualifiedName!~ArchitectureTests&FullyQualifiedName!~Rules)" \
-    --collect "XPlat Code Coverage" --results-directory dist/coverage/raw
+    --collect "XPlat Code Coverage;Exclude=[*]*_____*" --results-directory dist/coverage/raw
 dotnet reportgenerator "-reports:dist/coverage/raw/*/coverage.cobertura.xml" \
     -targetdir:dist/coverage "-reporttypes:Html;Cobertura" \
     "-assemblyfilters:+QPortico.*;+qportico;-*.Tests"

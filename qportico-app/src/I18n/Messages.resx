@@ -207,6 +207,9 @@ For the options, run: qportico --help</value>
   <data name="CommandConnect" xml:space="preserve">
     <value>_Connect...</value>
   </data>
+  <data name="CommandOpenSavedHost" xml:space="preserve">
+    <value>_Open Saved Host...</value>
+  </data>
   <data name="CommandConnectAgain" xml:space="preserve">
     <value>Connect _Again</value>
   </data>
@@ -221,6 +224,9 @@ For the options, run: qportico --help</value>
   </data>
   <data name="CommandSelectAll" xml:space="preserve">
     <value>Select _All</value>
+  </data>
+  <data name="CommandHostsPanel" xml:space="preserve">
+    <value>Ho_sts Panel</value>
   </data>
   <data name="CommandZoomIn" xml:space="preserve">
     <value>Zoom _In</value>
@@ -533,6 +539,282 @@ Correct a misspelled keyword. For the other lines, write the settings of this ho
   </data>
   <data name="SessionHostChanged" xml:space="preserve">
     <value>The settings of this host have changed. They apply when you connect again.</value>
+  </data>
+  <data name="HostMenuConnect" xml:space="preserve">
+    <value>_Connect</value>
+  </data>
+  <data name="HostMenuGoToSession" xml:space="preserve">
+    <value>Go to _Session</value>
+  </data>
+  <data name="HostMenuEdit" xml:space="preserve">
+    <value>_Edit...</value>
+  </data>
+  <data name="HostMenuDuplicate" xml:space="preserve">
+    <value>D_uplicate...</value>
+  </data>
+  <data name="HostMenuFavorite" xml:space="preserve">
+    <value>_Favorite</value>
+  </data>
+  <data name="HostMenuMove" xml:space="preserve">
+    <value>_Move to Group</value>
+  </data>
+  <data name="HostMenuCopyAddress" xml:space="preserve">
+    <value>Copy _Address</value>
+  </data>
+  <data name="HostMenuDelete" xml:space="preserve">
+    <value>_Delete...</value>
+  </data>
+  <data name="HostMenuNewHost" xml:space="preserve">
+    <value>New _Host...</value>
+  </data>
+  <data name="HostMenuNewGroup" xml:space="preserve">
+    <value>_New Group...</value>
+  </data>
+  <data name="HostMenuSave" xml:space="preserve">
+    <value>_Save...</value>
+  </data>
+  <data name="HostMenuCopyToSaved" xml:space="preserve">
+    <value>Copy to _Saved Hosts...</value>
+  </data>
+  <data name="HostMenuClearRecent" xml:space="preserve">
+    <value>C_lear</value>
+  </data>
+  <data name="HostGroupFavorites" xml:space="preserve">
+    <value>Favorites</value>
+  </data>
+  <data name="HostGroupNone" xml:space="preserve">
+    <value>No group</value>
+  </data>
+  <data name="HostGroupConfig" xml:space="preserve">
+    <value>From ~/.ssh/config</value>
+  </data>
+  <data name="HostGroupRecent" xml:space="preserve">
+    <value>Recent</value>
+  </data>
+  <data name="HostNoName" xml:space="preserve">
+    <value>(no name)</value>
+  </data>
+  <data name="HostIsDamaged" xml:space="preserve">
+    <value>Damaged: edit it to correct it</value>
+  </data>
+  <data name="HostNeedsNewer" xml:space="preserve">
+    <value>Needs a newer version of QPortico</value>
+  </data>
+  <data name="HostConfigUnusable" xml:space="preserve">
+    <value>Cannot be used: {0}. For the reason, see Help &gt; Show Log.</value>
+  </data>
+  <data name="HostSpokenOpen" xml:space="preserve">
+    <value>{0}, {1}, open</value>
+  </data>
+  <data name="HostSpokenClosed" xml:space="preserve">
+    <value>{0}, {1}, closed</value>
+  </data>
+  <data name="HostSpokenSession" xml:space="preserve">
+    <value>connected, 1 session</value>
+  </data>
+  <data name="HostSpokenSessions" xml:space="preserve">
+    <value>connected, {0} sessions</value>
+  </data>
+  <data name="HostSpokenGroup" xml:space="preserve">
+    <value>group {0}</value>
+  </data>
+  <data name="HostsSearch" xml:space="preserve">
+    <value>Search hosts</value>
+  </data>
+  <data name="HostsList" xml:space="preserve">
+    <value>Hosts</value>
+  </data>
+  <data name="HostsAdd" xml:space="preserve">
+    <value>New host or group</value>
+  </data>
+  <data name="HostsEmpty" xml:space="preserve">
+    <value>Your saved hosts show here.</value>
+  </data>
+  <data name="HostsNothingFound" xml:space="preserve">
+    <value>No host has these words.</value>
+  </data>
+  <data name="HostsDamaged" xml:space="preserve">
+    <value>QPortico cannot use the file with your hosts and does not change it. For the reason, see Help &gt; Show Log.
+{0}</value>
+  </data>
+  <data name="HostsNewer" xml:space="preserve">
+    <value>A newer version of QPortico wrote the file with your hosts. This version neither uses nor changes it.
+{0}</value>
+  </data>
+  <data name="HostsOtherWriters" xml:space="preserve">
+    <value>Other accounts can change this file with your hosts. Check the addresses and the permissions:
+{0}</value>
+  </data>
+  <data name="HostsWritersUnknown" xml:space="preserve">
+    <value>QPortico cannot tell whether other accounts can change this file with your hosts. Check the addresses and the permissions:
+{0}</value>
+  </data>
+  <data name="HostsWritersBefore" xml:space="preserve">
+    <value>Other accounts may have changed this file with your hosts. Only your account can change it now. Check the addresses:
+{0}</value>
+  </data>
+  <data name="ButtonHostsChecked" xml:space="preserve">
+    <value>I Checked the Addresses</value>
+  </data>
+  <data name="HostsWidth" xml:space="preserve">
+    <value>Width of the hosts panel</value>
+  </data>
+  <data name="HostsWidthHelp" xml:space="preserve">
+    <value>To change the width, press the Left or Right arrow key.</value>
+  </data>
+  <data name="ButtonTryAgain" xml:space="preserve">
+    <value>_Try Again</value>
+  </data>
+  <data name="ButtonStartNew" xml:space="preserve">
+    <value>Start a _New List</value>
+  </data>
+  <data name="HostNewTitle" xml:space="preserve">
+    <value>New Host</value>
+  </data>
+  <data name="HostEditTitle" xml:space="preserve">
+    <value>Edit Host: {0}</value>
+  </data>
+  <data name="HostEditGroupTitle" xml:space="preserve">
+    <value>Edit Group: {0}</value>
+  </data>
+  <data name="HostNewGroupTitle" xml:space="preserve">
+    <value>New Group</value>
+  </data>
+  <data name="HostFieldName" xml:space="preserve">
+    <value>_Name:</value>
+  </data>
+  <data name="HostFieldAddress" xml:space="preserve">
+    <value>_Host:</value>
+  </data>
+  <data name="HostFieldGroup" xml:space="preserve">
+    <value>_Group:</value>
+  </data>
+  <data name="HostFieldFavorite" xml:space="preserve">
+    <value>_Favorite</value>
+  </data>
+  <data name="HostFieldUser" xml:space="preserve">
+    <value>_User:</value>
+  </data>
+  <data name="HostFieldPort" xml:space="preserve">
+    <value>_Port:</value>
+  </data>
+  <data name="ButtonSave" xml:space="preserve">
+    <value>_Save</value>
+  </data>
+  <data name="HostSourceReading" xml:space="preserve">
+    <value>Reading the SSH configuration file</value>
+  </data>
+  <data name="HostSourceEmpty" xml:space="preserve">
+    <value>Empty: {0}</value>
+  </data>
+  <data name="HostSourceReplaces" xml:space="preserve">
+    <value>Replaces {0}</value>
+  </data>
+  <data name="HostSourceOfGroup" xml:space="preserve">
+    <value>Empty: the SSH configuration file or the default decides for each host</value>
+  </data>
+  <data name="HostSourceFailed" xml:space="preserve">
+    <value>The SSH configuration cannot be used: {0}</value>
+  </data>
+  <data name="HostSourceAddress" xml:space="preserve">
+    <value>The SSH configuration connects to {0}</value>
+  </data>
+  <data name="HostFromGroup" xml:space="preserve">
+    <value>{0}, from the group {1}</value>
+  </data>
+  <data name="HostFromConfig" xml:space="preserve">
+    <value>{0}, from {1}</value>
+  </data>
+  <data name="HostFromDefault" xml:space="preserve">
+    <value>{0}, the default</value>
+  </data>
+  <data name="HostNameBlank" xml:space="preserve">
+    <value>Enter a name.</value>
+  </data>
+  <data name="HostNameTooLong" xml:space="preserve">
+    <value>Enter a name of at most 100 characters.</value>
+  </data>
+  <data name="HostNameHidden" xml:space="preserve">
+    <value>The name has characters that do not show. Delete the name and type it again.</value>
+  </data>
+  <data name="HostNameLikeLogin" xml:space="preserve">
+    <value>The name has the form user:password@host. QPortico does not save it, because the list is no safe place for a password. Enter another name.</value>
+  </data>
+  <data name="HostNameLikeAddress" xml:space="preserve">
+    <value>The name looks like an address with a user or port, or like an option. Use a name without @, without a colon and a number, and without a dash in front.</value>
+  </data>
+  <data name="HostNameTaken" xml:space="preserve">
+    <value>This name is taken. Enter another one.</value>
+  </data>
+  <data name="HostAddressBad" xml:space="preserve">
+    <value>Enter an address, for example host.example. The user and the port have fields of their own.</value>
+  </data>
+  <data name="HostUserBad" xml:space="preserve">
+    <value>The user name has a control character or is longer than 255 characters. Delete the name and type it again.</value>
+  </data>
+  <data name="HostUserColon" xml:space="preserve">
+    <value>QPortico does not save a user name with a colon, because it can hold a password. Leave the field empty and write the name into ~/.ssh/config.</value>
+  </data>
+  <data name="HostFieldsDamaged" xml:space="preserve">
+    <value>The entry in the file is damaged. Correct the marked fields and save.</value>
+  </data>
+  <data name="HostNameRemoved" xml:space="preserve">
+    <value>The name in the file has the form user:password@host, so it does not show here. Enter another name and save: this removes it from the file.</value>
+  </data>
+  <data name="HostGroupNeeded" xml:space="preserve">
+    <value>The group of this host is missing or damaged. Choose a group, or No group.</value>
+  </data>
+  <data name="HostSaveFailed" xml:space="preserve">
+    <value>Cannot save the hosts. Another program can hold the file. Try again. For the reason, see Help &gt; Show Log.</value>
+  </data>
+  <data name="HostSaveUnusable" xml:space="preserve">
+    <value>The file with your hosts cannot be used, so nothing is saved. The list of hosts says what to do.</value>
+  </data>
+  <data name="HostSaveFull" xml:space="preserve">
+    <value>The list is full. Delete hosts or groups you no longer need.</value>
+  </data>
+  <data name="HostSaveGroupGone" xml:space="preserve">
+    <value>The group is not in the list any more. Choose another one.</value>
+  </data>
+  <data name="HostSaveChanged" xml:space="preserve">
+    <value>Another window of QPortico has changed this entry meanwhile. Nothing is saved.</value>
+  </data>
+  <data name="HostReplaceTitle" xml:space="preserve">
+    <value>Replace the other change?</value>
+  </data>
+  <data name="HostReplaceText" xml:space="preserve">
+    <value>Another window of QPortico has changed or deleted {0} while you edited it. Replace that change with yours?</value>
+  </data>
+  <data name="ButtonReplace" xml:space="preserve">
+    <value>_Replace</value>
+  </data>
+  <data name="HostDeleteTitle" xml:space="preserve">
+    <value>Delete?</value>
+  </data>
+  <data name="HostDeleteText" xml:space="preserve">
+    <value>Delete {0} from your list? Its open sessions stay.</value>
+  </data>
+  <data name="HostDeleteGroupText" xml:space="preserve">
+    <value>Delete the group {0}? Its hosts stay ({1}) and get its settings as their own.</value>
+  </data>
+  <data name="HostDeleteDamagedGroupText" xml:space="preserve">
+    <value>Delete the group {0}? It is damaged, so its hosts ({1}) do not connect until you choose another group for them.</value>
+  </data>
+  <data name="ButtonDelete" xml:space="preserve">
+    <value>_Delete</value>
+  </data>
+  <data name="HostStartNewTitle" xml:space="preserve">
+    <value>Start a new list?</value>
+  </data>
+  <data name="HostStartNewText" xml:space="preserve">
+    <value>QPortico gives the damaged file another name in the same folder and starts an empty list. Your hosts do not show until you repair that file.
+{0}</value>
+  </data>
+  <data name="ButtonStartNewNow" xml:space="preserve">
+    <value>_Start</value>
+  </data>
+  <data name="NoticeRecentNotSaved" xml:space="preserve">
+    <value>Cannot change the list of recent hosts. For the reason, see Help &gt; Show Log.</value>
   </data>
   <data name="CommandNeedsShell" xml:space="preserve">
     <value>QPortico did not connect to {0}. The ProxyCommand for it has a sign for a shell, such as | or $, and QPortico starts programs without one. Remove the sign or, on Linux and macOS, put the command between the quotation marks of sh -c '...':
@@ -1153,6 +1435,9 @@ Known:
   </data>
   <data name="PreferencesPreviewIcon" xml:space="preserve">
     <value>Show only the _icon in taskbar previews</value>
+  </data>
+  <data name="PreferencesRecentHosts" xml:space="preserve">
+    <value>_Remember the hosts of the last logins</value>
   </data>
   <data name="PreferencesConnections" xml:space="preserve">
     <value>_Most connections of a tunnel</value>

@@ -86,12 +86,16 @@ whole delay once it runs.
 | `font.family` | A fixed-width font, at most 128 characters; empty for the platform's | Empty |
 | `font.size` | 4 to 72 points; 0 for the platform's | `0` |
 | `font.zoom` | 4 to 72 points, set by the zoom commands in place of `font.size`; 0 for none | `0` |
+| `hosts.panel` | `true`, `false`: show the panel with the hosts | `true` |
+| `hosts.width` | 180 to 480: its width | `260` |
+| `hosts.closed` | The closed groups: ids, and `:favorites`, `:none`, `:config` or `:recent` | Empty |
+| `hosts.recent` | `true`, `false`: remember the hosts of the last logins | `true` |
 | `log.file` | `true`, `false` | `false` |
 | `taskbar.icon-only` | `true`, `false`: on Windows, the previews of the taskbar show the icon in place of the window. Other systems ignore it | `false` |
 | `tunnel.connections` | 8 to 1024: the most connections of a tunnel at a time | `256` |
 | `tunnel.socks.seconds` | 5 to 300: the time a SOCKS client has for its request | `30` |
 
-`PreferencesController` changes these keys through the Preferences dialog, except `config.*`, `commands.allowed` and
+`PreferencesController` changes these keys through the Preferences dialog, except `config.*`, `commands.allowed`, the other `hosts.*` and
 `font.zoom`, which it clears for a new size. It applies only what the user changed in the dialog. An edit of the file
 counts at the next start.
 

@@ -1,6 +1,7 @@
 using Microsoft.Extensions.Logging;
 using QPortico.App.Config;
 using QPortico.App.Connection;
+using QPortico.App.Hosts;
 using QPortico.App.Tests.Session;
 using QPortico.Core.Concurrency;
 using QPortico.Core.Config;
@@ -17,7 +18,8 @@ internal sealed class Services : IDisposable
 
     /// <summary>Creates the services.</summary>
     /// <param name="os">What the controllers see; the running system by default.</param>
-    internal Services(OsTraits? os = null)
+    /// <param name="hostsOs">What the list of hosts sees; the running system by default.</param>
+    internal Services(OsTraits? os = null, OsTraits? hostsOs = null)
     {
         var names = new SecretNames();
         var recent = new RecentLog();
@@ -25,6 +27,12 @@ internal sealed class Services : IDisposable
         _logs = new LogHub(TextWriter.Null, LogLevel.Warning, recent, file, names);
         Settings = _folder.File("settings");
         Config = new MockConfigFiles(Home);
+        var hosts = new HostStore(
+            Settings,
+            hostsOs ?? OsTraits.Current,
+            _logs.CreateLogger<HostStore>(),
+            names
+        );
         App = new AppServices(
 #pragma warning disable CA2000 // Dispose of this class disposes the workers.
             new Workers(_logs.CreateLogger<Workers>()),
@@ -33,6 +41,8 @@ internal sealed class Services : IDisposable
             Ui.Activity,
             new SettingsLocation(Settings, SettingsMode.Requested),
             new SettingsStore(Settings, OsTraits.Current, _logs.CreateLogger<SettingsStore>()),
+            hosts,
+            new RecentStore(Settings, OsTraits.Current, _logs.CreateLogger<RecentStore>(), names),
             recent,
             file,
             _logs,
@@ -41,6 +51,7 @@ internal sealed class Services : IDisposable
             {
                 ComputerFolder = MockConfigFiles.Computer,
                 ConfigFiles = _ => Config,
+                SavedHosts = id => SavedTarget.Find(hosts.Current.List, id),
             },
             os ?? OsTraits.Current
         );

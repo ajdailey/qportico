@@ -108,6 +108,7 @@ internal sealed partial class PreferencesDialog : Window, IPreferencesView
         OptionBox.IsVisible = os.HasCommandKey;
         Check(PreviewBox, UiText.PreferencesPreviewIcon, current.PreviewIcon);
         PreviewBox.IsVisible = os.WindowPreview == WindowPreview.Taskbar;
+        Check(RecentBox, UiText.PreferencesRecentHosts, current.RecentHosts);
         Check(DebugBox, UiText.PreferencesDebugLog, current.DebugLogFile);
         TunnelHint.Text = Messages.Get(UiText.PreferencesTunnelHint);
         AutomationProperties.SetHelpText(ConnectionsBox, TunnelHint.Text);
@@ -144,6 +145,7 @@ internal sealed partial class PreferencesDialog : Window, IPreferencesView
             Pictures = PicturesBox.IsChecked == true,
             LeftOptionAsAlt = OptionBox.IsChecked == true,
             PreviewIcon = PreviewBox.IsChecked == true,
+            RecentHosts = RecentBox.IsChecked == true,
             Tunnel = new TunnelSettings(_most(), _socks()),
             DebugLogFile = DebugBox.IsChecked == true,
         };

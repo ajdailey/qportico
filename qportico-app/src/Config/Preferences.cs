@@ -8,6 +8,7 @@ namespace QPortico.App.Config;
 /// <param name="Pictures">Show the pictures that programs send.</param>
 /// <param name="LeftOptionAsAlt">The left Option key works as Alt in terminals, on macOS.</param>
 /// <param name="PreviewIcon">The previews of the taskbar show the icon alone, on Windows.</param>
+/// <param name="RecentHosts">Remember the hosts of the last logins.</param>
 /// <param name="Tunnel">The limits of a tunnel.</param>
 /// <param name="DebugLogFile">Write the debug log file.</param>
 public sealed record Preferences(
@@ -18,6 +19,7 @@ public sealed record Preferences(
     bool Pictures,
     bool LeftOptionAsAlt,
     bool PreviewIcon,
+    bool RecentHosts,
     TunnelSettings Tunnel,
     bool DebugLogFile
 )
@@ -33,6 +35,7 @@ public sealed record Preferences(
             settings.Pictures,
             settings.LeftOptionAsAlt,
             settings.PreviewIcon,
+            settings.Hosts.KeepsRecent,
             settings.Tunnel,
             settings.DebugLogFile
         );

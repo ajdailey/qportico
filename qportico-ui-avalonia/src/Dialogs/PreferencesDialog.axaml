@@ -53,6 +53,7 @@
         <CheckBox x:Name="PicturesBox" />
         <CheckBox x:Name="OptionBox" />
         <CheckBox x:Name="PreviewBox" />
+        <CheckBox x:Name="RecentBox" />
         <DockPanel Margin="0,8,0,0">
           <ComboBox x:Name="ConnectionsBox" DockPanel.Dock="Right" MinWidth="200" />
           <Label x:Name="ConnectionsLabel" VerticalAlignment="Center" Padding="0" />

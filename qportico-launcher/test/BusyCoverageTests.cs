@@ -69,6 +69,26 @@ public sealed class BusyCoverageTests
             "App.Controller.PictureExport#Run",
             _busyWork
         ),
+        // Changes the saved hosts.
+        ["App.Controller.HostChanges#Save"] = new(
+            Shows.Busy,
+            "App.Controller.HostChanges#Save",
+            _busyTask
+        ),
+        ["App.Controller.HostChanges#StartNew"] = new(
+            Shows.Busy,
+            "App.Controller.HostChanges#StartNew",
+            _busyTask
+        ),
+        ["App.Controller.HostEditController#Save"] = new(
+            Shows.Busy,
+            "App.Controller.HostEditController#Save",
+            _busyTask
+        ),
+        // The recent hosts.
+        ["App.Controller.HostChanges#Update"] = _upkeep,
+        // Reads the files behind the panel again. The edit window says below its fields that it reads.
+        ["App.Controller.LatestRead`1#Ask"] = _upkeep,
         // The list of fonts says that it is being read.
         ["App.Controller.FontList#Fill"] = new(
             Shows.OwnProgress,

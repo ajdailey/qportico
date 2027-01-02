@@ -12,6 +12,7 @@ public static class MenuTable
             UiText.MenuFile,
             [
                 new MenuCommand(CommandId.Connect, UiText.CommandConnect),
+                new MenuCommand(CommandId.OpenSavedHost, UiText.CommandOpenSavedHost),
                 new MenuCommand(CommandId.ConnectAgain, UiText.CommandConnectAgain),
                 new MenuSeparator(),
                 new MenuCommand(CommandId.CloseTab, UiText.CommandCloseTab),
@@ -37,6 +38,8 @@ public static class MenuTable
         new(
             UiText.MenuView,
             [
+                new MenuCommand(CommandId.HostsPanel, UiText.CommandHostsPanel, MenuMark.Check),
+                new MenuSeparator(),
                 new MenuGroup(
                     UiText.MenuTheme,
                     [

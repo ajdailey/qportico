@@ -26,6 +26,16 @@ internal sealed class SessionsController
     private bool _pictures;
     private bool _leftOptionAsAlt;
 
+    /// <summary>Raised when <see cref="Connected"/> changed.</summary>
+    internal event Action? ConnectedChanged;
+
+    /// <summary>Raised after each login.</summary>
+    internal event Action<HostRequest>? LoggedIn;
+
+    /// <summary>The number of connected sessions by the id of their saved host.</summary>
+    internal IReadOnlyDictionary<string, int> Connected { get; private set; } =
+        new Dictionary<string, int>();
+
     /// <summary>The notes that no session shows again.</summary>
     internal SeenNotes Seen { get; }
 
@@ -157,6 +167,45 @@ internal sealed class SessionsController
         Changed();
     }
 
+    /// <summary>Selects the next connected session of a saved host, after the selected one.</summary>
+    internal void Select(string hostId)
+    {
+        var from = Selected is { } selected ? _sessions.IndexOf(selected) + 1 : 0;
+        var next = _sessions
+            .Skip(from)
+            .Concat(_sessions.Take(from))
+            .FirstOrDefault(session => IsConnectedTo(session, hostId));
+        if (next is not null)
+        {
+            _view.SelectSession(next.View);
+        }
+    }
+
+    /// <summary>Tells the sessions that the list of saved hosts has changed.</summary>
+    internal void HostsChanged() =>
+        _sessions.ForEach(session => session.HostsChanged(_services.Sessions.SavedHosts));
+
+    /// <summary>A session has logged in.</summary>
+    internal void HasLoggedIn(HostRequest request) => LoggedIn?.Invoke(request);
+
+    private static bool IsConnectedTo(SessionController session, string hostId) =>
+        session is { State: SessionConnected, Request.Saved.Host.Id: var id } && id == hostId;
+
+    private void CountConnected()
+    {
+        var now = _sessions
+            .Where(session => session.State is SessionConnected)
+            .Select(session => session.Request.Saved?.Host.Id)
+            .OfType<string>()
+            .CountBy(id => id)
+            .ToDictionary();
+        if (now.Count != Connected.Count || now.Except(Connected).Any())
+        {
+            Connected = now;
+            ConnectedChanged?.Invoke();
+        }
+    }
+
     /// <summary>Ends every session, once the window has closed.</summary>
     internal void CloseAll()
     {
@@ -203,6 +252,7 @@ internal sealed class SessionsController
         ShowPictureCommands(selected);
         _view.SetEnabled(CommandId.NextTab, _sessions.Count > 1);
         _view.SetEnabled(CommandId.PreviousTab, _sessions.Count > 1);
+        CountConnected();
     }
 
     /// <summary>Enables the commands for pictures while the selected session shows one.</summary>

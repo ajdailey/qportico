@@ -4,17 +4,20 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives;
+using Avalonia.Controls.Shapes;
 using Avalonia.Headless.XUnit;
 using Avalonia.Media;
 using Avalonia.Platform;
 using Avalonia.Styling;
 using Avalonia.VisualTree;
 using QPortico.App.Command;
+using QPortico.App.Hosts;
 using QPortico.App.I18n;
 using QPortico.App.Theme;
 using QPortico.App.View;
 using QPortico.Core.Terminal;
 using QPortico.Ui.Dialogs;
+using QPortico.Ui.Hosts;
 using QPortico.Ui.Theme;
 
 namespace QPortico.Ui.Tests.Theme;
@@ -23,12 +26,23 @@ namespace QPortico.Ui.Tests.Theme;
 [Collection(nameof(WholeProgram))]
 public sealed class AccentColorsTests : IDisposable
 {
-    private readonly WindowFixture _fixture = new();
+    private readonly WindowFixture _fixture = new(
+        hosts: new HostList(
+            [new("aaaaaaaaaaaaaaaa", "Databases")],
+            [
+                new("1111111111111111", "Main", "db.example") { GroupId = "aaaaaaaaaaaaaaaa" },
+                new("2222222222222222", "Gate", "gate.example"),
+            ]
+        )
+    );
 
-    /// <summary>The orange of Ubuntu, yellow, dark blue, and the usual blue, in both themes.</summary>
+    /// <summary>
+    /// The orange of Ubuntu, yellow, dark blue, the usual blue, and the light blue of a high contrast theme of Windows,
+    /// in both themes.
+    /// </summary>
     public static TheoryData<string, bool> Accents =>
         new MatrixTheoryData<string, bool>(
-            ["#E95420", "#FFD800", "#00006B", "#0078D7", "#FFFFFF", "#000000"],
+            ["#E95420", "#FFD800", "#00006B", "#0078D7", "#8EE3F0", "#FFFFFF", "#000000"],
             [false, true]
         );
 
@@ -85,6 +99,39 @@ public sealed class AccentColorsTests : IDisposable
         );
         Assert.NotEmpty(Check(list));
         dialog.Close();
+    }
+
+    /// <summary>A saved host with its mark of an open session, and a group, in each state of a row.</summary>
+    [AvaloniaTheory]
+    [MemberData(nameof(Accents))]
+    public async Task A_selected_row_can_be_read(string accent, bool isDark)
+    {
+        Apply(accent, isDark);
+        var panel = (HostsPanel)_fixture.Window.Hosts;
+        var list = panel.FindControl<ListBox>("List")!;
+        var host = panel.FirstHost!;
+        panel.Choose(host, HostAction.Connect);
+        await _fixture.Ssh.NextConnection().Shell.Bounded();
+        await Wait.Until(() => list.GetVisualDescendants().OfType<Ellipse>().Any());
+        foreach (var index in new[] { 0, 1 })
+        {
+            list.SelectedIndex = index;
+            _fixture.Window.UpdateLayout();
+            var row = Assert.IsType<ListBoxItem>(list.ContainerFromIndex(index));
+            foreach (var state in new[] { "", ":focus", ":pointerover", ":pressed" })
+            {
+                if (state.Length > 0)
+                {
+                    ((IPseudoClasses)row.Classes).Set(state, true);
+                }
+                _fixture.Window.UpdateLayout();
+                Assert.Equal(index == 0 ? 2 : 3, Check(row).Count);
+                if (state.Length > 0)
+                {
+                    ((IPseudoClasses)row.Classes).Set(state, false);
+                }
+            }
+        }
     }
 
     [AvaloniaTheory]
@@ -200,12 +247,7 @@ public sealed class AccentColorsTests : IDisposable
         var texts = new List<string>();
         foreach (var each in root.GetVisualDescendants().OfType<Control>().Prepend((Control)root))
         {
-            if (
-                !each.IsEffectivelyVisible
-                || !each.IsEffectivelyEnabled
-                || each.Bounds.Width == 0
-                || each.Opacity < 1
-            )
+            if (!each.IsEffectivelyVisible || !each.IsEffectivelyEnabled || each.Bounds.Width == 0)
             {
                 continue;
             }
@@ -213,13 +255,17 @@ public sealed class AccentColorsTests : IDisposable
             {
                 TextBlock { Text.Length: > 0 } block => (block.Text, block.Foreground),
                 TextPresenter { Text.Length: > 0 } box => (box.Text, box.Foreground),
+                Ellipse mark => ("", mark.Fill),
                 _ => ("", null),
             };
             if (color is ISolidColorBrush brush)
             {
                 var ground = Behind(each);
-                CanBeRead(text, Over(brush, ground), ground);
-                texts.Add(text);
+                CanBeRead(text, Over(brush, ground, each.Opacity), ground);
+                if (text.Length > 0)
+                {
+                    texts.Add(text);
+                }
             }
         }
         return texts;
@@ -247,12 +293,12 @@ public sealed class AccentColorsTests : IDisposable
     }
 
     /// <summary>What shows of a brush, with the opacity of its color too.</summary>
-    private static Color Over(ISolidColorBrush brush, Color ground)
+    private static Color Over(ISolidColorBrush brush, Color ground, double opacity = 1)
     {
         var color = Contrast.Over(
             Solid(brush.Color),
             Solid(ground),
-            brush.Opacity * brush.Color.A / 255
+            opacity * brush.Opacity * brush.Color.A / 255
         );
         return Avalonia.Media.Color.FromRgb(color.R, color.G, color.B);
     }

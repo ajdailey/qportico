@@ -14,6 +14,7 @@ public sealed class MainController
     private readonly AppServices _services;
     private readonly HelpController _help;
     private readonly SessionsController _sessions;
+    private readonly HostsController _hosts;
     private readonly SettingsSaver _saver;
     private readonly PreferencesController _preferences;
     private bool _asking;
@@ -52,10 +53,12 @@ public sealed class MainController
             new PictureExport(view, services, work, IfOpen, clock),
             clock
         );
+        _hosts = new HostsController(view, services, _saver, _sessions, work, IfOpen, clock);
         _preferences = new PreferencesController(
             view,
             _saver,
             _sessions,
+            _hosts,
             _help,
             new FontList(
                 services.Workers,
@@ -105,7 +108,7 @@ public sealed class MainController
                 ChangeTheme(ThemeMode.Dark);
                 break;
             default:
-                if (!_sessions.Execute(command))
+                if (!_sessions.Execute(command) && !_hosts.Execute(command))
                 {
                     _help.Execute(command);
                 }

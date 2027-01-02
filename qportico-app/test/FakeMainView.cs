@@ -24,6 +24,10 @@ internal sealed class FakeMainView : IMainView
 
     public ISessionView? SelectedSession { get; private set; }
 
+    internal FakeHostsView HostsPanel { get; } = new();
+
+    public IHostsView Hosts => HostsPanel;
+
     internal List<FakeSessionView> Sessions { get; } = [];
 
     internal Dictionary<CommandId, bool> Enabled { get; } = [];
@@ -96,6 +100,8 @@ internal sealed class FakeMainView : IMainView
         Sessions.Remove((FakeSessionView)session);
         Select(Sessions.LastOrDefault());
     }
+
+    public void SelectSession(ISessionView session) => Select((FakeSessionView)session);
 
     public void SelectNeighbor(int places)
     {

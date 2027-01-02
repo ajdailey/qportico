@@ -26,6 +26,11 @@ public sealed class ScreenReaderTests
             ),
         [typeof(CloseDialog)] = () => new CloseDialog("mock", _ => { }),
         [typeof(ConnectDialog)] = () => new ConnectDialog(new("", "", ""), _ => null),
+        [typeof(HostDialog)] = () =>
+            new HostDialog(
+                new("mock", "mock", "", ""),
+                new("mock") { Groups = [new(null, "mock")] }
+            ),
         [typeof(PreferencesDialog)] = () =>
             new PreferencesDialog(
                 Preferences.Of(new Settings()),

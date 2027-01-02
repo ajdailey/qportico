@@ -180,6 +180,9 @@ public enum UiText
     /// <summary>Asks for a host and opens a session.</summary>
     CommandConnect,
 
+    /// <summary>Shows the saved hosts, ready for a search.</summary>
+    CommandOpenSavedHost,
+
     /// <summary>Connects an ended session again.</summary>
     CommandConnectAgain,
 
@@ -194,6 +197,9 @@ public enum UiText
 
     /// <summary>Selects the scrollback and the screen.</summary>
     CommandSelectAll,
+
+    /// <summary>Shows or hides the panel with the hosts.</summary>
+    CommandHostsPanel,
 
     /// <summary>Copies a picture that shows in the terminal.</summary>
     CommandCopyPicture,
@@ -533,6 +539,276 @@ public enum UiText
 
     /// <summary>The saved host was changed while its session is open.</summary>
     SessionHostChanged,
+
+    /// <summary>An entry of the menu of a host.</summary>
+    HostMenuConnect,
+
+    /// <summary>An entry of the menu of a host: shows the tab of its session.</summary>
+    HostMenuGoToSession,
+
+    /// <summary>An entry of the menu of a host or group.</summary>
+    HostMenuEdit,
+
+    /// <summary>An entry of the menu of a host.</summary>
+    HostMenuDuplicate,
+
+    /// <summary>An entry of the menu of a host.</summary>
+    HostMenuFavorite,
+
+    /// <summary>The submenu of a host with the groups.</summary>
+    HostMenuMove,
+
+    /// <summary>An entry of the menu of a host.</summary>
+    HostMenuCopyAddress,
+
+    /// <summary>An entry of the menu of a host or group.</summary>
+    HostMenuDelete,
+
+    /// <summary>An entry of the menu of a group, and the button of an empty list.</summary>
+    HostMenuNewHost,
+
+    /// <summary>An entry of the menu of a group and of the submenu with the groups.</summary>
+    HostMenuNewGroup,
+
+    /// <summary>An entry of the menu of a recent host.</summary>
+    HostMenuSave,
+
+    /// <summary>An entry of the menu of a host of the configuration file.</summary>
+    HostMenuCopyToSaved,
+
+    /// <summary>An entry of the menu of the recent hosts.</summary>
+    HostMenuClearRecent,
+
+    /// <summary>The group of the favorites.</summary>
+    HostGroupFavorites,
+
+    /// <summary>The hosts without a group.</summary>
+    HostGroupNone,
+
+    /// <summary>The group of the hosts of the user's SSH configuration file.</summary>
+    HostGroupConfig,
+
+    /// <summary>The group of the recent hosts.</summary>
+    HostGroupRecent,
+
+    /// <summary>Stands for the name of a damaged host or group.</summary>
+    HostNoName,
+
+    /// <summary>Stands below the name of a damaged host or group.</summary>
+    HostIsDamaged,
+
+    /// <summary>Stands below the name of a host of a kind this version does not know.</summary>
+    HostNeedsNewer,
+
+    /// <summary>The row in place of the hosts of the configuration file; 0 is the place.</summary>
+    HostConfigUnusable,
+
+    /// <summary>An open group for a screen reader; 0 is the name, 1 the number of hosts.</summary>
+    HostSpokenOpen,
+
+    /// <summary>A closed group for a screen reader; 0 is the name, 1 the number of hosts.</summary>
+    HostSpokenClosed,
+
+    /// <summary>Part of a host for a screen reader.</summary>
+    HostSpokenSession,
+
+    /// <summary>Part of a host for a screen reader; 0 is the number.</summary>
+    HostSpokenSessions,
+
+    /// <summary>Part of a host for a screen reader; 0 is the group.</summary>
+    HostSpokenGroup,
+
+    /// <summary>The hint and the name of the search field.</summary>
+    HostsSearch,
+
+    /// <summary>The name of the list for a screen reader.</summary>
+    HostsList,
+
+    /// <summary>The name of the button that adds a host or group.</summary>
+    HostsAdd,
+
+    /// <summary>The panel without a host.</summary>
+    HostsEmpty,
+
+    /// <summary>The panel when a search finds nothing.</summary>
+    HostsNothingFound,
+
+    /// <summary>The panel when the file is damaged; 0 is the file.</summary>
+    HostsDamaged,
+
+    /// <summary>The panel when a newer version wrote the file; 0 is the file.</summary>
+    HostsNewer,
+
+    /// <summary>A warning in the panel. {0}: the file.</summary>
+    HostsOtherWriters,
+
+    /// <summary>The same when the rights cannot be read. {0}: the file.</summary>
+    HostsWritersUnknown,
+
+    /// <summary>The same for a file that is safe again. {0}: the file.</summary>
+    HostsWritersBefore,
+
+    /// <summary>Hides these warnings.</summary>
+    ButtonHostsChecked,
+
+    /// <summary>The edge of the panel, for a screen reader.</summary>
+    HostsWidth,
+
+    /// <summary>How to use that edge.</summary>
+    HostsWidthHelp,
+
+    /// <summary>Reads the file of the hosts again.</summary>
+    ButtonTryAgain,
+
+    /// <summary>Gives the damaged file another name.</summary>
+    ButtonStartNew,
+
+    /// <summary>The title of the edit window for a new host.</summary>
+    HostNewTitle,
+
+    /// <summary>The title of the edit window; 0 is the name.</summary>
+    HostEditTitle,
+
+    /// <summary>The title of the edit window; 0 is the name.</summary>
+    HostEditGroupTitle,
+
+    /// <summary>The title of the edit window for a new group.</summary>
+    HostNewGroupTitle,
+
+    /// <summary>A field of the edit window.</summary>
+    HostFieldName,
+
+    /// <summary>A field of the edit window.</summary>
+    HostFieldAddress,
+
+    /// <summary>A field of the edit window.</summary>
+    HostFieldGroup,
+
+    /// <summary>A check box of the edit window.</summary>
+    HostFieldFavorite,
+
+    /// <summary>A field of the edit window.</summary>
+    HostFieldUser,
+
+    /// <summary>A field of the edit window.</summary>
+    HostFieldPort,
+
+    /// <summary>Saves what the window shows.</summary>
+    ButtonSave,
+
+    /// <summary>Shows below a field until its source is known.</summary>
+    HostSourceReading,
+
+    /// <summary>Below an empty field; 0 is a value and its source.</summary>
+    HostSourceEmpty,
+
+    /// <summary>Below a field with a value; 0 is the value it replaces and its source.</summary>
+    HostSourceReplaces,
+
+    /// <summary>Below an empty field of a group.</summary>
+    HostSourceOfGroup,
+
+    /// <summary>Below a field when the configuration file cannot be used; 0 is the place.</summary>
+    HostSourceFailed,
+
+    /// <summary>Below the address; 0 is the host that the configuration file has for it.</summary>
+    HostSourceAddress,
+
+    /// <summary>A value and its source; 0 is the value, 1 the group.</summary>
+    HostFromGroup,
+
+    /// <summary>A value and its source; 0 is the value, 1 the place.</summary>
+    HostFromConfig,
+
+    /// <summary>A value and its source; 0 is the value.</summary>
+    HostFromDefault,
+
+    /// <summary>The name is empty.</summary>
+    HostNameBlank,
+
+    /// <summary>The name is too long.</summary>
+    HostNameTooLong,
+
+    /// <summary>The name has invisible characters.</summary>
+    HostNameHidden,
+
+    /// <summary>Why a name is refused.</summary>
+    HostNameLikeLogin,
+
+    /// <summary>The name reads as an address with a user or port, or as an option.</summary>
+    HostNameLikeAddress,
+
+    /// <summary>Another host or group has the name.</summary>
+    HostNameTaken,
+
+    /// <summary>The address is no host.</summary>
+    HostAddressBad,
+
+    /// <summary>The user name cannot be used.</summary>
+    HostUserBad,
+
+    /// <summary>A user name with a colon is not saved.</summary>
+    HostUserColon,
+
+    /// <summary>The edit window of a damaged entry.</summary>
+    HostFieldsDamaged,
+
+    /// <summary>The name field is empty for this reason.</summary>
+    HostNameRemoved,
+
+    /// <summary>The group of the host is missing or damaged.</summary>
+    HostGroupNeeded,
+
+    /// <summary>The file could not be written.</summary>
+    HostSaveFailed,
+
+    /// <summary>The file is damaged or newer.</summary>
+    HostSaveUnusable,
+
+    /// <summary>The list is at its limit.</summary>
+    HostSaveFull,
+
+    /// <summary>The group was deleted meanwhile.</summary>
+    HostSaveGroupGone,
+
+    /// <summary>The host was changed meanwhile.</summary>
+    HostSaveChanged,
+
+    /// <summary>The title of a question.</summary>
+    HostReplaceTitle,
+
+    /// <summary>Another program changed the host or group while the edit window was open; 0 is its name.</summary>
+    HostReplaceText,
+
+    /// <summary>Accepts the question.</summary>
+    ButtonReplace,
+
+    /// <summary>The title of a question.</summary>
+    HostDeleteTitle,
+
+    /// <summary>Asks before a host is deleted; 0 is its name.</summary>
+    HostDeleteText,
+
+    /// <summary>Asks before a group is deleted; 0 is its name, 1 the number of its hosts.</summary>
+    HostDeleteGroupText,
+
+    /// <summary>Asks before a damaged group is deleted; 0 is its name, 1 the number of its hosts.</summary>
+    HostDeleteDamagedGroupText,
+
+    /// <summary>Accepts the question.</summary>
+    ButtonDelete,
+
+    /// <summary>The title of a question.</summary>
+    HostStartNewTitle,
+
+    /// <summary>Asks before the damaged file gets another name; 0 is the file.</summary>
+    HostStartNewText,
+
+    /// <summary>Accepts the question.</summary>
+    ButtonStartNewNow,
+
+    /// <summary>The recent hosts could not be changed.</summary>
+    NoticeRecentNotSaved,
 
     /// <summary>No ProxyCommand: its line needs a shell; 0 is the destination, 1 the place.</summary>
     CommandNeedsShell,
@@ -1090,6 +1366,9 @@ public enum UiText
 
     /// <summary>Keeps windows out of the previews, on Windows.</summary>
     PreferencesPreviewIcon,
+
+    /// <summary>The check box for the recent hosts. Off deletes their list.</summary>
+    PreferencesRecentHosts,
 
     /// <summary>The list of limits of a tunnel.</summary>
     PreferencesConnections,

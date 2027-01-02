@@ -34,6 +34,7 @@ public sealed class PreferencesControllerTests : IDisposable
             Pictures: false,
             LeftOptionAsAlt: true,
             PreviewIcon: true,
+            RecentHosts: false,
             new TunnelSettings(64, 60),
             DebugLogFile: true
         );

@@ -84,7 +84,19 @@ internal sealed class SettingsLines
             Pictures = Choose("view.pictures", true, true, false),
             LeftOptionAsAlt = Choose("keys.option.alt", false, true, false),
             PreviewIcon = Choose("taskbar.icon-only", false, true, false),
-            Seen = ReadSeen(),
+            Hosts = new HostPanelSettings
+            {
+                IsShown = Choose("hosts.panel", true, true, false),
+                Width = ReadNumber(
+                    "hosts.width",
+                    HostPanelSettings.UsualWidth,
+                    HostPanelSettings.Narrowest,
+                    HostPanelSettings.Widest
+                ),
+                Closed = Parse("hosts.closed", ClosedGroups.Parse),
+                KeepsRecent = Choose("hosts.recent", true, true, false),
+            },
+            Seen = Parse("config.seen", SeenHashes.Parse),
             AllowedRoutes = ReadAllowed("config.allowed", RouteHashes.Parse),
             AllowedCommands = ReadAllowed("commands.allowed", CommandHashes.Parse),
             Tunnel = new TunnelSettings(
@@ -113,6 +125,10 @@ internal sealed class SettingsLines
         _values["view.pictures"] = Text(settings.Pictures);
         _values["keys.option.alt"] = Text(settings.LeftOptionAsAlt);
         _values["taskbar.icon-only"] = Text(settings.PreviewIcon);
+        _values["hosts.panel"] = Text(settings.Hosts.IsShown);
+        _values["hosts.width"] = Text(settings.Hosts.Width);
+        _values["hosts.closed"] = settings.Hosts.Closed.ToString();
+        _values["hosts.recent"] = Text(settings.Hosts.KeepsRecent);
         _values["config.seen"] = settings.Seen.ToString();
         _values["config.allowed"] = settings.AllowedRoutes.ToString();
         _values["commands.allowed"] = settings.AllowedCommands.ToString();
@@ -165,13 +181,13 @@ internal sealed class SettingsLines
     private int ReadNumber(string key, int fallback, int least, int most) =>
         Choose(key, fallback, [.. Enumerable.Range(least, most - least + 1)]);
 
-    private SeenHashes ReadSeen()
+    private T Parse<T>(string key, Func<string, T?> parse)
+        where T : struct
     {
-        const string key = "config.seen";
         var text = _values.GetValueOrDefault(key, "");
-        if (SeenHashes.Parse(text) is { } seen)
+        if (parse(text) is { } value)
         {
-            return seen;
+            return value;
         }
         Ignore(key, text);
         return default;

@@ -159,7 +159,7 @@ public sealed class MenuKeysTests : IDisposable
         Assert.True(Top(_view).IsSubMenuOpen);
 
         Press(PhysicalKey.C);
-        var colors = Top(_view).Items.OfType<MenuItem>().ElementAt(1);
+        var colors = Top(_view).Items.OfType<MenuItem>().ElementAt(2);
         Assert.True(colors.IsSubMenuOpen);
         // The outer menu has an O, the inner one none.
         Press(PhysicalKey.O);

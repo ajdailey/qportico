@@ -124,6 +124,13 @@ calls it on its worker.
 - A key that this version does not know is kept in its object.
 - `HostsJson` and `HostEntry` read `JsonDocument` and write `Utf8JsonWriter`. `JsonSerializer` is forbidden: a native build has no
   type descriptions for it.
+- `HostsController` fills the panel, and `HostChoices` runs its menu. `HostEditController` checks and saves the edit window. It compares the
+  entry of the file with the one the window showed first, and asks before it replaces another change.
+- The edit window leaves the name field empty for a name of the form `user:password@host` that an editor put into the file, and
+  no text shows it.
+- `HostReader` reads the files again when the window becomes active, on a worker. `LatestRead` drops a result when
+  something else was asked for meanwhile.
+- The lines below the fields come from `HostResolver`, as the connection does. A test compares the two.
 - The log gets the place of a damaged entry and the names of its fields, never a name, a user or a value.
 - The model has no place for a password. A user name with a colon and a name of the form `user:password@host` are refused,
   because they can hold one.

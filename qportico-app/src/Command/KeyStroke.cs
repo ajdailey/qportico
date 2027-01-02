@@ -9,6 +9,9 @@ public enum StrokeKey
     /// <summary>The letter A.</summary>
     A,
 
+    /// <summary>The letter B.</summary>
+    B,
+
     /// <summary>The letter C.</summary>
     C,
 
@@ -17,6 +20,9 @@ public enum StrokeKey
 
     /// <summary>The letter N.</summary>
     N,
+
+    /// <summary>The letter O.</summary>
+    O,
 
     /// <summary>The letter Q.</summary>
     Q,

@@ -4,7 +4,7 @@ The Avalonia views: `QPorticoApplication`, `MainWindow`, `AboutDialog`,
 `TextWindow` (the log, options and licenses), `WindowBusyCursor`, and
 `AvaloniaUiDispatcher`, the only class that posts to the UI thread. `Session` holds
 the tabs and what a tab shows, `Dialogs` the Connect, Preferences and close dialogs and `MessageWindow`,
-`Terminal` the terminal control, and `Secrets` the
+`Terminal` the terminal control, `Hosts` the panel with the hosts, and `Secrets` the
 [field for passwords](src/Secrets/README.md).
 
 - A view implements a contract from `qportico-app`, takes its text from
@@ -31,8 +31,8 @@ the tabs and what a tab shows, `Dialogs` the Connect, Preferences and close dial
     drawn without the password and is on the screen, active or behind a window it owns. `Win+D` sends no message before it
     minimizes a window, and leaves one with an open dialog as it is.
   - Show a password in a `SecretField` only. Another control needs the same protection.
-- `Theme.AccentColors` makes links, and texts on the accent color of the desktop, readable at 4.5 to 1 in both themes. Do
-  not use `SystemAccentColor` for a text: it can be any color.
+- `Theme.AccentColors` makes links, texts on the accent color of the desktop, and the selected row of a list readable at
+  4.5 to 1 in both themes. Do not use `SystemAccentColor` for a text: it can be any color.
 - `Dialogs.Modal` limits each window to the height of the screen with `ScreenFit`. Put what can get high into a
   `ScrollViewer`, and the buttons and the error below it.
 - `Platform.LiveArea` holds each message that appears by itself: an error of a dialog, the strip and the banner of a
@@ -54,6 +54,14 @@ the tabs and what a tab shows, `Dialogs` the Connect, Preferences and close dial
   where the button of the message that can follow it appears. A second click must not press that.
 - `SessionView.WatchQuestion` tells `ISessionInput.SeeQuestion` when such a question has its first frame in the
   selected tab of the active window. A yes counts from one second after that.
+- `HostsPanel` is one flat list of groups and hosts, so the toolkit makes views for the visible rows only.
+  - `Show` replaces all rows, and keeps the selected one, the focus and the place.
+  - Typed text and the Edit menu go to its search field while the panel has the focus, never to the terminal behind it.
+  - A key that connects, goes to a session, hides the panel or opens a menu calls `HeldKey.Spend`, or its repeats go to
+    the host.
+  - `HostsPanelEdge` changes the width. A click there leaves the focus where it is; only Tab gets to the edge. The width is saved
+    when the key goes up.
+  - The name of a host goes through `Mnemonics.Literal` in a menu, and a row tells a screen reader its `Spoken` text.
 - `BannerView` shows the mark of each host's banner in bold at the left edge and sets the host's text in below it. Keep
   that distance: without it a line the window wraps could look like a mark. A direct connection has no mark.
 - `Platform.KeyboardLayout` tells what a key types alone and with Shift, while anything else is held too. `KeyMapper`
@@ -86,9 +94,9 @@ the tabs and what a tab shows, `Dialogs` the Connect, Preferences and close dial
   handled on Windows, which then does not open the window's menu. Mark the others below the window, not at it, or the
   release of Alt opens the menu bar. Test a menu or a flyout with `HeadlessApplication.WithPopupWindows`: on a real
   system it is a window of its own, whose keys do not pass the one below.
-- `HeldKey` tells a repeat from a press for `MenuKeys` and `QuestionPanel`. Register it first: it has to see every key.
-  It drops the repeats of a key that answered a question, closed a dialog or opened a window until the key goes up, so
-  that they reach neither the terminal nor a button of that window.
+- `HeldKey` tells a repeat from a press for `MenuKeys`, `QuestionPanel` and `HostsPanel`. Register it first: it has to
+  see every key. It drops the repeats of a key that answered a question, closed a dialog or opened a window until the
+  key goes up, so that they reach neither the terminal nor a button of that window.
 - `MenuKeys` gives all keys to an open menu. Register it right after `HeldKey` and before every other class handler for
   keys, or shortcuts run behind the menu.
 - `AltTap` gives Alt to that program, except for a tap of the left Alt key alone,

@@ -9,6 +9,7 @@ using QPortico.App;
 using QPortico.App.Config;
 using QPortico.App.Connection;
 using QPortico.App.Controller;
+using QPortico.App.Hosts;
 using QPortico.App.I18n;
 using QPortico.App.Log;
 using QPortico.Core.Concurrency;
@@ -65,6 +66,13 @@ internal sealed class RealWindow : IAsyncDisposable
                 activity,
                 new SettingsLocation(Settings, SettingsMode.Requested),
                 new SettingsStore(Settings, OsTraits.Current, _logs.CreateLogger<SettingsStore>()),
+                new HostStore(Settings, OsTraits.Current, _logs.CreateLogger<HostStore>(), _names),
+                new RecentStore(
+                    Settings,
+                    OsTraits.Current,
+                    _logs.CreateLogger<RecentStore>(),
+                    _names
+                ),
                 _recent,
                 _file,
                 _logs,

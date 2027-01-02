@@ -142,9 +142,11 @@ internal sealed class KeyMapper(bool mac, IKeyboardLayout? layout = null)
             or Key.OemPlus
             or Key.OemMinus when typed is not null && !KeyScript.IsOther(typed) => null,
             Key.A => new KeyStroke(StrokeKey.A, shift),
+            Key.B => new KeyStroke(StrokeKey.B, shift),
             Key.C => new KeyStroke(StrokeKey.C, shift),
             Key.J => new KeyStroke(StrokeKey.J, shift),
             Key.N => new KeyStroke(StrokeKey.N, shift),
+            Key.O => new KeyStroke(StrokeKey.O, shift),
             Key.Q => new KeyStroke(StrokeKey.Q, shift),
             Key.V => new KeyStroke(StrokeKey.V, shift),
             Key.W => new KeyStroke(StrokeKey.W, shift),

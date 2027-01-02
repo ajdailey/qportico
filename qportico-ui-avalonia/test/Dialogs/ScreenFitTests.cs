@@ -6,6 +6,8 @@ using Avalonia.Input;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using QPortico.App.Command;
+using QPortico.App.Hosts;
+using QPortico.App.View;
 using QPortico.Ui.Dialogs;
 using QPortico.Ui.Platform;
 
@@ -47,6 +49,28 @@ public sealed class ScreenFitTests : IDisposable
         window.FindControl<Control>(last)!.BringIntoView();
         Settle(window);
         IsInside(window, window.FindControl<Control>(last)!);
+        window.Close();
+    }
+
+    [AvaloniaFact]
+    public void The_edit_window_of_a_host_scrolls_too()
+    {
+        var area = _fixture.Window.Screens.Primary!.WorkingArea;
+        _fixture.Window.SetRenderScaling(area.Height / 200.0);
+
+        var window = (HostDialog)
+            _fixture.Window.Hosts.Edit(
+                new HostEditForm("Main", "", "", ""),
+                new HostEditOptions("mock") { Groups = [] }
+            );
+        window.ShowError("mock reason", HostFlaws.Port);
+
+        // The field with the error has the focus, and shows.
+        Settle(window);
+        Assert.Equal(200 - ScreenFit.TitleBar, window.ClientSize.Height);
+        IsInside(window, window.FindControl<TextBox>("PortBox")!);
+        IsInside(window, window.FindControl<Button>("SaveButton")!);
+        Assert.True(window.FindControl<TextBlock>("ErrorText")!.Bounds.Height > 0);
         window.Close();
     }
 

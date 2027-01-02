@@ -8,6 +8,7 @@ namespace QPortico.App.Controller;
 /// <param name="view">Shows the dialog.</param>
 /// <param name="saver">Has the settings that count now, and saves a change.</param>
 /// <param name="sessions">Applies what the terminals show.</param>
+/// <param name="hosts">Has the recent hosts.</param>
 /// <param name="help">Has the debug log file.</param>
 /// <param name="fonts">Finds the fonts to choose from.</param>
 /// <param name="changeTheme">Applies and saves the light or dark mode.</param>
@@ -15,6 +16,7 @@ internal sealed class PreferencesController(
     IMainView view,
     SettingsSaver saver,
     SessionsController sessions,
+    HostsController hosts,
     HelpController help,
     FontList fonts,
     Action<ThemeMode> changeTheme
@@ -70,6 +72,10 @@ internal sealed class PreferencesController(
         {
             view.SetPreviewIcon(chosen.PreviewIcon);
             saver.Save(settings => settings with { PreviewIcon = chosen.PreviewIcon });
+        }
+        if (chosen.RecentHosts != shown.RecentHosts)
+        {
+            hosts.SetKeepsRecent(chosen.RecentHosts);
         }
         if (chosen.Tunnel != shown.Tunnel)
         {

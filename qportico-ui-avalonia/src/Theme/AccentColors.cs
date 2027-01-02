@@ -59,17 +59,20 @@ internal static class AccentColors
     ];
 
     private const string _low = "SystemControlHighlightListAccentLowBrush";
+    private const string _medium = "SystemControlHighlightListAccentMediumBrush";
+    private const string _high = "SystemControlHighlightListAccentHighBrush";
 
     /// <summary>Backgrounds with texts that have the colors of any other text, and the brush of the theme for them.</summary>
     private static readonly (string Ground, string Brush)[] _grounds =
     [
         ("TextControlSelectionHighlightColor", "SystemControlHighlightAccentBrush"),
+        // The selected row of a list.
+        (_low, _low),
+        (_medium, _medium),
+        (_high, _high),
         ("ComboBoxItemBackgroundSelected", _low),
-        (
-            "ComboBoxItemBackgroundSelectedPointerOver",
-            "SystemControlHighlightListAccentMediumBrush"
-        ),
-        ("ComboBoxItemBackgroundSelectedPressed", "SystemControlHighlightListAccentHighBrush"),
+        ("ComboBoxItemBackgroundSelectedPointerOver", _medium),
+        ("ComboBoxItemBackgroundSelectedPressed", _high),
         ("ComboBoxBackgroundUnfocused", _low),
     ];
 
@@ -96,12 +99,13 @@ internal static class AccentColors
         {
             // Here the shades come from the same color as the texts on them.
             theme.Palettes[variant] = new ColorPaletteResources { Accent = accent };
+            // Of the theme itself: the application has the replaced brushes, which are opaque.
             application.Resources.ThemeDictionaries[variant] = Create(Find<Color>, key =>
                 Find<ISolidColorBrush>(key).Opacity
             );
 
             T Find<T>(string key) =>
-                application.TryGetResource(key, variant, out var value) && value is T found
+                theme.TryGetResource(key, variant, out var value) && value is T found
                     ? found
                     : throw new InvalidOperationException($"The theme has no {key}");
         }

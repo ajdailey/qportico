@@ -28,6 +28,9 @@ public sealed record Settings(
     /// </summary>
     public bool PreviewIcon { get; init; }
 
+    /// <summary>The panel with the hosts.</summary>
+    public HostPanelSettings Hosts { get; init; } = new();
+
     /// <summary><c>config.seen</c>: the notes about the computer's SSH configuration that were shown.</summary>
     public SeenHashes Seen { get; init; }
 

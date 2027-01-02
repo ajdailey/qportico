@@ -197,6 +197,7 @@ public sealed class MainControllerTests : IDisposable
                     || fresh.Connect is not null
                     || fresh.Preferences is not null
                     || fresh.Notice is not null
+                    || fresh.HostsPanel is { IsShown: false } or { SearchFocuses: > 0 }
                     || fresh.Marks.GetValueOrDefault(command)
                     // On at the start, so the command turns them off.
                     || (command == CommandId.Pictures && !fresh.Marks[command])

@@ -24,12 +24,14 @@ public sealed class Keymap
         List<Binding> bindings =
         [
             Letter(CommandId.Connect, StrokeKey.N),
+            Letter(CommandId.OpenSavedHost, StrokeKey.O),
             Letter(CommandId.CloseTab, StrokeKey.W),
             Letter(CommandId.Preferences, StrokeKey.Comma),
             Letter(CommandId.Exit, StrokeKey.Q),
             Letter(CommandId.Copy, StrokeKey.C),
             Letter(CommandId.Paste, StrokeKey.V),
             Letter(CommandId.SelectAll, StrokeKey.A),
+            Letter(CommandId.HostsPanel, StrokeKey.B),
             Other(CommandId.ZoomIn, StrokeKey.Equal),
             Other(CommandId.ZoomIn, StrokeKey.Plus),
             Other(CommandId.ZoomIn, StrokeKey.KeypadPlus),

@@ -6,6 +6,7 @@ using QPortico.App.Cli;
 using QPortico.App.Config;
 using QPortico.App.Connection;
 using QPortico.App.Controller;
+using QPortico.App.Hosts;
 using QPortico.App.I18n;
 using QPortico.App.Log;
 using QPortico.Core.Concurrency;
@@ -78,6 +79,9 @@ internal static class Gui
             AppInfo.Version,
             OsTraits.Description
         );
+        var hosts = new HostStore(location.Folder, os, logs.CreateLogger<HostStore>(), names);
+        // Before the window, which would otherwise show an empty list first.
+        hosts.Load();
         using var workers = new Workers(logs.CreateLogger<Workers>());
         var activity = new UiActivity();
         var services = new AppServices(
@@ -86,6 +90,8 @@ internal static class Gui
             activity,
             location,
             settings,
+            hosts,
+            new RecentStore(location.Folder, os, logs.CreateLogger<RecentStore>(), names),
             recent,
             file,
             logs,
@@ -98,6 +104,7 @@ internal static class Gui
                 environment
             )
             {
+                SavedHosts = id => SavedTarget.Find(hosts.Current.List, id),
                 ComputerFolder = os.ComputerSshFolder,
                 MachineName = Environment.MachineName,
                 UserNumber = os.UserNumber,

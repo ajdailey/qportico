@@ -8,6 +8,7 @@ using QPortico.App.Command;
 using QPortico.App.Config;
 using QPortico.App.Connection;
 using QPortico.App.Controller;
+using QPortico.App.Hosts;
 using QPortico.App.Log;
 using QPortico.App.Tests.Session;
 using QPortico.Core.Concurrency;
@@ -31,7 +32,12 @@ internal sealed class WindowFixture : IDisposable
     /// <summary>Opens the window.</summary>
     /// <param name="os">The platform the window behaves as; Linux by default. Files use the real one.</param>
     /// <param name="terminals">Creates the emulators; <see cref="Terminals"/> by default.</param>
-    internal WindowFixture(OsTraits? os = null, ITerminalEmulatorFactory? terminals = null)
+    /// <param name="hosts">The saved hosts, which show in the panel; null hides it.</param>
+    internal WindowFixture(
+        OsTraits? os = null,
+        ITerminalEmulatorFactory? terminals = null,
+        HostList? hosts = null
+    )
     {
         // A test can take longer between two keys than a system between two repeats.
         HeldKey.Clock = KeyClock;
@@ -39,6 +45,29 @@ internal sealed class WindowFixture : IDisposable
         Logs = new LogHub(TextWriter.Null, LogLevel.Warning, _recent, file, Names);
         _workers = new Workers(Logs.CreateLogger<Workers>());
         Settings = new SettingsStore(_folder, OsTraits.Current, Logs.CreateLogger<SettingsStore>());
+        Hosts = new HostStore(_folder, OsTraits.Current, Logs.CreateLogger<HostStore>(), Names);
+        Recent = new RecentStore(
+            _folder,
+            OsTraits.Current,
+            Logs.CreateLogger<RecentStore>(),
+            Names
+        );
+        if (hosts is null)
+        {
+            // The sizes of the terminals in most tests are those without it.
+            File.WriteAllText(
+                Path.Combine(_folder, SettingsStore.FileName),
+                "version=1\nhosts.panel=false\n"
+            );
+            Settings.Load();
+        }
+        else
+        {
+            Assert.Equal(
+                HostSave.Saved,
+                Task.Run(() => Hosts.UpdateAsync(_ => hosts)).GetAwaiter().GetResult()
+            );
+        }
         Window = new MainWindow(os ?? new LinuxTraits(), Activity, Logs);
         Controller = new MainController(
             Window,
@@ -48,6 +77,8 @@ internal sealed class WindowFixture : IDisposable
                 Activity,
                 new SettingsLocation(_folder, SettingsMode.Requested),
                 Settings,
+                Hosts,
+                Recent,
                 _recent,
                 file,
                 Logs,
@@ -58,7 +89,10 @@ internal sealed class WindowFixture : IDisposable
                     _folder,
                     "me",
                     new Dictionary<string, string>()
-                ),
+                )
+                {
+                    SavedHosts = id => SavedTarget.Find(Hosts.Current.List, id),
+                },
                 OsTraits.Current
             )
         );
@@ -78,6 +112,13 @@ internal sealed class WindowFixture : IDisposable
     internal IReadOnlyList<string> Log => _recent.Snapshot();
 
     internal SettingsStore Settings { get; }
+
+    internal HostStore Hosts { get; }
+
+    internal RecentStore Recent { get; }
+
+    /// <summary>The home and settings folder.</summary>
+    internal string Folder => _folder;
 
     internal MainWindow Window { get; }
 
