@@ -67,7 +67,7 @@ internal static class ModifiedKeys
             e.Handled = true;
             _way = (e, root);
         }
-        else if (_openedMenu && e.Key == Key.Space)
+        else if (_openedMenu && e.Key == Key.Space && !OpensMenu(e))
         {
             HeldKey.Drop(e);
         }
@@ -77,18 +77,19 @@ internal static class ModifiedKeys
     {
         // Nothing has the focus. The default button listens at the window.
         var isAtWindow = !e.Handled && e.Source == root && IsForNothing(e);
-        if (!isAtWindow && _way != (e, root))
-        {
-            return;
-        }
-        _way = null;
-        _openedMenu = OpensMenu(e);
-        if (_openedMenu)
+        var isKept = isAtWindow || _way == (e, root);
+        // A text field and the terminal let Alt+Space through, and would get the repeats as text.
+        if (OpensMenu(e) && (isKept || !e.Handled))
         {
             // Not dropped: the menu takes the release, so the next Alt+Space would count as a repeat.
-            e.Handled = false;
+            (_way, _openedMenu, e.Handled) = (null, true, false);
             return;
         }
+        if (!isKept)
+        {
+            return;
+        }
+        (_way, _openedMenu) = (null, false);
         // The modifier can go up first. The repeats would then press the control.
         HeldKey.Drop(e);
     }

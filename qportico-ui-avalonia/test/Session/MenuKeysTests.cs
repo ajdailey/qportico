@@ -6,6 +6,7 @@ using Avalonia.Input;
 using QPortico.App.Command;
 using QPortico.App.Tests.Session;
 using QPortico.Ui.Platform;
+using QPortico.Ui.Tests.Platform;
 using MouseButton = Avalonia.Input.MouseButton;
 
 namespace QPortico.Ui.Tests.Session;
@@ -188,6 +189,9 @@ public sealed class MenuKeysTests : IDisposable
     [AvaloniaFact]
     public async Task The_context_menu_of_the_terminal_takes_letters_too()
     {
+        // A key whose release went to another window, and which repeated before.
+        Window.KeyPressQwerty(PhysicalKey.Tab, RawInputModifiers.None);
+        Window.KeyPressQwerty(PhysicalKey.Tab, RawInputModifiers.None);
         var (shell, emulator) = await _fixture.Open();
         Window.ShowWarningMarker(true);
         var menu = _fixture.Session.FindControl<Decorator>("TerminalHost")!.ContextMenu!;
@@ -204,6 +208,23 @@ public sealed class MenuKeysTests : IDisposable
         Assert.False(menu.IsOpen);
         Assert.Equal([CommandId.ResetTerminal], _chosen);
         await Wait.Until(() => _fixture.Terminal.IsFocused);
+        await Marker(shell, emulator);
+    }
+
+    /// <summary>Alt+Space opens the window's menu on Windows, and the user lets go of Alt first.</summary>
+    [AvaloniaFact]
+    public async Task A_held_Space_sends_nothing_to_the_host_after_Alt_is_up()
+    {
+        var (shell, emulator) = await _fixture.Open();
+        await Wait.Until(() => _fixture.Terminal.IsFocused);
+        var sent = WindowsKey.Press(_fixture.Terminal, PhysicalKey.Space, KeyModifiers.Alt);
+        Assert.False(sent.Handled);
+        Window.KeyReleaseQwerty(PhysicalKey.AltLeft, RawInputModifiers.None);
+
+        WindowsKey.Press(_fixture.Terminal, PhysicalKey.Space, KeyModifiers.None);
+        Window.KeyTextInput(" ");
+        Window.KeyReleaseQwerty(PhysicalKey.Space, RawInputModifiers.None);
+
         await Marker(shell, emulator);
     }
 

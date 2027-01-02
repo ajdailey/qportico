@@ -42,6 +42,9 @@ internal static class HeldKey
     /// <summary>Whether the last key that went down was dropped. Some systems tell its text all the same.</summary>
     private static bool _isDropped;
 
+    /// <summary>The window of that key. Another one gets its text, such as that of an input method.</summary>
+    private static Window? _last;
+
     /// <summary>Whether the key that is going down now was down already. Ask only while that event is handled.</summary>
     internal static bool IsRepeat { get; private set; }
 
@@ -64,7 +67,7 @@ internal static class HeldKey
             popup => (popup.Parent as Popup)?.GetVisualParent() is null
         );
         InputElement.TextInputEvent.AddClassHandler<Window>(
-            (_, e) => e.Handled |= _isDropped,
+            (window, e) => e.Handled |= _isDropped && window == _last,
             RoutingStrategies.Tunnel
         );
         // Back from another program, where the key can have gone up. The owner of a dialog that closes with the press
@@ -124,6 +127,7 @@ internal static class HeldKey
 
     private static void Down(Window? window, KeyEventArgs e)
     {
+        _last = window;
         IsRepeat =
             e.PhysicalKey != PhysicalKey.None
             && e.PhysicalKey == _down
@@ -166,7 +170,7 @@ internal static class HeldKey
 
     private static void Forget()
     {
-        (_down, _window, _owner) = (PhysicalKey.None, null, null);
+        (_down, _window, _owner, _last) = (PhysicalKey.None, null, null, null);
         _isSpent = _isDropped = false;
     }
 }

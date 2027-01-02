@@ -59,7 +59,8 @@ internal static class MenuKeys
 
     private static void Down(MenuBase? menu, KeyEventArgs e)
     {
-        if (HeldKey.IsRepeat && e.PhysicalKey == _chose)
+        // The Enter that Choose raises is of no key.
+        if (HeldKey.IsRepeat && e.PhysicalKey != PhysicalKey.None && e.PhysicalKey == _chose)
         {
             e.Handled = true;
             return;

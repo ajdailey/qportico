@@ -157,6 +157,36 @@ public sealed class ModifiedKeysTests : IDisposable
                 : string.IsNullOrEmpty(((TextBox)field).Text);
     }
 
+    /// <summary>The user sees no space in a password.</summary>
+    [AvaloniaTheory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void On_Windows_a_held_Space_types_nothing_in_the_field_after_Alt_is_up(bool isSecret)
+    {
+        Control field = isSecret ? new SecretField() : new TextBox();
+        _panel.Children.Add(field);
+        Show(_window);
+        Assert.True(field.Focus());
+        var typed = 0;
+        field.AddHandler(InputElement.TextInputEvent, (_, _) => typed++, RoutingStrategies.Tunnel);
+        // The menu took the release after the first.
+        Assert.False(WindowsKey.Press(field, PhysicalKey.Space, KeyModifiers.Alt).Handled);
+        Assert.False(WindowsKey.Press(field, PhysicalKey.Space, KeyModifiers.Alt).Handled);
+        _window.KeyReleaseQwerty(PhysicalKey.AltLeft, RawInputModifiers.None);
+
+        for (var i = 0; i < 2; i++)
+        {
+            WindowsKey.Press(field, PhysicalKey.Space, KeyModifiers.None);
+            _window.KeyTextInput(" ");
+        }
+        _window.KeyReleaseQwerty(PhysicalKey.Space, RawInputModifiers.None);
+        Assert.Equal(0, typed);
+
+        WindowsKey.Press(field, PhysicalKey.Space, KeyModifiers.None);
+        _window.KeyTextInput(" ");
+        Assert.Equal(1, typed);
+    }
+
     /// <summary>The menu took the release of Space, and another key closed the menu or a pause followed.</summary>
     [AvaloniaTheory]
     [InlineData(true)]

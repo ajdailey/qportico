@@ -64,6 +64,23 @@ public sealed class HeldKeyWindowTests : IDisposable
         flyout.Hide();
     }
 
+    /// <summary>An input method or a list of signs types without a key.</summary>
+    [AvaloniaFact]
+    public void A_dropped_key_keeps_no_text_from_another_window()
+    {
+        ModifiedKeys.Register();
+        _window.KeyPressQwerty(PhysicalKey.Enter, RawInputModifiers.Control);
+        var field = new TextBox();
+        var other = new Window { Content = field };
+        other.Show();
+        Assert.True(field.Focus());
+
+        other.KeyTextInput("a");
+
+        Assert.Equal("a", field.Text);
+        other.Close();
+    }
+
     /// <summary>Two repeats, the release, and a press that counts.</summary>
     private void PressOnce(TopLevel root)
     {
