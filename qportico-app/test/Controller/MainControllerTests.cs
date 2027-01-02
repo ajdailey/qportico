@@ -164,9 +164,10 @@ public sealed class MainControllerTests : IDisposable
     [Fact]
     public void Every_menu_command_is_handled()
     {
-        // These need a session; SessionsControllerTests and PictureExportTests run them.
+        // These need a session; SessionsControllerTests, ConnectControllerTests and PictureExportTests run them.
         CommandId[] session =
         [
+            CommandId.SaveHost,
             CommandId.ConnectAgain,
             CommandId.CloseTab,
             CommandId.Copy,

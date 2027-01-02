@@ -11,7 +11,7 @@ reference.
 | `Connection` | `Destination`: `[user@]host[:port]`; `HostRequest`: that and the saved host; `TargetBuilder`: how a host is reached; `SessionServices`; `HostTextLength` |
 | `Config` | `Settings` and `SettingsStore`: `qportico.conf`. `SettingsLines` reads and writes its lines. A change runs on the settings just read, under the lock of `SharedFile` |
 | `Hosts` | The saved hosts and the recent ones: [Saved hosts](#saved-hosts) |
-| `Controller` | `MainController` and `HelpController`: the main window's commands; `SessionsController` and `SessionController`: the tabs; `PreferencesController`; `FontList`; `DriveCheck`; `BusyWork` |
+| `Controller` | `MainController` and `HelpController`: the main window's commands; `SessionsController` and `SessionController`: the tabs; `SessionStrip`: the message in a tab; `PreferencesController`; `FontList`; `DriveCheck`; `BusyWork` |
 | `Log` | `EventLoopWatchdog`, and `UiActivity`, the trail of UI operations it logs; `MaskedLog`, which hides the user names of hosts in paths |
 | `Session` | `TerminalSession`: a terminal and its connection |
 | `Theme` | `ColorSchemes`; `Contrast`: the contrast of two colors, and colors changed until a text can be read |
@@ -126,6 +126,8 @@ calls it on its worker.
   type descriptions for it.
 - `HostsController` fills the panel, and `HostChoices` runs its menu. `HostEditController` checks and saves the edit window. It compares the
   entry of the file with the one the window showed first, and asks before it replaces another change.
+- `ConnectController` reads the Connect dialog and the host of the command line. A name of the list goes before an address.
+  It saves what was typed, before the session opens, and never what the configuration file adds.
 - The edit window leaves the name field empty for a name of the form `user:password@host` that an editor put into the file, and
   no text shows it.
 - `HostReader` reads the files again when the window becomes active, on a worker. `LatestRead` drops a result when

@@ -167,6 +167,9 @@ internal sealed class SessionsController
         Changed();
     }
 
+    /// <summary>The selected session when its host is not saved; else null.</summary>
+    internal SessionController? Unsaved => Selected is { Request.Saved: null } found ? found : null;
+
     /// <summary>Selects the next connected session of a saved host, after the selected one.</summary>
     internal void Select(string hostId)
     {
@@ -244,6 +247,7 @@ internal sealed class SessionsController
             _view.SetEnabled(command, selected is not null);
         }
         _view.SetEnabled(CommandId.ConnectAgain, selected?.HasEnded == true);
+        _view.SetEnabled(CommandId.SaveHost, selected is { Request.Saved: null });
         _view.SetEnabled(CommandId.ResetTerminal, selected?.State is SessionConnected);
         _view.SetEnabled(CommandId.DismissMessage, selected?.HasDismissible == true);
         _view.SetEnabled(CommandId.GoToQuestion, selected?.HasUnaskedQuestion == true);
@@ -290,13 +294,6 @@ internal sealed class SessionsController
     {
         switch (command)
         {
-            case CommandId.Connect:
-                _view.AskConnect(
-                    // Empty: a user or port here would win over the configuration file.
-                    new ConnectForm("", "", ""),
-                    Submit
-                );
-                break;
             case CommandId.ConnectAgain:
                 Selected?.Choose(MessageAction.ConnectAgain);
                 break;
@@ -375,39 +372,6 @@ internal sealed class SessionsController
                 break;
         }
         return true;
-    }
-
-    /// <summary>
-    /// Reads the Connect dialog. A user or port in the host field, as in <c>user@host:22</c>, goes
-    /// before the other fields.
-    /// </summary>
-    private string? Submit(ConnectForm fields)
-    {
-        var user = fields.User.Trim();
-        _services.Names.Add(user);
-        _services.Names.AddDestination(fields.Host.Trim());
-        if (Destination.Parse(fields.Host.Trim()) is not { } host)
-        {
-            return Messages.Get(UiText.ConnectBadHost);
-        }
-        var number = fields.Port.Trim();
-        var port = Destination.ParsePort(number);
-        if (port is null && number.Length > 0)
-        {
-            return Messages.Get(UiText.ConnectBadPort);
-        }
-        if (host.User is null && user.Length > 0 && !Destination.IsUser(user))
-        {
-            return Messages.Get(UiText.ConnectBadUser);
-        }
-        Open(
-            new Destination(
-                host.Host,
-                host.User ?? (user.Length == 0 ? null : user),
-                host.Port ?? port
-            )
-        );
-        return null;
     }
 
     private void ShowPictureCommands(SessionController? selected)

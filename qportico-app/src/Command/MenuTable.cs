@@ -13,6 +13,7 @@ public static class MenuTable
             [
                 new MenuCommand(CommandId.Connect, UiText.CommandConnect),
                 new MenuCommand(CommandId.OpenSavedHost, UiText.CommandOpenSavedHost),
+                new MenuCommand(CommandId.SaveHost, UiText.CommandSaveHost),
                 new MenuCommand(CommandId.ConnectAgain, UiText.CommandConnectAgain),
                 new MenuSeparator(),
                 new MenuCommand(CommandId.CloseTab, UiText.CommandCloseTab),

@@ -82,6 +82,11 @@ internal static class Gui
         var hosts = new HostStore(location.Folder, os, logs.CreateLogger<HostStore>(), names);
         // Before the window, which would otherwise show an empty list first.
         hosts.Load();
+        if (commandLine.Host is { } text && !MainController.CanOpen(hosts.Current.List, text))
+        {
+            Console.Error.WriteLine(CommandLine.BadHost(text, names).Error);
+            return Program.UsageError;
+        }
         using var workers = new Workers(logs.CreateLogger<Workers>());
         var activity = new UiActivity();
         var services = new AppServices(
@@ -128,7 +133,7 @@ internal static class Gui
                 status = AppBuilder
                     .Configure(() =>
                         new QPorticoApplication(
-                            () => ComposeMainWindow(services, commandLine.Destination, out hook),
+                            () => ComposeMainWindow(services, commandLine.Host, out hook),
                             keyboard,
                             logs.CreateLogger<QPorticoApplication>(),
                             workers
@@ -189,7 +194,7 @@ internal static class Gui
 
     private static MainWindow ComposeMainWindow(
         AppServices services,
-        Destination? destination,
+        string? host,
         out ShutdownHook hook
     )
     {
@@ -204,9 +209,9 @@ internal static class Gui
         window.Opened += (_, _) =>
         {
             StartWatchdog(services);
-            if (destination is not null)
+            if (host is not null)
             {
-                controller.Open(destination);
+                controller.OpenNamed(host);
             }
         };
         hook = new ShutdownHook(

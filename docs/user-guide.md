@@ -12,6 +12,9 @@ where to connect:
 qportico user@host.example:2222
 ```
 
+For a [saved host](#keep-a-list-of-your-hosts), enter its name: `qportico "Database, main"`. Uppercase and lowercase
+letters count as the same.
+
 A user or port that you leave out comes from your [SSH configuration file](#use-your-ssh-configuration-file). If it has
 none, QPortico uses your user name on this computer and port 22. Put an IPv6 address in brackets before a port:
 `user@[2001:db8::1]:2222`.
@@ -29,8 +32,10 @@ none, QPortico uses your user name on this computer and port 22. Put an IPv6 add
 1. Select **File > Connect**.
 2. Enter the host, and the user and the port if your SSH configuration file does not
    have them. The **Host** field also takes a whole destination such as
-   `user@host.example:2222`; its user and port go before the other fields.
-3. Select **Connect**. The session opens in a new tab.
+   `user@host.example:2222`; its user and port go before the other fields. The name of a
+   [saved host](#keep-a-list-of-your-hosts) works too.
+3. To keep the host in your list, select **Save this host**, and enter a name and a group.
+4. Select **Connect**. The session opens in a new tab.
 
 QPortico tries these ways to log in, in this order:
 
@@ -146,6 +151,9 @@ Each time opens a new tab. To return to an open session, right-click the host an
 3. Enter a user and a port only if this host needs its own. The line below each field says which value counts while the
    field is empty, and where it comes from.
 4. Select **Save**.
+
+To save a host while you connect, select **Save this host** in the **Connect** window. To save the host of an open
+session, select **File > Save Host...**.
 
 To start from a host that you have already used, right-click it under **Recent** and select **Save...**. To start from a
 name in your SSH configuration file, right-click it and select **Copy to Saved Hosts...**.

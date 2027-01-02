@@ -111,8 +111,19 @@ internal sealed class FakeMainView : IMainView
 
     public void ShowProtection(string? text, bool warning) => Protection = (text, warning);
 
-    public void AskConnect(ConnectForm fields, Func<ConnectForm, string?> submit) =>
-        (Connect, Submit) = (fields, submit);
+    public void AskConnect(
+        ConnectForm fields,
+        IReadOnlyList<HostGroupChoice> groups,
+        Action<ConnectForm, Action<string?>> submit
+    ) => (Connect, Submit) = (fields, form =>
+        {
+            Answers.Clear();
+            submit(form, Answers.Add);
+            return Answers.FirstOrDefault();
+        });
+
+    /// <summary>What the Connect dialog got for its last fields: an error, or null to close.</summary>
+    internal List<string?> Answers { get; } = [];
 
     /// <summary>The Preferences dialog: what it shows, and what takes its answer.</summary>
     internal (Preferences Shown, Func<Preferences, string?> Submit)? Preferences

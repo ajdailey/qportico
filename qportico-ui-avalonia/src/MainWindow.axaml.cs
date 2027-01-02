@@ -236,8 +236,11 @@ public sealed partial class MainWindow : Window, IMainView
     }
 
     /// <inheritdoc/>
-    public void AskConnect(ConnectForm fields, Func<ConnectForm, string?> submit) =>
-        ShowOver(new ConnectDialog(fields, submit));
+    public void AskConnect(
+        ConnectForm fields,
+        IReadOnlyList<HostGroupChoice> groups,
+        Action<ConnectForm, Action<string?>> submit
+    ) => ShowOver(new ConnectDialog(fields, groups, submit));
 
     /// <inheritdoc/>
     public IPreferencesView? ShowPreferences(

@@ -2,6 +2,7 @@ using Microsoft.Extensions.Logging;
 using QPortico.App.Command;
 using QPortico.App.Config;
 using QPortico.App.Connection;
+using QPortico.App.Hosts;
 using QPortico.App.I18n;
 using QPortico.App.View;
 
@@ -15,6 +16,7 @@ public sealed class MainController
     private readonly HelpController _help;
     private readonly SessionsController _sessions;
     private readonly HostsController _hosts;
+    private readonly ConnectController _connect;
     private readonly SettingsSaver _saver;
     private readonly PreferencesController _preferences;
     private bool _asking;
@@ -54,6 +56,7 @@ public sealed class MainController
             clock
         );
         _hosts = new HostsController(view, services, _saver, _sessions, work, IfOpen, clock);
+        _connect = new ConnectController(view, services, _sessions, _hosts.Changes);
         _preferences = new PreferencesController(
             view,
             _saver,
@@ -88,12 +91,31 @@ public sealed class MainController
     /// <param name="destination">Where to connect.</param>
     public void Open(Destination destination) => _sessions.Open(destination);
 
+    /// <summary>Opens a session from the command line; nothing unless <see cref="CanOpen"/>.</summary>
+    /// <param name="text">The name of a saved host, or a destination.</param>
+    public void OpenNamed(string text)
+    {
+        if (ConnectController.Find(_services.Hosts.Current.List, text) is { } request)
+        {
+            _sessions.Open(request);
+        }
+    }
+
+    /// <summary>Reports whether a text of the command line names a host.</summary>
+    /// <param name="hosts">The saved hosts.</param>
+    /// <param name="text">The text.</param>
+    public static bool CanOpen(HostList hosts, string text) =>
+        ConnectController.Find(hosts, text) is not null;
+
     private void Execute(CommandId command)
     {
         switch (command)
         {
             case CommandId.Exit:
                 RequestClose();
+                break;
+            case CommandId.Connect:
+                _connect.Show();
                 break;
             case CommandId.Preferences:
                 _preferences.Show();

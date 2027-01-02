@@ -34,11 +34,12 @@
     <value>No session is open.</value>
   </data>
   <data name="CliUsage" xml:space="preserve">
-    <value>Usage: qportico [options] [destination]
+    <value>Usage: qportico [options] [host]
 
-Destination: [user@]host[:port], for example user@host.example or
-user@[2001:db8::1]:2222, opens a session. What you leave out comes from
-~/.ssh/config; without it, your user name on this computer and port 22.
+Host opens a session. It is the name of a saved host, in quotation marks when
+it has a space, or [user@]host[:port], for example user@host.example or
+user@[2001:db8::1]:2222. What you leave out comes from ~/.ssh/config; without
+it, your user name on this computer and port 22.
 
 Options:
   -h, --help            Show this help and exit
@@ -210,6 +211,9 @@ For the options, run: qportico --help</value>
   <data name="CommandOpenSavedHost" xml:space="preserve">
     <value>_Open Saved Host...</value>
   </data>
+  <data name="CommandSaveHost" xml:space="preserve">
+    <value>_Save Host...</value>
+  </data>
   <data name="CommandConnectAgain" xml:space="preserve">
     <value>Connect _Again</value>
   </data>
@@ -295,8 +299,8 @@ For the options, run: qportico --help</value>
     <value>G_raphite</value>
   </data>
   <data name="CliBadDestination" xml:space="preserve">
-    <value>Not a host to connect to: {0}
-Use [user@]host[:port], for example user@host.example:2222
+    <value>Not a saved host and not a host to connect to: {0}
+Use the name of a saved host or [user@]host[:port], for example user@host.example:2222
 For the options, run: qportico --help</value>
   </data>
   <data name="WindowTitle" xml:space="preserve">
@@ -361,6 +365,12 @@ For the options, run: qportico --help</value>
   </data>
   <data name="ConnectBadUser" xml:space="preserve">
     <value>The user name has a control character, such as a tab. Delete the name and type it again.</value>
+  </data>
+  <data name="ConnectSave" xml:space="preserve">
+    <value>_Save this host</value>
+  </data>
+  <data name="ConnectIsSaved" xml:space="preserve">
+    <value>This is a host from your list. To connect, clear Save this host. To save another host, enter its address.</value>
   </data>
   <data name="ConnectBadPort" xml:space="preserve">
     <value>Enter a port from 1 to 65535.</value>

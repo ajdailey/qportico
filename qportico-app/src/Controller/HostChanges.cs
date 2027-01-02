@@ -32,6 +32,26 @@ internal sealed class HostChanges(
                 : list.With(after);
         });
 
+    /// <summary>Adds a host, unless its name or group does not fit the file.</summary>
+    /// <param name="host">The host.</param>
+    /// <param name="done">Called with the result after the panel shows it. Not called once the program ends.</param>
+    internal void Add(SavedHost host, Action<HostSave> done) =>
+        work.StartTask(
+            "add-host",
+            _ =>
+                services.Hosts.UpdateAsync(list =>
+                    list.CheckHostName(host.Name, host.Id) == NameProblem.Taken ? HostSave.NameTaken
+                    : host.GroupId is not null && list.FindGroup(host.GroupId) is null
+                        ? HostSave.GroupGone
+                    : list.With(host)
+                ),
+            result =>
+            {
+                changed();
+                done(result);
+            }
+        );
+
     /// <summary>Deletes a host, also from the recent ones.</summary>
     internal void Delete(SavedHost host)
     {

@@ -16,22 +16,15 @@ internal sealed class SessionController : ISessionInput, ISessionListener
     private readonly SessionsController _owner;
     private readonly TerminalSession _session;
     private readonly bool _hasPrimary;
-    private readonly LoginNotices _notices = new();
     private readonly ConfigNotices _configNotes;
     private readonly SessionAnswers _answers;
     private readonly QuestionDesk _questions;
-    private readonly AgentPauseNotice _pause;
+    private readonly SessionStrip _strip;
     private readonly string _questionKeys;
     private HostRequest _request;
     private Destination _destination;
-    private SessionMessage? _message;
-
-    /// <summary>The user has dismissed the message of <see cref="State"/>, and a later notice must not bring it back.</summary>
-    private bool _isStateRead;
     private TerminalModes _modes;
     private IReadOnlyList<HostBanner> _banners = [];
-    private HiddenOutput _hidden;
-    private SessionMessage? _work;
     private bool _isShown = true;
     private bool _closed;
 
@@ -52,15 +45,15 @@ internal sealed class SessionController : ISessionInput, ISessionListener
         _destination = request.Typed;
         _owner = owner;
         _configNotes = new ConfigNotices(owner.Seen);
+        _strip = new SessionStrip(view, _configNotes);
         _questions = new QuestionDesk(view, clock, owner.Changed);
         _answers = new SessionAnswers(
             owner,
             clock,
             Asked,
             () => Choose(MessageAction.Cancel),
-            route => _configNotes.Read(route.Doubt, _notices)
+            route => _configNotes.Read(route.Doubt, _strip.Notices)
         );
-        _pause = new AgentPauseNotice(ShowStrip);
         _questionKeys = Keymap.Defaults(services.Os.HasCommandKey).MenuText(CommandId.GoToQuestion);
         _hasPrimary = services.Os.HasPrimarySelection;
         Title = Name;
@@ -80,7 +73,7 @@ internal sealed class SessionController : ISessionInput, ISessionListener
     internal ISessionView View => _view;
 
     /// <summary>What the session does.</summary>
-    internal SessionState State { get; private set; } = new SessionConnecting();
+    internal SessionState State => _strip.State;
 
     /// <summary>The tab's title: the program's, the saved host's name, or the destination.</summary>
     internal string Title { get; private set; }
@@ -91,7 +84,7 @@ internal sealed class SessionController : ISessionInput, ISessionListener
     private string Name => _request.Saved?.Host.Name ?? _destination.ToString();
 
     /// <summary>True when the message can be dismissed.</summary>
-    internal bool HasDismissible => _message?.Actions.Contains(MessageAction.Dismiss) == true;
+    internal bool HasDismissible => _strip.HasDismissible;
 
     /// <summary>True when the host sent a banner.</summary>
     internal bool HasBanner => _banners.Count > 0;
@@ -100,7 +93,7 @@ internal sealed class SessionController : ISessionInput, ISessionListener
     internal bool ShowsBanner { get; private set; }
 
     /// <summary>True when the session can connect again.</summary>
-    internal bool HasEnded => _message?.Actions.Contains(MessageAction.ConnectAgain) == true;
+    internal bool HasEnded => _strip.HasEnded;
 
     /// <summary>True while a question shows that has not taken the focus.</summary>
     internal bool HasUnaskedQuestion => _questions.HasUnasked;
@@ -123,7 +116,7 @@ internal sealed class SessionController : ISessionInput, ISessionListener
         {
             _isShown = _view.IsShown;
             _session.SetShown(_isShown);
-            SeeNotes();
+            _strip.SeeNotes();
         }
     }
 
@@ -138,10 +131,9 @@ internal sealed class SessionController : ISessionInput, ISessionListener
     /// <summary>Shows a message over the others, or takes it away.</summary>
     internal void ShowWork(SessionMessage? message)
     {
-        if (!_closed && _work != message)
+        if (!_closed)
         {
-            _work = message;
-            ShowStrip();
+            _strip.ShowWork(message);
         }
     }
 
@@ -176,10 +168,7 @@ internal sealed class SessionController : ISessionInput, ISessionListener
 
     internal void DismissMessage()
     {
-        _message = null;
-        _isStateRead = true;
-        _notices.Clear();
-        ShowStrip();
+        _strip.Dismiss();
         _owner.Changed();
     }
 
@@ -270,7 +259,7 @@ internal sealed class SessionController : ISessionInput, ISessionListener
                 _owner.CancelPicture(this);
                 break;
             case MessageAction.AllowQuestions:
-                _pause.Resume();
+                _strip.Pause.Resume();
                 break;
             case MessageAction.CloseTab:
                 _owner.Close(this);
@@ -288,8 +277,7 @@ internal sealed class SessionController : ISessionInput, ISessionListener
             return;
         }
         var isLogin = state is SessionConnected && State is not SessionConnected;
-        State = state;
-        _isStateRead = false;
+        _strip.Enter(state);
         if (!state.IsLive)
         {
             _questions.End();
@@ -300,7 +288,7 @@ internal sealed class SessionController : ISessionInput, ISessionListener
         }
         if (state is SessionConnecting { Request: { } request })
         {
-            _notices.Clear();
+            _strip.Notices.Clear();
             _request = request;
             _destination = request.Typed;
             SetTitle(Name);
@@ -328,7 +316,7 @@ internal sealed class SessionController : ISessionInput, ISessionListener
             SessionTexts.Form(
                 question,
                 _destination,
-                _notices.ReplacedFor(question.JumpHost),
+                _strip.Notices.ReplacedFor(question.JumpHost),
                 _questionKeys
             ),
             answers =>
@@ -350,7 +338,7 @@ internal sealed class SessionController : ISessionInput, ISessionListener
     {
         if (!_closed)
         {
-            _pause.Show(pause);
+            _strip.Pause.Show(pause);
         }
     }
 
@@ -358,7 +346,7 @@ internal sealed class SessionController : ISessionInput, ISessionListener
     {
         if (!_closed)
         {
-            _pause.End(pause);
+            _strip.Pause.End(pause);
         }
     }
 
@@ -379,7 +367,7 @@ internal sealed class SessionController : ISessionInput, ISessionListener
         {
             return;
         }
-        add(_notices);
+        add(_strip.Notices);
         if (State is not SessionConnecting)
         {
             ShowMessage();
@@ -395,9 +383,25 @@ internal sealed class SessionController : ISessionInput, ISessionListener
             return;
         }
         _destination = Destination.Of(plan.Target);
-        _configNotes.Add(plan, _notices);
+        _configNotes.Add(plan, _strip.Notices);
         SetTitle(Name);
         ShowMessage();
+    }
+
+    /// <summary>Makes this a session of a host that the user has saved from it.</summary>
+    internal void SaveAs(SavedTarget saved)
+    {
+        if (_closed)
+        {
+            return;
+        }
+        _request = HostRequest.Of(saved);
+        _session.SaveAs(saved);
+        if (Title == _destination.ToString())
+        {
+            SetTitle(Name);
+        }
+        _owner.Changed();
     }
 
     /// <summary>Says so when the list has other settings for the saved host than the connection.</summary>
@@ -409,9 +413,9 @@ internal sealed class SessionController : ISessionInput, ISessionListener
             && _request.Saved is { } saved
             && find(saved.Host.Id) is { } now
             && !now.IsSameTarget(saved);
-        if (isChanged != _notices.IsHostChanged)
+        if (isChanged != _strip.Notices.IsHostChanged)
         {
-            _notices.IsHostChanged = isChanged;
+            _strip.Notices.IsHostChanged = isChanged;
             ShowMessage();
             _owner.Changed();
         }
@@ -429,8 +433,7 @@ internal sealed class SessionController : ISessionInput, ISessionListener
     {
         if (!_closed)
         {
-            _hidden = hidden;
-            ShowStrip();
+            _strip.ShowHidden(hidden);
         }
     }
 
@@ -443,40 +446,7 @@ internal sealed class SessionController : ISessionInput, ISessionListener
         _owner.Changed();
     }
 
-    private void ShowMessage()
-    {
-        _message = NoticeTexts.Message(State, _destination, _notices, _isStateRead);
-        ShowStrip();
-    }
-
-    private void ShowStrip()
-    {
-        _view.ShowMessage(Shown);
-        SeeNotes();
-    }
-
-    /// <summary>The lines of the configuration count as told once the message with them shows in the selected tab.</summary>
-    private void SeeNotes()
-    {
-        if (
-            _view.IsShown
-            && State is not SessionConnecting
-            && _message is { } message
-            && ReferenceEquals(message, Shown)
-        )
-        {
-            _configNotes.Shown(_notices);
-        }
-    }
-
-    /// <summary>What the strip shows. The state's message comes back once the output shows again.</summary>
-    private SessionMessage? Shown =>
-        _work
-        ?? (
-            State is SessionConnected
-                ? SessionTexts.Hidden(_hidden) ?? _pause.Message ?? _message
-                : _message
-        );
+    private void ShowMessage() => _strip.Show(_destination);
 
     private void ShowBanner(bool show)
     {

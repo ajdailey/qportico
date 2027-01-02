@@ -25,7 +25,8 @@ public sealed class ScreenReaderTests
                 new UiTasks(new UiActivity(), NullLogger.Instance)
             ),
         [typeof(CloseDialog)] = () => new CloseDialog("mock", _ => { }),
-        [typeof(ConnectDialog)] = () => new ConnectDialog(new("", "", ""), _ => null),
+        [typeof(ConnectDialog)] = () =>
+            new ConnectDialog(new("", "", ""), [new(null, "mock")], (_, _) => { }),
         [typeof(HostDialog)] = () =>
             new HostDialog(
                 new("mock", "mock", "", ""),

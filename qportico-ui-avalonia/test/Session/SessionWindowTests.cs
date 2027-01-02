@@ -69,6 +69,30 @@ public sealed class SessionWindowTests : IDisposable
     }
 
     [AvaloniaFact]
+    public async Task Connect_saves_the_host_and_then_closes()
+    {
+        _fixture.Choose(CommandId.Connect);
+        var dialog = await Dialog<ConnectDialog>();
+        var save = dialog.FindControl<CheckBox>("SaveBox")!;
+        var name = dialog.FindControl<TextBox>("NameBox")!;
+        Assert.False(save.IsChecked);
+        Assert.False(name.IsEffectivelyVisible);
+        dialog.FindControl<TextBox>("HostBox")!.Text = "ann@river";
+
+        save.IsChecked = true;
+        dialog.UpdateLayout();
+        Assert.True(name.IsEffectivelyVisible);
+        Assert.Equal("river", name.Text);
+        AccessKeys.CheckControls(dialog);
+        name.Text = "River";
+        WindowFixture.Click(dialog.FindControl<Button>("ConnectButton")!);
+        Assert.False(dialog.FindControl<Button>("ConnectButton")!.IsEnabled);
+
+        await Wait.Until(() => Window.OwnedWindows.Count == 0);
+        await Wait.Until(() => _fixture.Session.Tab.Title == "River");
+    }
+
+    [AvaloniaFact]
     public async Task Enter_does_not_trust_an_unknown_host()
     {
         SshTrust? trusted = null;

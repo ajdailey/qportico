@@ -23,6 +23,19 @@ internal sealed class HostChoices(
 {
     private HostList List => services.Hosts.Current.List;
 
+    /// <summary>
+    /// Opens the edit window to save the host of a session: what the user typed, so that the configuration file still
+    /// counts for the rest.
+    /// </summary>
+    internal void Save(SessionController session) =>
+        editor.New(Typed(session.Request.Typed), host =>
+        {
+            if (SavedTarget.Find(List, host.Id) is { } saved)
+            {
+                session.SaveAs(saved);
+            }
+        });
+
     /// <summary>Runs a choice.</summary>
     /// <param name="row">The row it was made on; null for none.</param>
     /// <param name="action">The choice.</param>
@@ -136,12 +149,7 @@ internal sealed class HostChoices(
                 );
                 break;
             case HostAction.Save when saved is null:
-                editor.New(
-                    New(typed.Host, typed.Host) with
-                    {
-                        Settings = new HostSettings(typed.User, typed.Port),
-                    }
-                );
+                editor.New(Typed(typed));
                 break;
             case HostAction.CopyAddress:
                 Copy(saved?.Host.Address ?? typed.Host);
@@ -170,6 +178,16 @@ internal sealed class HostChoices(
 
     private void Copy(string address) =>
         view.CopyText(address, () => view.ShowNotice(Messages.Get(UiText.NoticeNotCopied)));
+
+    private static SavedHost Typed(Destination typed) =>
+        New(typed.Host, typed.Host) with
+        {
+            // A user that cannot be saved can be a password, and the window would show it.
+            Settings = new HostSettings(
+                typed.User is { } user && HostRules.IsUser(user) ? user : null,
+                typed.Port
+            ),
+        };
 
     private static SavedHost New(string name, string address) =>
         new(HostList.NewId(), name, address);

@@ -38,7 +38,7 @@ public sealed class ProgramTests : IDisposable
     }
 
     [Theory]
-    [InlineData("me:flagword@two words")]
+    [InlineData("me:flagword@two\twords")]
     [InlineData("--me:flagword@river")]
     public void An_error_shows_no_name_that_can_have_a_password(string argument)
     {
@@ -106,6 +106,25 @@ public sealed class ProgramTests : IDisposable
         Assert.Equal("mock", File.ReadAllText(file));
     }
 
+    [Theory]
+    [InlineData("two words", "two words")]
+    [InlineData("me:flagword@two words", "...@two words")]
+    public async Task A_name_that_no_saved_host_has_ends_with_a_message(string name, string shown)
+    {
+        using var folder = new TemporaryFolder();
+
+        await FailsAsync(
+            folder,
+            folder.Path,
+            display: null,
+            Messages.Format(UiText.CliBadDestination, shown),
+            Program.UsageError,
+            "--settings",
+            folder.Path,
+            name
+        );
+    }
+
     /// <summary>No display named, and one that does not exist.</summary>
     [Theory]
     [InlineData(null)]
@@ -144,6 +163,23 @@ public sealed class ProgramTests : IDisposable
         string? display,
         UiText message,
         params string[] options
+    ) =>
+        await FailsAsync(
+            folder,
+            home,
+            display,
+            Messages.Get(message),
+            StartFailure.Status,
+            options
+        );
+
+    private static async Task FailsAsync(
+        TemporaryFolder folder,
+        string home,
+        string? display,
+        string message,
+        int status,
+        params string[] options
     )
     {
         Assert.SkipUnless(OperatingSystem.IsLinux(), "Only here a test can take the display away.");
@@ -166,8 +202,8 @@ public sealed class ProgramTests : IDisposable
         var (code, output, errors) = await ChildProcess.RunAsync(start);
 
         Assert.Equal("", output);
-        Assert.Equal(Messages.Get(message) + "\n", errors);
-        Assert.Equal(StartFailure.Status, code);
+        Assert.Equal(message + "\n", errors);
+        Assert.Equal(status, code);
     }
 
     private int Run(string argument) =>

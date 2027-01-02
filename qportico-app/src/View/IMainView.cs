@@ -85,10 +85,16 @@ public interface IMainView
 
     /// <summary>Opens the Connect dialog.</summary>
     /// <param name="fields">What the fields start with.</param>
+    /// <param name="groups">The groups in which the host can be saved.</param>
     /// <param name="submit">
-    /// Takes the fields; returns the error to show, or null to close the dialog.
+    /// Takes the fields, and a function for the error to show, or for null to close the dialog. It can be called later; until
+    /// then the dialog takes no other answer. A dialog that the user has closed ignores it.
     /// </param>
-    void AskConnect(ConnectForm fields, Func<ConnectForm, string?> submit);
+    void AskConnect(
+        ConnectForm fields,
+        IReadOnlyList<HostGroupChoice> groups,
+        Action<ConnectForm, Action<string?>> submit
+    );
 
     /// <summary>Opens the Preferences dialog, unless it is open.</summary>
     /// <param name="current">What it shows first.</param>

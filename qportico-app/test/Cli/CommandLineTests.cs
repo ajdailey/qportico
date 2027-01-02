@@ -1,7 +1,6 @@
 using System.Text.RegularExpressions;
 using Microsoft.Extensions.Logging;
 using QPortico.App.Cli;
-using QPortico.App.Connection;
 using QPortico.App.I18n;
 using QPortico.Core.Logging;
 
@@ -51,7 +50,7 @@ public sealed class CommandLineTests
         var parsed = CommandLine.Parse(["--log", "me@river:2222"], _names);
 
         Assert.Equal(CommandAction.OpenWindow, parsed.Action);
-        Assert.Equal(new Destination("river", "me", 2222), parsed.Destination);
+        Assert.Equal("me@river:2222", parsed.Host);
         Assert.StartsWith(
             "Unexpected argument: b\n",
             CommandLine.Parse(["a", "b"], _names).Error,
@@ -122,9 +121,25 @@ public sealed class CommandLineTests
     [Fact]
     public void A_text_that_is_no_host_is_an_error_that_names_it()
     {
-        var parsed = CommandLine.Parse(["two words"], _names);
+        var parsed = CommandLine.Parse(["two\u0001words"], _names);
 
         Assert.Equal(CommandAction.Fail, parsed.Action);
-        Assert.Contains("two words", parsed.Error, StringComparison.Ordinal);
+        Assert.StartsWith("Not a saved host", parsed.Error, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void The_error_for_an_unknown_name_hides_what_can_be_a_password() =>
+        Assert.StartsWith(
+            "Not a saved host and not a host to connect to: ...",
+            CommandLine.BadHost("me:flagword@two words", _names).Error,
+            StringComparison.Ordinal
+        );
+
+    /// <summary>Only the list of hosts tells whether there is one.</summary>
+    [Fact]
+    public void A_text_that_can_be_the_name_of_a_saved_host_is_passed_on()
+    {
+        Assert.Equal("two words", CommandLine.Parse(["two words"], _names).Host);
+        Assert.Equal("Database, main", CommandLine.Parse(["--log", "Database, main"], _names).Host);
     }
 }

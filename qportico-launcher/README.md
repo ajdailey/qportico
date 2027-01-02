@@ -11,7 +11,7 @@ exit status.
 | 4 | The system asked the program to end and the window did not close within 3 s |
 
 `Gui` creates the services, the SSH and terminal modules included, runs the window
-and closes the services. A destination on the command line opens once the window
+and closes the services. A saved host or a destination on the command line opens once the window
 shows. `Program` makes the one `SecretNames` list for the command line and the log.
 Before the toolkit starts, `Gui` keeps the memory out of dumps and refuses message buses on another computer.
 `UiFailures` logs an exception that escapes an event on the UI thread and lets

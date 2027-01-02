@@ -54,6 +54,20 @@
           />
         </Grid>
         <TextBlock x:Name="HintText" TextWrapping="Wrap" />
+        <CheckBox x:Name="SaveBox" />
+        <Grid
+          x:Name="SaveArea"
+          IsVisible="False"
+          ColumnDefinitions="Auto,*"
+          RowDefinitions="Auto,Auto"
+          RowSpacing="10"
+          ColumnSpacing="12"
+        >
+          <Label x:Name="NameLabel" Target="NameBox" VerticalAlignment="Center" />
+          <TextBox x:Name="NameBox" Grid.Column="1" />
+          <Label x:Name="GroupLabel" Grid.Row="1" Target="GroupBox" VerticalAlignment="Center" />
+          <ComboBox x:Name="GroupBox" Grid.Row="1" Grid.Column="1" HorizontalAlignment="Stretch" />
+        </Grid>
       </StackPanel>
     </ScrollViewer>
   </DockPanel>

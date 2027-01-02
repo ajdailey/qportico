@@ -20,6 +20,7 @@ internal sealed class HostsController
     private readonly HostEditController _editor;
     private readonly HostChanges _changes;
     private readonly HostReader _reader;
+    private readonly HostChoices _choices;
     private Dictionary<string, HostRow> _rows = [];
     private HostPanelContent? _shown;
     private HostSearch _search = new("");
@@ -89,7 +90,7 @@ internal sealed class HostsController
         _view.Toggled += (key, isOpen) =>
             Save(hosts => hosts with { Closed = hosts.Closed.With(key, !isOpen) });
         _view.Resized += width => Save(hosts => hosts with { Width = width });
-        var choices = new HostChoices(view, services, sessions, _editor, _changes, _reader.Read);
+        _choices = new HostChoices(view, services, sessions, _editor, _changes, _reader.Read);
         _view.Chosen += (key, action, groupId) =>
         {
             if (action == HostAction.Checked)
@@ -98,7 +99,7 @@ internal sealed class HostsController
                 Show();
                 return;
             }
-            choices.Run(Row(key), action, groupId);
+            _choices.Run(Row(key), action, groupId);
         };
         sessions.ConnectedChanged += Show;
         sessions.LoggedIn += request =>
@@ -114,6 +115,9 @@ internal sealed class HostsController
         SetShown(Settings.IsShown);
         Show();
     }
+
+    /// <summary>Saves a host beside the edit window.</summary>
+    internal HostChanges Changes => _changes;
 
     private HostPanelSettings Settings => _saver.Latest.Hosts;
 
@@ -136,6 +140,12 @@ internal sealed class HostsController
                     Save(hosts => hosts with { IsShown = true });
                 }
                 _view.FocusSearch();
+                return true;
+            case CommandId.SaveHost:
+                if (_sessions.Unsaved is { } session)
+                {
+                    _choices.Save(session);
+                }
                 return true;
             default:
                 return false;

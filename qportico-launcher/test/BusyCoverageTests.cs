@@ -75,6 +75,11 @@ public sealed class BusyCoverageTests
             "App.Controller.HostChanges#Save",
             _busyTask
         ),
+        ["App.Controller.HostChanges#Add"] = new(
+            Shows.Busy,
+            "App.Controller.HostChanges#Add",
+            _busyTask
+        ),
         ["App.Controller.HostChanges#StartNew"] = new(
             Shows.Busy,
             "App.Controller.HostChanges#StartNew",

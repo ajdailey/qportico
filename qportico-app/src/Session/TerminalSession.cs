@@ -125,6 +125,9 @@ internal sealed class TerminalSession : IAttemptOwner
     /// <summary>Connects again; does nothing unless the session has ended.</summary>
     internal void ConnectAgain() => Send(ConnectAgain);
 
+    /// <summary>Uses a saved host from the next attempt on, in place of what was typed.</summary>
+    internal void SaveAs(SavedTarget saved) => Send(_ => _request = HostRequest.Of(saved));
+
     /// <summary>Ends the attempt or the connection.</summary>
     internal void Cancel() => Send(_ => _attempt?.Cancel());
 

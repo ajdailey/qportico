@@ -183,6 +183,9 @@ public enum UiText
     /// <summary>Shows the saved hosts, ready for a search.</summary>
     CommandOpenSavedHost,
 
+    /// <summary>Saves the host of the session in the list.</summary>
+    CommandSaveHost,
+
     /// <summary>Connects an ended session again.</summary>
     CommandConnectAgain,
 
@@ -380,6 +383,12 @@ public enum UiText
 
     /// <summary>The user field is not a user name.</summary>
     ConnectBadUser,
+
+    /// <summary>A check box of the Connect dialog.</summary>
+    ConnectSave,
+
+    /// <summary>The host field has the name of a saved host, and the user wants to save it.</summary>
+    ConnectIsSaved,
 
     /// <summary>The port field is not a port.</summary>
     ConnectBadPort,

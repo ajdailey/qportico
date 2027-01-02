@@ -9,6 +9,9 @@ public enum CommandId
     /// <summary>Shows the saved hosts, ready for a search.</summary>
     OpenSavedHost,
 
+    /// <summary>Saves the host of the session in the list.</summary>
+    SaveHost,
+
     /// <summary>Connects the ended session again.</summary>
     ConnectAgain,
 

@@ -1,5 +1,6 @@
 using Microsoft.Extensions.Logging;
 using QPortico.App.Connection;
+using QPortico.App.Hosts;
 using QPortico.App.I18n;
 using QPortico.Core.Logging;
 using QPortico.Core.Util;
@@ -12,14 +13,14 @@ namespace QPortico.App.Cli;
 /// <param name="Level">The level logged to standard error.</param>
 /// <param name="DebugLogFile">True to write the debug log file for this run.</param>
 /// <param name="Error">The message for <see cref="CommandAction.Fail"/>, else null.</param>
-/// <param name="Destination">The host to open a session on, or null.</param>
+/// <param name="Host">The saved host or the destination to open a session on; null for none.</param>
 public sealed record CommandLine(
     CommandAction Action,
     string? Settings = null,
     LogLevel Level = LogLevel.Warning,
     bool DebugLogFile = false,
     string? Error = null,
-    Destination? Destination = null
+    string? Host = null
 )
 {
     /// <summary>
@@ -64,21 +65,31 @@ public sealed record CommandLine(
                 case ['-', ..]:
                     return Fail(UiText.CliUnknownOption, argument, names);
                 default:
-                    if (parsed.Destination is not null)
+                    if (parsed.Host is not null)
                     {
                         return Fail(UiText.CliUnexpectedArgument, argument, names);
                     }
                     names.AddDestination(argument);
-                    if (Destination.Parse(argument) is not { } destination)
+                    if (
+                        Destination.Parse(argument) is null
+                        && HostRules.CheckName(argument) != NameProblem.None
+                    )
                     {
-                        return Fail(UiText.CliBadDestination, argument, names);
+                        return BadHost(argument, names);
                     }
-                    parsed = parsed with { Destination = destination };
+                    // Only the list knows whether it has the name.
+                    parsed = parsed with { Host = argument };
                     break;
             }
         }
         return parsed;
     }
+
+    /// <summary>Returns the error for a text that is neither a saved host nor a destination.</summary>
+    /// <param name="text">The text.</param>
+    /// <param name="names">Hides a user that can have a password.</param>
+    public static CommandLine BadHost(string text, SecretNames names) =>
+        Fail(UiText.CliBadDestination, text, names);
 
     /// <summary>
     /// Names an argument without a user that can have a password, and without the characters that would control the

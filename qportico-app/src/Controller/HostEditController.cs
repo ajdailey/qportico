@@ -50,6 +50,16 @@ internal sealed class HostEditController(
             null
         );
 
+    /// <summary>Returns the groups to choose from, none first.</summary>
+    internal static IReadOnlyList<HostGroupChoice> Groups(HostList list) =>
+        [
+            new HostGroupChoice(null, Messages.Get(UiText.HostGroupNone)),
+            .. list
+                .Groups.Where(group => group.Flaws == HostFlaws.None)
+                .OrderBy(group => group.Name, StringComparer.CurrentCultureIgnoreCase)
+                .Select(group => new HostGroupChoice(group.Id, group.Name)),
+        ];
+
     private void Open(SavedHost host, string title, bool isNew, Action<SavedHost>? then)
     {
         var flaws = List.FlawsOf(host);
@@ -61,14 +71,7 @@ internal sealed class HostEditController(
             },
             Options(title, flaws, host.Name) with
             {
-                Groups =
-                [
-                    new HostGroupChoice(null, Messages.Get(UiText.HostGroupNone)),
-                    .. List
-                        .Groups.Where(group => group.Flaws == HostFlaws.None)
-                        .OrderBy(group => group.Name, StringComparer.CurrentCultureIgnoreCase)
-                        .Select(group => new HostGroupChoice(group.Id, group.Name)),
-                ],
+                Groups = Groups(List),
             }
         );
         window.Edited += form => sources.Find(form, List.FindGroup(form.GroupId), window);
