@@ -7,6 +7,7 @@ using Avalonia.Threading;
 using Avalonia.VisualTree;
 using QPortico.App.Command;
 using QPortico.Ui.Dialogs;
+using QPortico.Ui.Platform;
 
 namespace QPortico.Ui.Tests.Dialogs;
 
@@ -83,7 +84,7 @@ public sealed class ScreenFitTests : IDisposable
         WindowFixture.Click(window.FindControl<Button>("ConnectButton")!);
         Settle(window);
 
-        Assert.True(window.FindControl<TextBlock>("ErrorText")!.IsVisible);
+        Assert.True(window.FindControl<LiveArea>("ErrorArea")!.IsOpen);
         Assert.True(
             window.Position.Y + window.ClientSize.Height + ScreenFit.TitleBar <= area.Bottom
         );

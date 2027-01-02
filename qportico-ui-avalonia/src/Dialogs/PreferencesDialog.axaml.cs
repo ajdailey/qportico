@@ -117,8 +117,7 @@ internal sealed partial class PreferencesDialog : Window, IPreferencesView
         OkButton.Click += (_, _) =>
         {
             var error = submit(Chosen());
-            ErrorText.Text = error;
-            ErrorText.IsVisible = error is not null;
+            ErrorArea.Show(ErrorText, error);
             if (error is null)
             {
                 Close();

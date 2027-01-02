@@ -11,6 +11,7 @@ using QPortico.App.Command;
 using QPortico.App.I18n;
 using QPortico.App.Tests.Session;
 using QPortico.Terminal.Engine;
+using QPortico.Ui.Platform;
 using QPortico.Ui.Terminal;
 
 namespace QPortico.Ui.Tests.Session;
@@ -227,10 +228,10 @@ public sealed class PictureWindowTests : IDisposable
     {
         var shell = await Open();
         var size = Terminal.Cells;
-        var strip = _fixture.Session.FindControl<Border>("Strip")!;
+        var strip = _fixture.Session.FindControl<LiveArea>("StripArea")!;
 
         shell.Send("\ePq#1~");
-        await Wait.Until(() => strip.IsVisible);
+        await Wait.Until(() => strip.IsOpen);
 
         Assert.Equal(
             Messages.Get(UiText.SessionPictureArriving),
@@ -239,10 +240,12 @@ public sealed class PictureWindowTests : IDisposable
         AccessKeys.CheckControls(strip);
         Window.UpdateLayout();
         Assert.Equal(size, Terminal.Cells);
-        WindowFixture.Click(strip.GetVisualDescendants().OfType<Button>().Single());
+        WindowFixture.Click(
+            strip.GetVisualDescendants().OfType<Button>().Single(each => each is not RepeatButton)
+        );
         shell.Send("end");
         await Wait.Until(() => Text().Contains("end", StringComparison.Ordinal));
-        await Wait.Until(() => !strip.IsVisible);
+        await Wait.Until(() => !strip.IsOpen);
         Assert.Empty(Terminal.Frame!.Pictures);
     }
 
@@ -261,7 +264,7 @@ public sealed class PictureWindowTests : IDisposable
         shell.Send("ready");
         await Wait.Until(() => Text().Contains("ready", StringComparison.Ordinal));
         // The strip that says "Connecting" is gone.
-        await Wait.Until(() => !_fixture.Session.FindControl<Border>("Strip")!.IsVisible);
+        await Wait.Until(() => !_fixture.Session.FindControl<LiveArea>("StripArea")!.IsOpen);
         // A picture that comes before the size of the window is cut at the old one.
         Window.UpdateLayout();
         await Wait.Until(() => Terminal.Frame!.Size == Terminal.Cells);

@@ -1,25 +1,26 @@
 <UserControl
   xmlns="https://github.com/avaloniaui"
   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:platform="using:QPortico.Ui.Platform"
   x:Class="QPortico.Ui.Session.SessionView"
 >
   <Grid RowDefinitions="Auto,*,Auto" ColumnDefinitions="*,Auto">
-    <Border
-      x:Name="BannerPanel"
-      Grid.ColumnSpan="2"
-      IsVisible="False"
-      Padding="12,8"
-      BorderThickness="4,0,0,1"
-      BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
-      Background="{DynamicResource SystemControlBackgroundAltHighBrush}"
-    >
-      <DockPanel>
-        <TextBlock x:Name="BannerMark" DockPanel.Dock="Top" FontWeight="Bold" Margin="0,0,0,4" />
-        <ScrollViewer x:Name="BannerScroll" Focusable="True">
-          <StackPanel x:Name="BannerTexts" />
-        </ScrollViewer>
-      </DockPanel>
-    </Border>
+    <platform:LiveArea x:Name="BannerArea" Grid.ColumnSpan="2">
+      <Border
+        x:Name="BannerPanel"
+        Padding="12,8"
+        BorderThickness="4,0,0,1"
+        BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+        Background="{DynamicResource SystemControlBackgroundAltHighBrush}"
+      >
+        <DockPanel>
+          <TextBlock x:Name="BannerMark" DockPanel.Dock="Top" FontWeight="Bold" Margin="0,0,0,4" />
+          <ScrollViewer x:Name="BannerScroll" Focusable="True">
+            <StackPanel x:Name="BannerTexts" />
+          </ScrollViewer>
+        </DockPanel>
+      </Border>
+    </platform:LiveArea>
     <Decorator x:Name="TerminalHost" Grid.Row="1" />
     <ScrollBar
       x:Name="Scrollback"
@@ -30,30 +31,37 @@
       Visibility="Visible"
       Focusable="False"
     />
-    <Border
-      x:Name="Strip"
+    <platform:LiveArea
+      x:Name="StripArea"
       Grid.Row="2"
       Grid.ColumnSpan="2"
       VerticalAlignment="Bottom"
-      IsVisible="False"
-      Padding="12,8"
-      BorderThickness="4,1,0,0"
-      Background="{DynamicResource SystemControlBackgroundAltHighBrush}"
     >
-      <DockPanel x:Name="StripRow">
-        <StackPanel
-          x:Name="StripButtons"
-          DockPanel.Dock="Right"
-          Orientation="Horizontal"
-          Spacing="8"
-          Margin="12,0,0,0"
-          VerticalAlignment="Center"
-        />
-        <ScrollViewer MaxHeight="200">
-          <SelectableTextBlock x:Name="StripText" TextWrapping="Wrap" VerticalAlignment="Center" />
-        </ScrollViewer>
-      </DockPanel>
-    </Border>
+      <Border
+        x:Name="Strip"
+        Padding="12,8"
+        BorderThickness="4,1,0,0"
+        Background="{DynamicResource SystemControlBackgroundAltHighBrush}"
+      >
+        <DockPanel x:Name="StripRow">
+          <StackPanel
+            x:Name="StripButtons"
+            DockPanel.Dock="Right"
+            Orientation="Horizontal"
+            Spacing="8"
+            Margin="12,0,0,0"
+            VerticalAlignment="Center"
+          />
+          <ScrollViewer MaxHeight="200">
+            <SelectableTextBlock
+              x:Name="StripText"
+              TextWrapping="Wrap"
+              VerticalAlignment="Center"
+            />
+          </ScrollViewer>
+        </DockPanel>
+      </Border>
+    </platform:LiveArea>
     <Panel x:Name="QuestionHost" Grid.Row="1" Grid.RowSpan="2" Grid.ColumnSpan="2" />
   </Grid>
 </UserControl>

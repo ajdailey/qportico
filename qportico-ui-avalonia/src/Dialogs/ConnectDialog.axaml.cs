@@ -33,8 +33,7 @@ internal sealed partial class ConnectDialog : Window
             var error = submit(
                 new ConnectForm(HostBox.Text ?? "", UserBox.Text ?? "", PortBox.Text ?? "")
             );
-            ErrorText.Text = error;
-            ErrorText.IsVisible = error is not null;
+            ErrorArea.Show(ErrorText, error);
             if (error is null)
             {
                 Close();

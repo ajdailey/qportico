@@ -1,6 +1,7 @@
 <Window
   xmlns="https://github.com/avaloniaui"
   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:platform="using:QPortico.Ui.Platform"
   x:Class="QPortico.Ui.Dialogs.ConnectDialog"
   Icon="avares://QPortico.Ui.Avalonia/icons/qportico.ico"
   Width="420"
@@ -12,14 +13,15 @@
   <DockPanel>
     <!-- Below the scrolled part, so that a small screen cuts neither off. -->
     <StackPanel DockPanel.Dock="Bottom">
-      <TextBlock
-        x:Name="ErrorText"
-        IsVisible="False"
-        TextWrapping="Wrap"
-        Foreground="{DynamicResource SystemControlErrorTextForegroundBrush}"
-        Margin="20,8,20,0"
-        AutomationProperties.LiveSetting="Assertive"
-      />
+      <platform:LiveArea x:Name="ErrorArea">
+        <TextBlock
+          x:Name="ErrorText"
+          TextWrapping="Wrap"
+          Foreground="{DynamicResource SystemControlErrorTextForegroundBrush}"
+          Margin="20,8,20,0"
+          AutomationProperties.LiveSetting="Assertive"
+        />
+      </platform:LiveArea>
       <StackPanel
         Orientation="Horizontal"
         HorizontalAlignment="Right"

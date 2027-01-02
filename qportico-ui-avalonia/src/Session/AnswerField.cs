@@ -1,9 +1,11 @@
+using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Media;
 using QPortico.App.I18n;
 using QPortico.App.View;
 using QPortico.Core.Security;
+using QPortico.Ui.Platform;
 using QPortico.Ui.Secrets;
 
 namespace QPortico.Ui.Session;
@@ -58,7 +60,12 @@ internal sealed record AnswerField(
             Messages.Get(UiText.SecretCapsLock)
         );
         var box = new SecretField { Texts = texts };
-        var notice = new TextBlock { TextWrapping = TextWrapping.Wrap, IsVisible = false };
+        var notice = new TextBlock
+        {
+            TextWrapping = TextWrapping.Wrap,
+            Margin = new Thickness(0, 4, 0, 0),
+        };
+        var area = new LiveArea { Child = notice };
         AutomationProperties.SetLiveSetting(notice, AutomationLiveSetting.Polite);
         box.Changed += (_, _) => Tell(null);
         box.CapsLockChanged += (_, _) => Tell(null);
@@ -77,7 +84,7 @@ internal sealed record AnswerField(
             );
         return new(
             box,
-            new StackPanel { Spacing = 4, Children = { box, notice } },
+            new StackPanel { Children = { box, area } },
             box.Take,
             box.Clear,
             () => { },
@@ -93,8 +100,7 @@ internal sealed record AnswerField(
                 box.IsCapsLockOn ? texts.CapsLock : null,
                 box.HasInvisible ? Messages.Get(UiText.SecretInvisible) : null,
             ];
-            notice.Text = string.Join('\n', lines.Where(line => line is not null));
-            notice.IsVisible = notice.Text.Length > 0;
+            area.Show(notice, string.Join('\n', lines.Where(line => line is not null)));
         }
     }
 }

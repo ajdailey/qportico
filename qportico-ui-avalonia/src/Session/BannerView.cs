@@ -3,6 +3,7 @@ using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Media;
 using QPortico.App.View;
+using QPortico.Ui.Platform;
 
 namespace QPortico.Ui.Session;
 
@@ -21,13 +22,15 @@ internal sealed class BannerView
 
     private readonly Panel _panel;
     private readonly TextBlock _mark = NewMark();
+    private readonly LiveArea _markArea = new();
     private readonly SelectableTextBlock _text = NewText();
 
     /// <param name="panel">Gets the banners, one below the other.</param>
     internal BannerView(Panel panel)
     {
         _panel = panel;
-        _panel.Children.AddRange([_mark, _text]);
+        _markArea.Child = _mark;
+        _panel.Children.AddRange([_markArea, _text]);
         AutomationProperties.SetLiveSetting(_mark, AutomationLiveSetting.Polite);
         AutomationProperties.SetLiveSetting(_text, AutomationLiveSetting.Polite);
     }
@@ -39,15 +42,13 @@ internal sealed class BannerView
         for (var i = 0; i < banners.Count - 1; i++)
         {
             var (mark, text) = (NewMark(), NewText());
+            mark.IsVisible = banners[i].Mark is not null;
             Fill(mark, text, banners[i], isFirst: i == 0);
             _panel.Children.InsertRange(i * 2, [mark, text]);
         }
-        Fill(
-            _mark,
-            _text,
-            banners.Count > 0 ? banners[^1] : new HostBanner(null, ""),
-            isFirst: banners.Count < 2
-        );
+        var last = banners.Count > 0 ? banners[^1] : new HostBanner(null, "");
+        _markArea.IsOpen = last.Mark is not null;
+        Fill(_mark, _text, last, isFirst: banners.Count < 2);
     }
 
     private static void Fill(
@@ -57,7 +58,6 @@ internal sealed class BannerView
         bool isFirst
     )
     {
-        mark.IsVisible = banner.Mark is not null;
         mark.Text = banner.Mark;
         mark.Margin = new Thickness(0, isFirst ? 0 : _gap, 0, 0);
         text.Text = banner.Text;

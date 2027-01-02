@@ -35,6 +35,11 @@ the tabs and what a tab shows, `Dialogs` the Connect, Preferences and close dial
   not use `SystemAccentColor` for a text: it can be any color.
 - `Dialogs.Modal` limits each window to the height of the screen with `ScreenFit`. Put what can get high into a
   `ScrollViewer`, and the buttons and the error below it.
+- `Platform.LiveArea` holds each message that appears by itself: an error of a dialog, the strip and the banner of a
+  session, the notice below a password field. Do not hide such a text with `IsVisible`, or a screen reader on Windows does
+  not say it.
+- Call `Platform.PeerTree.Connect` for a part of a window that shows again with a field for the focus. Without it a screen
+  reader gets no name for the field.
 - `Platform.Desktop` calls the clipboard, the file manager and the browser through
   `UiTasks`, which logs a failure and calls back. The Copy buttons of the dialogs use
   it too, as does the link in `AboutDialog`; their notice shows in the main window.

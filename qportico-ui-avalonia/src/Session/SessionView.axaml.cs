@@ -156,7 +156,7 @@ internal sealed partial class SessionView : UserControl, ISessionView
     public void ShowMessage(SessionMessage? message)
     {
         var hadFocus = Strip.IsKeyboardFocusWithin;
-        Strip.IsVisible = message is not null;
+        StripArea.IsOpen = message is not null;
         StripButtons.Children.Clear();
         if (message is not null)
         {
@@ -175,7 +175,7 @@ internal sealed partial class SessionView : UserControl, ISessionView
                         or MessageAction.ShowOutput
                         or MessageAction.CancelPicture
             );
-            Grid.SetRow(Strip, isShort ? 1 : 2);
+            Grid.SetRow(StripArea, isShort ? 1 : 2);
             // It follows a click in a question, which leaves this place free, however many lines the text has.
             StripButtons.VerticalAlignment = message.Actions.Contains(MessageAction.AllowQuestions)
                 ? VerticalAlignment.Bottom
@@ -198,7 +198,7 @@ internal sealed partial class SessionView : UserControl, ISessionView
     public void ShowBanner(IReadOnlyList<HostBanner>? banners)
     {
         var hadFocus = BannerPanel.IsKeyboardFocusWithin;
-        BannerPanel.IsVisible = banners is not null;
+        BannerArea.IsOpen = BannerMark.IsVisible = banners is not null;
         _banners.Show(banners ?? []);
         if (hadFocus && banners is null)
         {

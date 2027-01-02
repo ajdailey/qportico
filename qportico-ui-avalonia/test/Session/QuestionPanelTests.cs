@@ -9,6 +9,7 @@ using Avalonia.VisualTree;
 using QPortico.App.I18n;
 using QPortico.App.View;
 using QPortico.Core.Security;
+using QPortico.Ui.Platform;
 using QPortico.Ui.Secrets;
 using QPortico.Ui.Session;
 using QPortico.Ui.Tests.Secrets;
@@ -379,8 +380,8 @@ public sealed class QuestionPanelTests : IDisposable
         Password
             .GetVisualParent()!
             .GetVisualChildren()
-            .OfType<TextBlock>()
-            .Where(block => block.IsVisible)
-            .Select(block => block.Text)
+            .OfType<LiveArea>()
+            .Where(area => area.IsOpen)
+            .Select(area => ((TextBlock)area.Child!).Text)
             .SingleOrDefault();
 }

@@ -8,6 +8,7 @@ using QPortico.App.Command;
 using QPortico.App.Config;
 using QPortico.Core.Util.Os;
 using QPortico.Ui.Dialogs;
+using QPortico.Ui.Platform;
 
 namespace QPortico.Ui.Tests.Dialogs;
 
@@ -98,7 +99,7 @@ public sealed class PreferencesDialogTests
 
         Assert.True(dialog.IsVisible);
         Assert.Equal("mock error", dialog.FindControl<TextBlock>("ErrorText")!.Text);
-        Assert.True(dialog.FindControl<TextBlock>("ErrorText")!.IsVisible);
+        Assert.True(dialog.FindControl<LiveArea>("ErrorArea")!.IsOpen);
         dialog.Close();
     }
 

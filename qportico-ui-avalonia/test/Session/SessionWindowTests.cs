@@ -16,6 +16,7 @@ using QPortico.Core.Ssh;
 using QPortico.Core.Ssh.Config;
 using QPortico.Core.Terminal;
 using QPortico.Ui.Dialogs;
+using QPortico.Ui.Platform;
 using QPortico.Ui.Secrets;
 using QPortico.Ui.Session;
 using QPortico.Ui.Tests.Secrets;
@@ -500,15 +501,15 @@ public sealed class SessionWindowTests : IDisposable
     {
         var (shell, _) = await _fixture.Open();
         shell.End(new ProgramExit(0));
-        var strip = _fixture.Session.FindControl<Border>("Strip")!;
-        await Wait.Until(() => strip.IsVisible);
+        var strip = _fixture.Session.FindControl<LiveArea>("StripArea")!;
+        await Wait.Until(() => strip.IsOpen);
         Window.UpdateLayout();
         AccessKeys.CheckControls(strip);
 
         Window.KeyPressQwerty(PhysicalKey.Enter, RawInputModifiers.None);
 
         await Task.Run(_fixture.Ssh.NextConnection);
-        await Wait.Until(() => !strip.IsVisible);
+        await Wait.Until(() => !strip.IsOpen);
     }
 
     /// <summary>
@@ -532,7 +533,7 @@ public sealed class SessionWindowTests : IDisposable
         // A tick of the renderer lays nothing out while an earlier picture is still being drawn.
         Window.UpdateLayout();
 
-        var all = panel.Children.OfType<TextBlock>().ToList();
+        var all = panel.GetVisualDescendants().OfType<TextBlock>().ToList();
         var texts = all.OfType<SelectableTextBlock>().ToList();
         var marks = all.Except(texts).ToList();
         Assert.Equal(
@@ -541,13 +542,13 @@ public sealed class SessionWindowTests : IDisposable
         );
         Assert.All(marks, each =>
         {
-            Assert.Equal(0, each.Bounds.Left);
+            Assert.Equal(0, each.TranslatePoint(default, panel)!.Value.X);
             Assert.Equal(FontWeight.Bold, each.FontWeight);
         });
         Assert.All(texts, each => Assert.Equal(BannerView.Indent, each.Bounds.Left));
         // It was wrapped, or this test shows nothing.
         Assert.True(texts[0].TextLayout.TextLines.Count > 3);
-        Assert.True(texts[0].Bounds.Bottom <= marks[1].Bounds.Top);
+        Assert.True(texts[0].Bounds.Bottom <= marks[1].TranslatePoint(default, panel)!.Value.Y);
     }
 
     [AvaloniaFact]
@@ -584,9 +585,9 @@ public sealed class SessionWindowTests : IDisposable
         Assert.True(session.Question!.IsKeyboardFocusWithin);
 
         _fixture.Choose(CommandId.HostBanner);
-        Assert.False(banner.IsVisible);
+        Assert.False(session.FindControl<LiveArea>("BannerArea")!.IsOpen);
         _fixture.Choose(CommandId.HostBanner);
-        Assert.True(banner.IsVisible);
+        Assert.True(session.FindControl<LiveArea>("BannerArea")!.IsOpen);
     }
 
     [AvaloniaFact]
@@ -616,7 +617,8 @@ public sealed class SessionWindowTests : IDisposable
             $"{right} of {strip.Bounds.Width}"
         );
 
-        IEnumerable<Button> Buttons() => strip.GetVisualDescendants().OfType<Button>();
+        IEnumerable<Button> Buttons() =>
+            strip.GetVisualDescendants().OfType<Button>().Where(each => each is not RepeatButton);
     }
 
     [AvaloniaFact]

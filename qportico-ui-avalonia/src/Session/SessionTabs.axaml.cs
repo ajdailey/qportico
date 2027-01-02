@@ -2,6 +2,7 @@ using Avalonia.Controls;
 using QPortico.App.Log;
 using QPortico.App.View;
 using QPortico.Core.Util.Os;
+using QPortico.Ui.Platform;
 
 namespace QPortico.Ui.Session;
 
@@ -88,7 +89,11 @@ internal sealed partial class SessionTabs : UserControl
         {
             view.IsVisible = view == current;
         }
-        current?.FocusInput();
+        if (current is not null)
+        {
+            PeerTree.Connect(current);
+            current.FocusInput();
+        }
         Selected?.Invoke();
     }
 }
