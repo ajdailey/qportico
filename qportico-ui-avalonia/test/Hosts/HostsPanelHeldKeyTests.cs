@@ -8,6 +8,7 @@ using QPortico.App.Command;
 using QPortico.App.Hosts;
 using QPortico.App.I18n;
 using QPortico.App.Tests.Session;
+using QPortico.App.View;
 using QPortico.Ui.Hosts;
 
 namespace QPortico.Ui.Tests.Hosts;
@@ -80,6 +81,10 @@ public sealed class HostsPanelHeldKeyTests : IDisposable
         Press(PhysicalKey.Enter);
         var shell = await _fixture.Ssh.NextConnection().Shell.Bounded();
         await Wait.Until(() => Focused == _fixture.Terminal);
+        // The recent host comes after the login, and closes an open menu.
+        await Wait.Until(() =>
+            Panel.FindControl<ListBox>("List")!.Items.Cast<HostItem>().Count(IsGate) == 2
+        );
         OpenSaved();
         Assert.Same(Search, Focused);
         var key = PhysicalKey.Enter;
@@ -169,6 +174,8 @@ public sealed class HostsPanelHeldKeyTests : IDisposable
             keys.Remove(gesture);
         }
     }
+
+    private static bool IsGate(HostItem item) => item.Name == "Gate";
 
     private void OpenSaved() => _fixture.Choose(CommandId.OpenSavedHost);
 

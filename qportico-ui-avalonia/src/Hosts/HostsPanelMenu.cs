@@ -12,8 +12,22 @@ namespace QPortico.Ui.Hosts;
 /// <param name="choose">Called with the key of the row, and what the user chose in its menu.</param>
 internal sealed class HostsPanelMenu(HostsPanel panel, Action<string?, HostAction, string?> choose)
 {
+    private bool _isOfRow;
+
     /// <summary>The menu that opened last.</summary>
     internal ContextMenu? Last { get; private set; }
+
+    /// <summary>
+    /// Closes the menu of a row. Call it before the rows are replaced: the toolkit otherwise closes the menu while it
+    /// takes the rows out, and the focus that then goes back to the list lays it out in the middle of that.
+    /// </summary>
+    internal void CloseOfRow()
+    {
+        if (_isOfRow)
+        {
+            Last?.Close();
+        }
+    }
 
     /// <summary>Opens the menu of a row, or that of the add button for no key.</summary>
     internal void Open(string? key, Control target, bool atPointer)
@@ -53,6 +67,7 @@ internal sealed class HostsPanelMenu(HostsPanel panel, Action<string?, HostActio
             }
         };
         Last = menu;
+        _isOfRow = target is ListBoxItem;
         if (!atPointer)
         {
             // Its repeats would choose an item.

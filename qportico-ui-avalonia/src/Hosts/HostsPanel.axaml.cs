@@ -177,6 +177,7 @@ internal sealed partial class HostsPanel : UserControl, IHostsView
     /// <inheritdoc/>
     public void Show(HostPanelContent content)
     {
+        Menus.CloseOfRow();
         var hadFocus = List.IsKeyboardFocusWithin;
         var before = List.SelectedIndex;
         var offset = List.Scroll?.Offset ?? default;

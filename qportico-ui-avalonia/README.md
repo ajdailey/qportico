@@ -55,7 +55,9 @@ the tabs and what a tab shows, `Dialogs` the Connect, Preferences and close dial
 - `SessionView.WatchQuestion` tells `ISessionInput.SeeQuestion` when such a question has its first frame in the
   selected tab of the active window. A yes counts from one second after that.
 - `HostsPanel` is one flat list of groups and hosts, so the toolkit makes views for the visible rows only.
-  - `Show` replaces all rows, and keeps the selected one, the focus and the place.
+  - `Show` replaces all rows, and keeps the selected one, the focus and the place. It closes the menu of a row first.
+    Code that runs while the toolkit takes the rows out, such as a handler of `Closed` or `LostFocus`, must not move the
+    focus into the list, scroll it or lay it out: the toolkit then loses count of its rows and throws.
   - Typed text and the Edit menu go to its search field while the panel has the focus, never to the terminal behind it.
   - A key that connects, goes to a session, hides the panel or opens a menu calls `HeldKey.Spend`, or its repeats go to
     the host.
