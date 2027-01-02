@@ -9,46 +9,59 @@
   ShowInTaskbar="False"
   WindowStartupLocation="CenterOwner"
 >
-  <StackPanel Margin="20" Spacing="12">
-    <DockPanel>
-      <ComboBox x:Name="ThemeBox" DockPanel.Dock="Right" MinWidth="200" />
-      <Label x:Name="ThemeLabel" VerticalAlignment="Center" Padding="0" />
-    </DockPanel>
-    <DockPanel>
-      <ComboBox x:Name="ColorsBox" DockPanel.Dock="Right" MinWidth="200" />
-      <Label x:Name="ColorsLabel" VerticalAlignment="Center" Padding="0" />
-    </DockPanel>
-    <DockPanel>
-      <ComboBox x:Name="FontBox" DockPanel.Dock="Right" Width="300" />
-      <Label x:Name="FontLabel" VerticalAlignment="Center" Padding="0" />
-    </DockPanel>
-    <DockPanel>
-      <ComboBox x:Name="SizeBox" DockPanel.Dock="Right" MinWidth="200" />
-      <Label x:Name="SizeLabel" VerticalAlignment="Center" Padding="0" />
-    </DockPanel>
-    <CheckBox x:Name="PicturesBox" />
-    <CheckBox x:Name="OptionBox" />
-    <CheckBox x:Name="PreviewBox" />
-    <DockPanel Margin="0,8,0,0">
-      <ComboBox x:Name="ConnectionsBox" DockPanel.Dock="Right" MinWidth="200" />
-      <Label x:Name="ConnectionsLabel" VerticalAlignment="Center" Padding="0" />
-    </DockPanel>
-    <DockPanel>
-      <ComboBox x:Name="SocksBox" DockPanel.Dock="Right" MinWidth="200" />
-      <Label x:Name="SocksLabel" VerticalAlignment="Center" Padding="0" />
-    </DockPanel>
-    <TextBlock x:Name="TunnelHint" TextWrapping="Wrap" />
-    <CheckBox x:Name="DebugBox" Margin="0,8,0,0" />
-    <TextBlock
-      x:Name="ErrorText"
-      IsVisible="False"
-      TextWrapping="Wrap"
-      Foreground="{DynamicResource SystemControlErrorTextForegroundBrush}"
-      AutomationProperties.LiveSetting="Assertive"
-    />
-    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8" Margin="0,8,0,0">
-      <Button x:Name="OkButton" IsDefault="True" Classes="accent" />
-      <Button x:Name="CancelButton" IsCancel="True" />
+  <DockPanel>
+    <!-- Below the scrolled part, so that a small screen cuts neither off. -->
+    <StackPanel DockPanel.Dock="Bottom">
+      <TextBlock
+        x:Name="ErrorText"
+        IsVisible="False"
+        TextWrapping="Wrap"
+        Foreground="{DynamicResource SystemControlErrorTextForegroundBrush}"
+        Margin="20,8,20,0"
+        AutomationProperties.LiveSetting="Assertive"
+      />
+      <StackPanel
+        Orientation="Horizontal"
+        HorizontalAlignment="Right"
+        Spacing="8"
+        Margin="20,8,20,20"
+      >
+        <Button x:Name="OkButton" IsDefault="True" Classes="accent" />
+        <Button x:Name="CancelButton" IsCancel="True" />
+      </StackPanel>
     </StackPanel>
-  </StackPanel>
+    <ScrollViewer>
+      <StackPanel Margin="20,20,20,12" Spacing="12">
+        <DockPanel>
+          <ComboBox x:Name="ThemeBox" DockPanel.Dock="Right" MinWidth="200" />
+          <Label x:Name="ThemeLabel" VerticalAlignment="Center" Padding="0" />
+        </DockPanel>
+        <DockPanel>
+          <ComboBox x:Name="ColorsBox" DockPanel.Dock="Right" MinWidth="200" />
+          <Label x:Name="ColorsLabel" VerticalAlignment="Center" Padding="0" />
+        </DockPanel>
+        <DockPanel>
+          <ComboBox x:Name="FontBox" DockPanel.Dock="Right" Width="300" />
+          <Label x:Name="FontLabel" VerticalAlignment="Center" Padding="0" />
+        </DockPanel>
+        <DockPanel>
+          <ComboBox x:Name="SizeBox" DockPanel.Dock="Right" MinWidth="200" />
+          <Label x:Name="SizeLabel" VerticalAlignment="Center" Padding="0" />
+        </DockPanel>
+        <CheckBox x:Name="PicturesBox" />
+        <CheckBox x:Name="OptionBox" />
+        <CheckBox x:Name="PreviewBox" />
+        <DockPanel Margin="0,8,0,0">
+          <ComboBox x:Name="ConnectionsBox" DockPanel.Dock="Right" MinWidth="200" />
+          <Label x:Name="ConnectionsLabel" VerticalAlignment="Center" Padding="0" />
+        </DockPanel>
+        <DockPanel>
+          <ComboBox x:Name="SocksBox" DockPanel.Dock="Right" MinWidth="200" />
+          <Label x:Name="SocksLabel" VerticalAlignment="Center" Padding="0" />
+        </DockPanel>
+        <TextBlock x:Name="TunnelHint" TextWrapping="Wrap" />
+        <CheckBox x:Name="DebugBox" Margin="0,8,0,0" />
+      </StackPanel>
+    </ScrollViewer>
+  </DockPanel>
 </Window>

@@ -9,37 +9,50 @@
   ShowInTaskbar="False"
   WindowStartupLocation="CenterOwner"
 >
-  <StackPanel Margin="20" Spacing="10">
-    <Grid
-      ColumnDefinitions="Auto,*"
-      RowDefinitions="Auto,Auto,Auto"
-      RowSpacing="10"
-      ColumnSpacing="12"
-    >
-      <Label x:Name="HostLabel" Target="HostBox" VerticalAlignment="Center" />
-      <TextBox x:Name="HostBox" Grid.Column="1" />
-      <Label x:Name="UserLabel" Grid.Row="1" Target="UserBox" VerticalAlignment="Center" />
-      <TextBox x:Name="UserBox" Grid.Row="1" Grid.Column="1" />
-      <Label x:Name="PortLabel" Grid.Row="2" Target="PortBox" VerticalAlignment="Center" />
-      <TextBox
-        x:Name="PortBox"
-        Grid.Row="2"
-        Grid.Column="1"
-        Width="100"
-        HorizontalAlignment="Left"
+  <DockPanel>
+    <!-- Below the scrolled part, so that a small screen cuts neither off. -->
+    <StackPanel DockPanel.Dock="Bottom">
+      <TextBlock
+        x:Name="ErrorText"
+        IsVisible="False"
+        TextWrapping="Wrap"
+        Foreground="{DynamicResource SystemControlErrorTextForegroundBrush}"
+        Margin="20,8,20,0"
+        AutomationProperties.LiveSetting="Assertive"
       />
-    </Grid>
-    <TextBlock x:Name="HintText" TextWrapping="Wrap" />
-    <TextBlock
-      x:Name="ErrorText"
-      IsVisible="False"
-      TextWrapping="Wrap"
-      Foreground="{DynamicResource SystemControlErrorTextForegroundBrush}"
-      AutomationProperties.LiveSetting="Assertive"
-    />
-    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8" Margin="0,8,0,0">
-      <Button x:Name="ConnectButton" IsDefault="True" Classes="accent" />
-      <Button x:Name="CancelButton" IsCancel="True" />
+      <StackPanel
+        Orientation="Horizontal"
+        HorizontalAlignment="Right"
+        Spacing="8"
+        Margin="20,8,20,20"
+      >
+        <Button x:Name="ConnectButton" IsDefault="True" Classes="accent" />
+        <Button x:Name="CancelButton" IsCancel="True" />
+      </StackPanel>
     </StackPanel>
-  </StackPanel>
+    <ScrollViewer>
+      <StackPanel Margin="20,20,20,12" Spacing="10">
+        <Grid
+          ColumnDefinitions="Auto,*"
+          RowDefinitions="Auto,Auto,Auto"
+          RowSpacing="10"
+          ColumnSpacing="12"
+        >
+          <Label x:Name="HostLabel" Target="HostBox" VerticalAlignment="Center" />
+          <TextBox x:Name="HostBox" Grid.Column="1" />
+          <Label x:Name="UserLabel" Grid.Row="1" Target="UserBox" VerticalAlignment="Center" />
+          <TextBox x:Name="UserBox" Grid.Row="1" Grid.Column="1" />
+          <Label x:Name="PortLabel" Grid.Row="2" Target="PortBox" VerticalAlignment="Center" />
+          <TextBox
+            x:Name="PortBox"
+            Grid.Row="2"
+            Grid.Column="1"
+            Width="100"
+            HorizontalAlignment="Left"
+          />
+        </Grid>
+        <TextBlock x:Name="HintText" TextWrapping="Wrap" />
+      </StackPanel>
+    </ScrollViewer>
+  </DockPanel>
 </Window>

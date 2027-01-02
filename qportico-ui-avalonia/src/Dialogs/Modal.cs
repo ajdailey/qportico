@@ -6,7 +6,8 @@ namespace QPortico.Ui.Dialogs;
 internal static class Modal
 {
     /// <summary>
-    /// Opens a window without a Minimize button. Minimized, it would leave its owner blocked with nothing that says why.
+    /// Opens a window without a Minimize button, and not higher than the screen. Minimized, it would leave its owner blocked
+    /// with nothing that says why.
     /// </summary>
     /// <param name="dialog">The window.</param>
     /// <param name="owner">The window it blocks.</param>
@@ -14,6 +15,7 @@ internal static class Modal
     internal static Task Open(Window dialog, Window owner)
     {
         dialog.CanMinimize = false;
+        ScreenFit.Limit(dialog, owner);
         return dialog.ShowDialog(owner);
     }
 }

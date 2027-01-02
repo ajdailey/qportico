@@ -33,6 +33,8 @@ the tabs and what a tab shows, `Dialogs` the Connect, Preferences and close dial
   - Show a password in a `SecretField` only. Another control needs the same protection.
 - `Theme.AccentColors` makes links, and texts on the accent color of the desktop, readable at 4.5 to 1 in both themes. Do
   not use `SystemAccentColor` for a text: it can be any color.
+- `Dialogs.Modal` limits each window to the height of the screen with `ScreenFit`. Put what can get high into a
+  `ScrollViewer`, and the buttons and the error below it.
 - `Platform.Desktop` calls the clipboard, the file manager and the browser through
   `UiTasks`, which logs a failure and calls back. The Copy buttons of the dialogs use
   it too, as does the link in `AboutDialog`; their notice shows in the main window.
